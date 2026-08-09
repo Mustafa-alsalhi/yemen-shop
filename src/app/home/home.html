@@ -305,6 +305,16 @@
                 </h3>
                 <a routerLink="/category/all" [queryParams]="{category: 'vehicles'}" class="view-all-btn">عرض الكل ❮</a>
             </div>
+            
+            <!-- 🔥 Subcategory Pills (Vehicles) -->
+            <div class="section-subcategories">
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'sales'}" class="sub-pill">سيارات للبيع</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'rent'}" class="sub-pill">سيارات للإيجار</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'motorcycles'}" class="sub-pill">دراجات نارية</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'parts'}" class="sub-pill">قطع غيار</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'trucks'}" class="sub-pill">شاحنات ومعدات ثقيلة</a>
+            </div>
+            
             <div class="horizontal-scroll-track">
                 <div *ngFor="let ad of vehicleAds" class="ad-card mini-card" (click)="openAdDetails(ad)">
                     <div class="card-img-wrap">
@@ -360,6 +370,16 @@
                 </h3>
                 <a routerLink="/category/all" [queryParams]="{category: 'electronics'}" class="view-all-btn">عرض الكل ❮</a>
             </div>
+            
+            <!-- 🔥 Subcategory Pills (Electronics) -->
+            <div class="section-subcategories">
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'mobile'}" class="sub-pill">موبايلات الذكية</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'tablet'}" class="sub-pill">تابلت وأجهزة لوحية</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'laptop'}" class="sub-pill">لابتوبات وكمبيوتر</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'accessories'}" class="sub-pill">اكسسوارات إلكترونية</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'smartwatches'}" class="sub-pill">ساعات ذكية</a>
+            </div>
+            
             <div class="horizontal-scroll-track">
                 <div *ngFor="let ad of electronicsAds" class="ad-card mini-card" (click)="openAdDetails(ad)">
                     <div class="card-img-wrap">

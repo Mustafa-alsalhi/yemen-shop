@@ -329,12 +329,58 @@
 
 /* ══════════════════════════════════════════════════════════════════════
    SECTION HEADERS
-   ══════════════════════════════════════════════════════════════════════ */
+   ══════════════════════════════════════════════════════════════════════/* Section Title and Header */
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-size: 1.3rem; 
+    font-weight: 800;
+    margin: 0;
+    color: var(--brand-dark-teal);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Subcategory Pills Layout */
+.section-subcategories {
+    display: flex;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    margin-top: -0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+.section-subcategories::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome */
+}
+
+.sub-pill {
+    white-space: nowrap;
+    padding: 0.4rem 1.1rem;
+    background-color: var(--brand-card-white, #FFFFFF);
+    border: 1px solid var(--border-light, #E2E8F0);
+    border-radius: var(--radius-full, 9999px);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary, #475569);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sub-pill:hover {
+    background-color: rgba(30, 58, 138, 0.05); /* Soft highlight on hover using Navy hue */
+    border-color: var(--brand-dark-teal);
+    color: var(--brand-dark-teal);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
 .view-all-btn {
