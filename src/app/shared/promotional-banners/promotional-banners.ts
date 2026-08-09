@@ -17,6 +17,17 @@ interface PromoBanner {
   styleUrl: './promotional-banners.css'
 })
 export class PromotionalBannersComponent {
+  selectedImage: string | null = null;
+  
+  openImage(url: string, event: Event): void {
+    event.preventDefault();
+    this.selectedImage = url;
+  }
+
+  closeImage(): void {
+    this.selectedImage = null;
+  }
+
   banners: PromoBanner[] = [
     {
       id: 1,

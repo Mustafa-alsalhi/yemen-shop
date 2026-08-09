@@ -11,11 +11,20 @@
     </div>
     
     <div class="banners-grid">
-      <a *ngFor="let banner of banners" [routerLink]="banner.targetUrl" class="banner-link">
+      <!-- We change this to a div or button for accessibility, but keep same classes -->
+      <div *ngFor="let banner of banners" class="banner-link" (click)="openImage(banner.imageUrl, $event)" tabindex="0" role="button">
         <div class="banner-image-wrapper">
           <img [src]="banner.imageUrl" [alt]="banner.altText" loading="lazy" class="banner-img">
         </div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- Image Preview Modal -->
+<div class="image-modal-backdrop" *ngIf="selectedImage" (click)="closeImage()">
+  <div class="image-modal-card" (click)="$event.stopPropagation()">
+    <button class="close-modal-btn" (click)="closeImage()">✕</button>
+    <img [src]="selectedImage" class="full-size-img" alt="عرض ترويجي" />
+  </div>
+</div>
