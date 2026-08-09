@@ -1,0 +1,121 @@
+<div class="page-container" dir="rtl">
+    <div class="page-header">
+      <div class="header-content">
+        <h1 class="page-title">إدارة أسباب البلاغات</h1>
+        <p class="page-subtitle">أضف وعدل الأسباب التي يمكن للمستخدمين اختيارها عند التبليغ عن محتوى معين.</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="search-icon" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+          </svg>
+          <input type="text" class="form-control text-right" placeholder="ابحث عن سبب..." (input)="onSearch($event)">
+        </div>
+        <button class="btn-primary" (click)="openAddModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"/></svg>
+          إضافة سبب جديد
+        </button>
+      </div>
+    </div>
+  
+    <div class="card data-table-card animation-fade-in">
+      <div class="table-responsive">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>نص المخالفة (السبب)</th>
+              <th>الفئة المستهدفة</th>
+              <th>الحالة</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (filteredReasons.length === 0) {
+              <tr>
+                <td colspan="5" class="text-center empty-state">لم يتم العثور على أسباب لعرضها.</td>
+              </tr>
+            }
+            @for (reason of filteredReasons; track reason.id) {
+              <tr>
+                <td class="font-code">{{ reason.id }}</td>
+                <td class="reason-text">{{ reason.text }}</td>
+                <td>
+                  <span class="category-badge">{{ reason.targetCategory }}</span>
+                </td>
+                <td>
+                  <label class="toggle-switch">
+                    <input type="checkbox" [checked]="reason.isActive" (change)="toggleStatus(reason)">
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="actions">
+                    <button class="btn-icon action-edit" (click)="openEditModal(reason)" title="تعديل">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                      </svg>
+                    </button>
+                    <button class="btn-icon action-delete" (click)="deleteReason(reason.id)" title="حذف">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                        <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <!-- Add/Edit Reason Modal -->
+    @if(showModal) {
+      <div class="modal-backdrop animation-fade-in" (click)="closeModal()">
+        <div class="modal-card animation-slide-up" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3>{{ isEditMode ? 'تعديل سبب البلاغ' : 'إضافة سبب بلاغ جديد' }}</h3>
+            <button class="btn-close" (click)="closeModal()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form [formGroup]="reasonForm" (ngSubmit)="saveReason()">
+              <div class="form-group mb-4">
+                <label>نص المخالفة (السبب) <span class="required">*</span></label>
+                <input type="text" class="form-control" formControlName="text" placeholder="مثال: احتيال مالي، بيع سلع ممنوعة...">
+                <span class="error-text" *ngIf="reasonForm.get('text')?.touched && reasonForm.get('text')?.invalid">
+                  هذا الحقل مطلوب (3 أحرف على الأقل).
+                </span>
+              </div>
+  
+              <div class="form-group mb-4">
+                <label>الفئة المستهدفة <span class="required">*</span></label>
+                <select class="form-control" formControlName="targetCategory">
+                  @for(category of targetCategories; track category) {
+                    <option [value]="category">{{ category }}</option>
+                  }
+                </select>
+                <span class="error-text" *ngIf="reasonForm.get('targetCategory')?.touched && reasonForm.get('targetCategory')?.invalid">يرجى اختيار الفئة.</span>
+              </div>
+  
+              <div class="switch-group mb-2">
+                <label class="toggle-switch">
+                  <input type="checkbox" formControlName="isActive">
+                  <span class="slider"></span>
+                </label>
+                <span class="switch-label">تعيين السبب كـ "نشط" ومتاح للاختيار</span>
+              </div>
+  
+              <div class="modal-footer">
+                <button type="button" class="btn-cancel" (click)="closeModal()">إلغاء</button>
+                <button type="submit" class="btn-primary">{{ isEditMode ? 'حفظ التعديلات' : 'اعتماد السبب' }}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    }
+  </div>

@@ -1,0 +1,202 @@
+<div class="page-container animation-fade-in">
+  
+  <div class="page-header">
+    <div class="header-titles">
+      <h2>إدارة التصنيفات</h2>
+      <p>تنظيم وتقسيم الإعلانات والمنشآت في فئات رئيسية وفرعية</p>
+    </div>
+    <button class="btn-primary-bold shadow-pulse" (click)="openAddModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/></svg>
+      إضافة تصنيف جديد
+    </button>
+  </div>
+
+  <div class="categories-toolbar">
+    <div class="tabs-wrapper">
+      <button class="tab-btn" [class.active]="activeTab === 'إعلان'" (click)="setTab('إعلان')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M12.5 15a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5zM10 8a.5.5 0 0 1-.5.5H3.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L3.707 7.5H9.5a.5.5 0 0 1 .5.5z"/></svg>
+        تصنيفات الإعلانات
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'منشأة'" (click)="setTab('منشأة')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-1.083A2.375 2.375 0 0 1 0 5.625V5.37c0-.38.144-.746.402-1.02L2.97 1.35z"/></svg>
+        تصنيفات المنشآت
+      </button>
+    </div>
+
+    <div class="search-box">
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+      <input type="text" placeholder="البحث في التصنيفات..." (input)="onSearch($event)">
+    </div>
+  </div>
+
+  <div class="table-card card">
+    <div class="table-responsive">
+      <table class="tree-table custom-table">
+        <thead>
+          <tr>
+            <th style="width: 45%;">اسم التصنيف</th>
+            <th style="width: 15%;">المستوى</th>
+            <th style="width: 20%;">الحالة (نشط)</th>
+            <th style="width: 20%; text-align: center;">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cat of displayCategories; track cat.id) {
+            <tr class="tree-row" [class.is-child]="cat.level && cat.level > 0">
+              <td class="category-name-cell">
+                <div class="tree-indent" [style.padding-right]="(cat.level || 0) * 2.5 + 'rem'">
+                  <!-- Expander Button -->
+                  <button class="expander-btn" 
+                          [style.visibility]="cat.hasChildren ? 'visible' : 'hidden'"
+                          (click)="toggleExpand(cat)">
+                    <svg *ngIf="!cat.expanded" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>
+                    <svg *ngIf="cat.expanded" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z"/></svg>
+                  </button>
+                  
+                  <div class="cat-icon-container">
+                    @if (cat.imageUrl) {
+                      <img [src]="cat.imageUrl" class="cat-image" alt="Category Image" />
+                    } @else {
+                      <div class="cat-icon">{{ cat.icon }}</div>
+                    }
+                  </div>
+                  
+                  <div class="cat-text">
+                    <strong>{{ cat.nameAr }}</strong>
+                    <span>{{ cat.nameEn }}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="level-badge" [class.badge-main]="!cat.parentId" [class.badge-sub]="cat.parentId">
+                  {{ cat.parentId ? 'فرعي' : 'رئيسي' }}
+                </span>
+              </td>
+              <td>
+                <label class="toggle-switch">
+                  <input type="checkbox" [checked]="cat.status" (change)="toggleStatus(cat)">
+                  <span class="slider round"></span>
+                </label>
+              </td>
+              <td>
+                <div class="action-buttons center-actions">
+                  <!-- Add Sub-category -->
+                  <button class="btn-icon btn-add" title="إضافة تصنيف فرعي" *ngIf="cat.level === 0" (click)="openAddModal(cat.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/></svg>
+                  </button>
+                  <!-- Edit -->
+                  <button class="btn-icon btn-edit" title="تعديل" (click)="openEditModal(cat)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5z"/></svg>
+                  </button>
+                  <!-- Delete -->
+                  <button class="btn-icon btn-delete" title="حذف" (click)="openDeleteModal(cat.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty-state">
+                لا توجد تصنيفات لعرضها
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  @if (isModalOpen) {
+    <div class="modal-backdrop fade-in" (click)="closeModal()">
+      <div class="modal-dialog slide-up" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ isEditing ? 'تعديل التصنيف' : 'إضافة تصنيف جديد' }}</h3>
+          <button class="btn-close" (click)="closeModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="categoryForm" (ngSubmit)="saveCategory()">
+            
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>الاسم بالعربية</label>
+                <input type="text" class="form-control" formControlName="nameAr" placeholder="مثال: سيارات">
+              </div>
+              <div class="form-group flex-1">
+                <label>الاسم بالإنجليزية</label>
+                <input type="text" class="form-control" formControlName="nameEn" placeholder="e.g. Cars">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>نوع التصنيف</label>
+                <select class="form-control" formControlName="type">
+                  <option value="إعلان">قسم إعلانات</option>
+                  <option value="منشأة">قسم منشآت ومحلات</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label>يندرج تحت (تصنيف أب)</label>
+                <select class="form-control" formControlName="parentId">
+                  <option [ngValue]="null">لا يوجد (يجعله تصنيفاً رئيسياً)</option>
+                  <option *ngFor="let p of parentOptions" [ngValue]="p.id">{{ p.nameAr }} ({{ p.type }})</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- Upload Image -->
+              <div class="form-group flex-1">
+                <label>صورة الملف (أولوية العرض)</label>
+                <div class="upload-wrapper">
+                  <input type="file" class="file-input" (change)="onFileChange($event)" accept="image/png, image/jpeg, image/jpg, image/webp">
+                  <div class="image-preview-box" *ngIf="imagePreview">
+                     <img [src]="imagePreview" alt="Preview">
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Setup Emoji -->
+              <div class="form-group flex-1">
+                <label>أيقونة الـ Emoji أو الرمز (بديل للصورة)</label>
+                <input type="text" class="form-control" formControlName="icon" placeholder="مثال: 🚗">
+              </div>
+            </div>
+
+ 
+
+            <div class="modal-actions">
+              <button type="button" class="btn-cancel" (click)="closeModal()">إلغاء</button>
+              <button type="submit" class="btn-save">حفظ التصنيف</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Delete Modal -->
+  @if (isDeleteModalOpen) {
+    <div class="modal-backdrop fade-in" (click)="closeDeleteModal()">
+      <div class="modal-dialog modal-sm slide-up" (click)="$event.stopPropagation()">
+        <div class="modal-header border-0"></div>
+        <div class="modal-body text-center pb-4">
+          <div class="warning-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+          </div>
+          <h3 class="mb-2">حذف التصنيف!</h3>
+          <p class="warning-text">هل أنت متأكد من رغبتك في حذف هذا التصنيف؟ <strong>سوف يتم حذف جميع التصنيفات الفرعية المرتبطة به أيضاً.</strong></p>
+          <div class="modal-actions justify-center">
+            <button class="btn-cancel" (click)="closeDeleteModal()">تراجع</button>
+            <button class="btn-danger" (click)="confirmDelete()">نعم، احذف</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

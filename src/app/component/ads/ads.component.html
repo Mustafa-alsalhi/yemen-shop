@@ -1,0 +1,312 @@
+<div class="page-container animation-fade-in">
+  
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>إدارة الإعلانات والخدمات</h2>
+      <p>الإشراف والرقابة على كافة الإعلانات المنشورة من قبل المستخدمين</p>
+    </div>
+    
+    <div class="view-toggles">
+      <button class="toggle-btn" [class.active]="viewMode === 'table'" (click)="setViewMode('table')" title="عرض القائمة">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 2H1v12h14V2zM1 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H1z"/><path fill-rule="evenodd" d="M15 5H1V4h14v1zM15 8H1V7h14v1zM15 11H1v-1h14v1z"/></svg>
+      </button>
+      <button class="toggle-btn" [class.active]="viewMode === 'grid'" (click)="setViewMode('grid')" title="عرض البطاقات">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-card card">
+    <div class="filters-header">
+      <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+        <input type="text" placeholder="ابحث بعنوان الإعلان، المعلن أو رقم (AD-XXX)..." (input)="onSearch($event)">
+      </div>
+      
+      <div class="dropdown-filters">
+        <select class="filter-select" [(ngModel)]="selectedCategory" (change)="onFilterChange()">
+          <option *ngFor="let cat of categoriesList" [value]="cat">{{ cat === 'الكل' ? 'جميع التصنيفات' : cat }}</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="selectedStatus" (change)="onFilterChange()">
+          <option *ngFor="let status of statusesList" [value]="status">{{ status === 'الكل' ? 'كل الحالات' : status }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table View -->
+  @if (viewMode === 'table') {
+    <div class="table-card card mt-4 animation-fade-in">
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>تفاصيل الإعلان</th>
+              <th>المعلن / القسم</th>
+              <th>السعر</th>
+              <th>تاريخ النشر</th>
+              <th>الحالة</th>
+              <th class="text-center">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ad of filteredAds; track ad.id) {
+              <tr>
+                <td>
+                  <div class="ad-info-cell">
+                    <img [src]="ad.images && ad.images.length ? ad.images[0] : 'https://placehold.co/100x100?text=No+Img'" alt="{{ ad.title }}" class="ad-thumb">
+                    <div class="ad-text">
+                      <strong>{{ ad.title }}</strong>
+                      <span dir="ltr">{{ ad.id }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="meta-cell">
+                    <span class="main-text">{{ ad.advertiserName }}</span>
+                    <span class="sub-text">{{ ad.category }}</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="price-cell">
+                    <strong>{{ ad.price | number }}</strong>
+                    <span>{{ ad.currency }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="date-text" dir="ltr">{{ ad.publishDate | date:'MMM dd, yyyy' }}</span>
+                </td>
+                <td>
+                  <span class="status-badge" 
+                    [class.badge-pending]="ad.status === 'قيد المراجعة'"
+                    [class.badge-active]="ad.status === 'نشط'"
+                    [class.badge-rejected]="ad.status === 'مرفوض'"
+                    [class.badge-expired]="ad.status === 'منتهي'">
+                    {{ ad.status }}
+                  </span>
+                </td>
+                <td>
+                  <div class="action-buttons center-actions">
+                    <button class="btn-icon btn-view" title="عرض التفاصيل" (click)="openDetails(ad)">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>
+                    </button>
+                    @if (ad.status === 'قيد المراجعة') {
+                      <button class="btn-icon btn-approve" title="اعتماد الإعلان" (click)="approveAd(ad)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/></svg>
+                      </button>
+                      <button class="btn-icon btn-reject" title="رفض الإعلان" (click)="openRejectModal(ad)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                      </button>
+                    }
+                    <button class="btn-icon btn-delete" title="حذف بالكامل" (click)="openDeleteModal(ad)">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty-state">لا توجد إعلانات مطابقة للبحث</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+
+  <!-- Grid View -->
+  @if (viewMode === 'grid') {
+    <div class="grid-container mt-4 animation-fade-in">
+      @for (ad of filteredAds; track ad.id) {
+        <div class="ad-card card">
+          <div class="ad-card-img" (click)="openDetails(ad)">
+            <img [src]="ad.images && ad.images.length ? ad.images[0] : 'https://placehold.co/400x300?text=No+Img'" alt="{{ ad.title }}">
+            <span class="status-badge floating-badge" 
+              [class.badge-pending]="ad.status === 'قيد المراجعة'"
+              [class.badge-active]="ad.status === 'نشط'"
+              [class.badge-rejected]="ad.status === 'مرفوض'"
+              [class.badge-expired]="ad.status === 'منتهي'">
+              {{ ad.status }}
+            </span>
+          </div>
+          <div class="ad-card-body">
+            <span class="ad-category">{{ ad.category }}</span>
+            <h3 class="ad-title" title="{{ ad.title }}" (click)="openDetails(ad)">{{ ad.title }}</h3>
+            <div class="ad-price">{{ ad.price | number }} <span>{{ ad.currency }}</span></div>
+            
+            <div class="ad-meta">
+              <span>👤 {{ ad.advertiserName }}</span>
+              <span dir="ltr">📅 {{ ad.publishDate }}</span>
+            </div>
+          </div>
+          <div class="ad-card-footer">
+            @if (ad.status === 'قيد المراجعة') {
+              <button class="btn-success-sm" (click)="approveAd(ad)">اعتماد</button>
+              <button class="btn-danger-outline-sm" (click)="openRejectModal(ad)">رفض</button>
+            } @else {
+              <button class="btn-primary-outline-sm" (click)="openDetails(ad)">التفاصيل</button>
+              <button class="btn-danger-icon" title="حذف" (click)="openDeleteModal(ad)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>
+              </button>
+            }
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state card w-100">لا توجد إعلانات مطابقة للبحث بصيغة البطاقات</div>
+      }
+    </div>
+  }
+
+  <!-- Ad Details Large Modal -->
+  @if (isDetailsModalOpen && selectedAd) {
+    <div class="modal-backdrop fade-in" (click)="closeDetails()">
+      <div class="modal-dialog modal-lg slide-up" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <div class="details-header-title">
+            <h3>تفاصيل الإعلان <span dir="ltr" class="ad-id">#{{ selectedAd.id }}</span></h3>
+            <span class="status-badge" 
+              [class.badge-pending]="selectedAd.status === 'قيد المراجعة'"
+              [class.badge-active]="selectedAd.status === 'نشط'"
+              [class.badge-rejected]="selectedAd.status === 'مرفوض'"
+              [class.badge-expired]="selectedAd.status === 'منتهي'">
+              {{ selectedAd.status }}
+            </span>
+          </div>
+          <button class="btn-close" (click)="closeDetails()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-body p-0">
+          <div class="details-layout">
+            <!-- Image Gallery Panel -->
+            <div class="gallery-panel">
+              @if (selectedAd.images && selectedAd.images.length > 0) {
+                <div class="main-image-wrapper">
+                  <img [src]="selectedAd.images[activeImageIndex]" alt="Ad Main Image">
+                  
+                  @if (selectedAd.images.length > 1) {
+                    <button class="slider-btn prev" (click)="prevImage()">❮</button>
+                    <button class="slider-btn next" (click)="nextImage()">❯</button>
+                  }
+                </div>
+                
+                @if (selectedAd.images.length > 1) {
+                  <div class="thumbnails-row">
+                    @for (img of selectedAd.images; track img; let i = $index) {
+                      <div class="thumb-box" [class.active]="i === activeImageIndex" (click)="activeImageIndex = i">
+                        <img [src]="img" alt="thumb">
+                      </div>
+                    }
+                  </div>
+                }
+              } @else {
+                <div class="no-image-placeholder">لا توجد صور مرفقة</div>
+              }
+            </div>
+
+            <!-- Content Panel -->
+            <div class="content-panel">
+              <span class="category-label">{{ selectedAd.category }}</span>
+              <h2 class="item-title">{{ selectedAd.title }}</h2>
+              
+              <div class="item-price">
+                <strong>{{ selectedAd.price | number }}</strong>
+                <span>{{ selectedAd.currency }}</span>
+              </div>
+
+              <div class="item-meta-box">
+                <div class="meta-row">
+                  <span class="meta-label">المعلن:</span>
+                  <span class="meta-val fw-bold">{{ selectedAd.advertiserName }}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">تاريخ النشر:</span>
+                  <span class="meta-val" dir="ltr">{{ selectedAd.publishDate }}</span>
+                </div>
+              </div>
+
+              <div class="section-title">الوصف</div>
+              <p class="item-description">{{ selectedAd.description }}</p>
+
+              @if (selectedAd.attributes && selectedAd.attributes.length > 0) {
+                <div class="section-title">المواصفات والخصائص</div>
+                <table class="attributes-table">
+                  <tbody>
+                    @for (attr of selectedAd.attributes; track attr.name) {
+                      <tr>
+                        <td class="attr-name">{{ attr.name }}</td>
+                        <td class="attr-val">{{ attr.value }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          @if (selectedAd.status === 'قيد المراجعة') {
+            <button class="btn-success-full flex-grow-1" (click)="approveAd(selectedAd)">اعتماد الإعلان فوراً</button>
+            <button class="btn-danger-outline flex-grow-1" (click)="openRejectModal(selectedAd)">رفض مع إشعار</button>
+          } @else {
+            <button class="btn-danger-outline" (click)="openDeleteModal(selectedAd)">حذف الإعلان نهائياً</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Reject Reason Modal -->
+  @if (isRejectModalOpen) {
+    <div class="modal-backdrop fade-in" (click)="closeRejectModal()" style="z-index: 2050;"> <!-- Higher z-index to overlay details if open -->
+      <div class="modal-dialog slide-up" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>سبب رفض الإعلان</h3>
+          <button class="btn-close" (click)="closeRejectModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+          </button>
+        </div>
+        <div class="modal-body rounded-bottom">
+          <form [formGroup]="rejectForm" (ngSubmit)="confirmReject()">
+            <div class="form-group pb-2">
+              <label>يرجى التوضيح للمعلن سبب رفض الإعلان:</label>
+              <textarea class="form-control" formControlName="reason" rows="4" placeholder="مثال: يرجى وضع صور واضحة وواقعية للمنتج، أو المنتج مخالف لسياسات المنصة..."></textarea>
+              <span class="error-text" *ngIf="rejectForm.get('reason')?.touched && rejectForm.get('reason')?.invalid">
+                السبب مطلوب ولا يجب أن يقل عن 5 أحرف
+              </span>
+            </div>
+            <div class="modal-actions pt-3 border-top">
+              <button type="button" class="btn-cancel" (click)="closeRejectModal()">إلغاء</button>
+              <button type="submit" class="btn-danger-full px-4">تأكيد الرفض والإشعار</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Delete Confirm Modal -->
+  @if (isDeleteModalOpen) {
+    <div class="modal-backdrop fade-in" (click)="closeDeleteModal()" style="z-index: 2050;">
+      <div class="modal-dialog modal-sm slide-up" (click)="$event.stopPropagation()">
+        <div class="modal-header border-0"></div>
+        <div class="modal-body text-center pb-4">
+          <div class="warning-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+          </div>
+          <h3 class="mb-2">حذف الإعلان نهائياً</h3>
+          <p class="warning-text">هل أنت متأكد من مسح هذا الإعلان من قاعدة البيانات؟ لا يمكن التراجع عن هذه الخطوة.</p>
+          <div class="modal-actions justify-center">
+            <button class="btn-cancel" (click)="closeDeleteModal()">إلغاء</button>
+            <button class="btn-danger-full" (click)="confirmDelete()">تأكيد الحذف</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

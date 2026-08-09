@@ -1,0 +1,373 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+
+/* ──────────────────────────────────────────────────────────────────────
+   Interfaces
+   ────────────────────────────────────────────────────────────────────── */
+interface Banner {
+  id: number;
+  image: string;
+  title: string;
+  subtitle: string;
+  linkText: string;
+}
+
+interface Category {
+  id: string;
+  name: string;
+  image: string;
+  count: number;
+}
+
+interface Ad {
+  id: number;
+  title: string;
+  description: string;
+  price: number;
+  negotiable: boolean;
+  city: string;
+  category: string;
+  publisherName: string;
+  publisherType: 'individual' | 'establishment';
+  image: string;
+  timeAgo: string;
+  viewsCount: number;
+  isFeatured: boolean;
+  isFavorite: boolean;
+}
+
+interface Store {
+  id: string;
+  name: string;
+  category: string;
+  followers: number;
+  logo: string;
+  cover: string;
+  isVerified: boolean;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Component
+   ────────────────────────────────────────────────────────────────────── */
+import { HeaderComponent } from '../shared/header/header';
+import { FooterComponent } from '../shared/footer/footer';
+import { CategoryBannerComponent } from '../shared/category-banner/category-banner';
+import { HeroSliderComponent } from '../shared/hero-slider/hero-slider';
+import { RecentAdsGridComponent } from '../shared/recent-ads-grid/recent-ads-grid';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, FooterComponent, CategoryBannerComponent, HeroSliderComponent, RecentAdsGridComponent],
+  templateUrl: './home.html',
+  styleUrl: './home.css',
+})
+export class Home implements OnInit, OnDestroy {
+
+  /* ── Theme & Language ── */
+  isDarkMode = false;
+  currentLang = 'ar';
+  isLocating = false;
+
+  /* ── Filter State ── */
+  selectedCategory = 'all';
+
+  /* ── Data ── */
+  cities: string[] = [];
+  categories: Category[] = [];
+  allAds: Ad[] = [];
+  featuredAds: Ad[] = [];
+  recentAds: Ad[] = [];
+  trendingAds: Ad[] = [];
+  recentlyViewedAds: Ad[] = [];
+  vehicleAds: Ad[] = [];
+  electronicsAds: Ad[] = [];
+  featuredStores: Store[] = [];
+  favoriteCount = 0;
+
+  constructor(private router: Router) { }
+
+  ngOnInit(): void {
+    this.loadMockData();
+  }
+
+  ngOnDestroy(): void {
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     HEADER ACTIONS
+     ══════════════════════════════════════════════════════════════════════ */
+  toggleTheme(): void {
+    this.isDarkMode = !this.isDarkMode;
+  }
+
+  toggleLanguage(): void {
+    this.currentLang = this.currentLang === 'ar' ? 'en' : 'ar';
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+      MOCK DATA
+      ══════════════════════════════════════════════════════════════════════ */
+  private loadMockData(): void {
+
+    /* ── Cities ── */
+    this.cities = [
+      'صنعاء', 'عدن', 'تعز', 'الحديدة', 'إب',
+      'حضرموت', 'ذمار', 'عمران', 'مأرب', 'صعدة',
+      'المحويت', 'حجة', 'البيضاء', 'شبوة', 'لحج',
+    ];
+
+    /* ── Categories ── */
+    this.categories = [
+      { id: 'vehicles', name: 'سيارات ومركبات', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400&fit=crop', count: 1240 },
+      { id: 'real-estate', name: 'عقارات وأراضي', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&fit=crop', count: 870 },
+      { id: 'electronics', name: 'أجهزة إلكترونية', image: 'https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=400&fit=crop', count: 2150 },
+      { id: 'furniture', name: 'أثاث ومفروشات', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&fit=crop', count: 540 },
+      { id: 'jobs', name: 'وظائف وتوظيف', image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&fit=crop', count: 310 },
+      { id: 'services', name: 'خدمات عامة', image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&fit=crop', count: 420 },
+      { id: 'fashion', name: 'أزياء وملابس', image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=400&fit=crop', count: 680 },
+      { id: 'animals', name: 'حيوانات ومواشي', image: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=400&fit=crop', count: 190 },
+      { id: 'food', name: 'أغذية ومطاعم', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&fit=crop', count: 340 },
+    ];
+
+    /* ── Stores ── */
+    this.featuredStores = [
+      {
+        id: 'store-1',
+        name: 'العالمية إكسبرس',
+        category: 'إلكترونيات وهواتف',
+        followers: 24500,
+        logo: 'https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=150&h=150&fit=crop',
+        cover: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&h=200&fit=crop',
+        isVerified: true
+      },
+      {
+        id: 'store-2',
+        name: 'معرض الأفق للسيارات',
+        category: 'سيارات ومركبات',
+        followers: 18200,
+        logo: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=150&h=150&fit=crop',
+        cover: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=200&fit=crop',
+        isVerified: true
+      },
+      {
+        id: 'store-3',
+        name: 'بيت الأناقة',
+        category: 'أزياء وملابس',
+        followers: 32100,
+        logo: 'https://images.unsplash.com/photo-1520006403909-838d6b92c22e?w=150&h=150&fit=crop',
+        cover: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=200&fit=crop',
+        isVerified: false
+      },
+      {
+        id: 'store-4',
+        name: 'إعمار العقارية',
+        category: 'عقارات وأراضي',
+        followers: 9800,
+        logo: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=150&h=150&fit=crop',
+        cover: 'https://images.unsplash.com/photo-1503708928676-1cb796a0891e?w=600&h=200&fit=crop',
+        isVerified: true
+      }
+    ];
+
+    /* ── Ads (مميزة + عادية) ── */
+    this.allAds = [
+      /* ─── Featured / VIP ─── */
+      {
+        id: 1, title: 'تويوتا لاندكروزر 2023 فل كامل - مجمرك',
+        description: 'سيارة نظيفة جداً فحص كامل وارد أمريكي', price: 28500000, negotiable: true,
+        city: 'صنعاء', category: 'vehicles', publisherName: 'معرض الأفق للسيارات',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1503376710359-5cbd1752b123?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ ساعتين', viewsCount: 1540, isFeatured: true, isFavorite: false
+      },
+      {
+        id: 2, title: 'فيلا راقية للبيع في حي الصافية',
+        description: 'فيلا 3 أدوار تشطيب سوبر لوكس مع حديقة وموقف سيارات', price: 150000000, negotiable: false,
+        city: 'صنعاء', category: 'real-estate', publisherName: 'مؤسسة إعمار العقارية',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 5 ساعات', viewsCount: 1820, isFeatured: true, isFavorite: false
+      },
+      {
+        id: 3, title: 'آيفون 15 برو ماكس 256 جيجا - جديد مسكر',
+        description: 'جهاز أصلي مع ضمان سنة من المتجر', price: 850000, negotiable: true,
+        city: 'عدن', category: 'electronics', publisherName: 'مركز التقنية الحديثة',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ ساعة', viewsCount: 3100, isFeatured: true, isFavorite: false
+      },
+      {
+        id: 4, title: 'هيونداي أكسنت 2022 أوتوماتيك نظيفة',
+        description: 'سيارة نظيفة جداً ماشية 35 ألف كيلو', price: 8500000, negotiable: true,
+        city: 'تعز', category: 'vehicles', publisherName: 'معرض اليمن السعيد',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1589149098525-e22194bd139e?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 6 ساعات', viewsCount: 890, isFeatured: true, isFavorite: false
+      },
+
+      /* ─── Recent / Regular ─── */
+      {
+        id: 4, title: 'طقم جلوس فاخر 7 مقاعد',
+        description: 'خشب زان أصلي، قماش تركي، استخدام نظيف جداً', price: 180000, negotiable: true,
+        city: 'إب', category: 'furniture', publisherName: 'أحمد سعيد',
+        publisherType: 'individual', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'أمس', viewsCount: 890, isFeatured: true, isFavorite: true
+      },
+      {
+        id: 3, title: 'لابتوب ديل XPS 15 للألعاب والتصميم',
+        description: 'كور i7 الجيل الحادي عشر، رام 32، كرت شاشة 4 جيجا', price: 450000, negotiable: true,
+        city: 'عدن', category: 'electronics', publisherName: 'محمد عبدالله',
+        publisherType: 'individual', image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ ساعتين', viewsCount: 310, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 7, title: 'طقم كنب جديد تفصيل فاخر 7 مقاعد',
+        description: 'خشب زان درجة أولى قماش إيطالي', price: 450000, negotiable: true,
+        city: 'صنعاء', category: 'furniture', publisherName: 'ورشة الإبداع للأثاث',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 4 ساعات', viewsCount: 220, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 8, title: 'كيا سبورتاج 2021 دفع رباعي بانوراما',
+        description: 'فل كامل شاشة ملاحة كاميرا خلفية', price: 12000000, negotiable: false,
+        city: 'عدن', category: 'vehicles', publisherName: 'ياسر العمري',
+        publisherType: 'individual', image: 'https://images.unsplash.com/photo-1503376710359-5cbd1752b123?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 7 ساعات', viewsCount: 670, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 9, title: 'أرض سكنية 500 لبنة - مذبح صنعاء',
+        description: 'أرض مسورة وجاهزة للبناء موقع ممتاز', price: 35000000, negotiable: true,
+        city: 'صنعاء', category: 'real-estate', publisherName: 'مكتب الثقة العقاري',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'أمس', viewsCount: 430, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 10, title: 'سامسونج جالكسي S24 الترا 512 جيجا',
+        description: 'جديد مع كامل ملحقاته الأصلية وكفالة', price: 720000, negotiable: false,
+        city: 'تعز', category: 'electronics', publisherName: 'منصور القاضي',
+        publisherType: 'individual', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 3 ساعات', viewsCount: 150, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 5, title: 'مطلوب مهندس مدني متفرغ',
+        description: 'مطلوب مهندس بخبرة 5 سنوات للعمل في شركة مقاولات رائدة', price: 0, negotiable: false,
+        city: 'صنعاء', category: 'jobs', publisherName: 'شركة الإعمار',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ يومين', viewsCount: 1150, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 12, title: 'ثوب يمني فاخر مطرز يدوياً',
+        description: 'تصميم تراثي أصيل أجود الأقمشة', price: 85000, negotiable: true,
+        city: 'صنعاء', category: 'fashion', publisherName: 'متجر الأصالة اليمنية',
+        publisherType: 'establishment', image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 8 ساعات', viewsCount: 340, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 13, title: 'خروف بلدي سمين - جاهز للذبح',
+        description: 'عمره سنة ونصف تغذية طبيعية', price: 120000, negotiable: true,
+        city: 'ذمار', category: 'animals', publisherName: 'عبدالله الشرفي',
+        publisherType: 'individual', image: 'https://images.unsplash.com/photo-1484557985045-edf85e08da73?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 3 ساعات', viewsCount: 180, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 14, title: 'فني صيانة تكييفات ومبردات مركزية',
+        description: 'خبرة 10 سنوات جميع الأنواع تركيب وصيانة', price: 0, negotiable: false,
+        city: 'عدن', category: 'services', publisherName: 'هشام عبدالوهاب',
+        publisherType: 'individual', image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a268e?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 5 ساعات', viewsCount: 320, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 6, title: 'دراجة نارية سوزوكي 2021',
+        description: 'مكينة نظيفة وسحبية ممتازة، مسجلة ومرقمة', price: 350000, negotiable: true,
+        city: 'الحديدة', category: 'vehicles', publisherName: 'علي كمال',
+        publisherType: 'individual', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=400&q=80',
+        timeAgo: 'منذ 5 ساعات', viewsCount: 520, isFeatured: false, isFavorite: false
+      },
+      {
+        id: 16, title: 'غسالة أوتوماتيك سامسونج 8 كيلو جديدة',
+        description: 'موديل 2024 ضمان المصنع سنتين', price: 195000, negotiable: false,
+        city: 'صنعاء', category: 'electronics', publisherName: 'معرض بيت الكهربائيات',
+        publisherType: 'establishment', image: 'https://placehold.co/400x260/6366F1/FFF?text=Samsung+Washer+8KG',
+        timeAgo: 'منذ 10 ساعات', viewsCount: 150, isFeatured: false, isFavorite: false
+      },
+    ];
+
+    // Assign horizontal groups
+    this.featuredAds = this.allAds.filter(a => a.isFeatured);
+    this.recentAds = this.allAds.slice(0, 12);
+    
+    // Simulate trending
+    this.trendingAds = [...this.allAds].sort((a, b) => b.viewsCount - a.viewsCount).slice(0, 6);
+    // Simulate recently viewed
+    this.recentlyViewedAds = [...this.allAds].slice(2, 8);
+    // Extract Vehicles
+    this.vehicleAds = this.allAds.filter(a => a.category === 'vehicles').slice(0, 8);
+    // Extract Electronics
+    this.electronicsAds = this.allAds.filter(a => a.category === 'electronics').slice(0, 8);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     FILTERING & GEOLOCATION
+     ══════════════════════════════════════════════════════════════════════ */
+  findNearbyAds(): void {
+    if (navigator.geolocation) {
+      this.isLocating = true;
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          this.isLocating = false;
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          this.router.navigate(['/category', 'all'], { queryParams: { nearby: 'true', lat, lng } });
+        },
+        (error) => {
+          this.isLocating = false;
+          alert('يرجى السماح بصلاحية الموقع لعرض الإعلانات القريبة منك');
+        }
+      );
+    } else {
+      alert('المتصفح الخاص بك لا يدعم تحديد الموقع');
+    }
+  }
+
+  selectCategory(catId: string): void {
+    this.router.navigate(['/category', catId]);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     AD ACTIONS
+     ══════════════════════════════════════════════════════════════════════ */
+  toggleFavorite(ad: Ad, event: Event): void {
+    event.stopPropagation();
+    ad.isFavorite = !ad.isFavorite;
+    this.favoriteCount += ad.isFavorite ? 1 : -1;
+  }
+
+  openAdDetails(ad: Ad): void {
+    this.router.navigate(['/ad-details', ad.id]);
+  }
+
+  navigateToAddAd(): void {
+    this.router.navigate(['/add-ad']);
+  }
+
+  navigateToLogin(): void {
+    this.router.navigate(['/login']);
+  }
+
+  navigateToRegister(): void {
+    this.router.navigate(['/register']);
+  }
+
+  /* ── Helpers ── */
+  getCategoryName(catId: string): string {
+    return this.categories.find(c => c.id === catId)?.name ?? catId;
+  }
+
+  formatPrice(price: number): string {
+    if (price === 0) return 'اتصل بالمعلن';
+    return price.toLocaleString('ar-YE');
+  }
+
+  get totalAdsCount(): number {
+    return this.featuredAds.length + this.recentAds.length;
+  }
+}

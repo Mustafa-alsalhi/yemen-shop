@@ -1,0 +1,198 @@
+<div class="page-container animation-fade-in">
+  
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>إدارة البلاغات والشكاوى</h2>
+      <p>مركز مراجعة شكاوى المستخدمين واتخاذ الإجراءات التأديبية</p>
+    </div>
+  </div>
+
+  <div class="filters-card card">
+    <div class="filters-header">
+      <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+        <input type="text" placeholder="البحث برقم البلاغ (REP-XXX) أو اسم المُبلغ..." (input)="onSearch($event)">
+      </div>
+      
+      <div class="dropdown-filters">
+        <select class="filter-select" [(ngModel)]="selectedStatus" (change)="onFilterChange()">
+          <option *ngFor="let s of statusList" [value]="s">{{ s === 'الكل' ? 'حالة البلاغ (الكل)' : s }}</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="selectedTargetType" (change)="onFilterChange()">
+          <option *ngFor="let t of targetTypeList" [value]="t">{{ t === 'الكل' ? 'نوع المستهدف (الكل)' : t }}</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="selectedReason" (change)="onFilterChange()">
+          <option *ngFor="let r of reasonList" [value]="r">{{ r === 'الكل' ? 'سبب البلاغ (الكل)' : r }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card card mt-4 animation-fade-in">
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>رقم البلاغ</th>
+            <th>المُبلغ وتاريخ التقديم</th>
+            <th>نوع المحتوى / السبب</th>
+            <th>الحالة</th>
+            <th class="text-center">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (report of filteredReports; track report.id) {
+            <tr>
+              <td>
+                <span class="report-id" dir="ltr">{{ report.id }}</span>
+              </td>
+              <td>
+                <div class="meta-cell">
+                  <span class="main-text">{{ report.reporterName }}</span>
+                  <span class="sub-text" dir="ltr">{{ report.date }}</span>
+                </div>
+              </td>
+              <td>
+                <div class="reason-cell">
+                  <span class="target-badge">{{ report.targetType }}</span>
+                  <span class="reason-title">{{ report.shortReason }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" 
+                  [class.badge-new]="report.status === 'جديد'"
+                  [class.badge-review]="report.status === 'قيد المراجعة'"
+                  [class.badge-resolved]="report.status === 'تم اتخاذ إجراء'"
+                  [class.badge-dismissed]="report.status === 'ملغى'">
+                  {{ report.status }}
+                </span>
+              </td>
+              <td>
+                <div class="center-actions">
+                  <button class="btn-primary-bold" (click)="openReviewModal(report)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.5 6.027a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm-1.5 1.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm2.5-.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm-1.5 1.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm-6.5-3h1v1h1v1h-1v1h-1v-1h-1v-1h1v-1z"/><path d="M3.051 3.26a.5.5 0 0 1 .354-.613l1.932-.518a.5.5 0 0 1 .62.39c.655-.079 1.35-.117 2.043-.117.72 0 1.443.041 2.12.126a.5.5 0 0 1 .622-.399l1.932.518a.5.5 0 0 1 .306.729c.14.09.266.19.373.297.408.408.78 1.05 1.068 1.777.253.639.464 1.424.567 2.224.103.8.092 1.636-.086 2.404-.19.822-.527 1.56-.99 2.115-.463.555-1.045.92-1.688 1.054-.3.061-.634.098-1.002.11-.968.03-2.155.03-3.088.03-1.003 0-2.26 0-3.32-.03-.362-.012-.684-.049-.974-.11-.643-.134-1.225-.5-1.688-1.054-.463-.555-.8-1.293-.99-2.115-.178-.768-.189-1.604-.086-2.404.103-.8.314-1.585.567-2.224.288-.727.66-1.37 1.068-1.777a2.536 2.536 0 0 1 .373-.297A.5.5 0 0 1 3.051 3.26zm3.568.14a1.5 1.5 0 0 1 2.762 0l1.631-.437a3.468 3.468 0 0 0-4.024 0l1.631.437zM4.364 4.542a1.865 1.865 0 0 0-.256.23c-.328.328-.66 1-.926 1.67-.213.535-.4 1.258-.49 1.968-.088.68-.075 1.345.068 1.963.141.608.411 1.157.734 1.545.321.385.7.674 1.127.76.28.057.575.093.9.105 1.041.033 2.378.033 3.486.033 1.036 0 2.298 0 3.208-.033.314-.012.6-.048.87-.105.428-.086.807-.375 1.128-.76.323-.388.593-.937.734-1.545.143-.618.156-1.283.068-1.963-.09-.71-.277-1.433-.49-1.968-.266-.67-.598-1.342-.926-1.67a1.865 1.865 0 0 0-.256-.23L12.3 4.96c-.309-.168-.646-.35-1.002-.533l-.156.417a.5.5 0 1 1-.936-.35l.135-.36a10.027 10.027 0 0 0-.825-.133 10.035 10.035 0 0 0-3.03 0 10.027 10.027 0 0 0-.825.133l.135.36a.5.5 0 1 1-.936.35l-.156-.417c-.356.183-.693.365-1.002.533L4.364 4.542z"/></svg>
+                    مراجعة واتخاذ قرار
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">لا توجد بلاغات مطابقة لخيارات البحث أو الفلترة</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Resolution Split-Modal -->
+  @if (isResolutionModalOpen && selectedReport) {
+    <div class="modal-backdrop fade-in" (click)="closeReviewModal()">
+      <div class="modal-dialog split-modal slide-up" (click)="$event.stopPropagation()">
+        
+        <div class="modal-header">
+          <div class="header-titles d-flex items-center gap-3">
+            <h3>تفاصيل ومراجعة البلاغ</h3>
+            <span class="report-id-large" dir="ltr">{{ selectedReport.id }}</span>
+            <span class="status-badge"
+              [class.badge-new]="selectedReport.status === 'جديد'"
+              [class.badge-review]="selectedReport.status === 'قيد المراجعة'"
+              [class.badge-resolved]="selectedReport.status === 'تم اتخاذ إجراء'"
+              [class.badge-dismissed]="selectedReport.status === 'ملغى'">
+              {{ selectedReport.status }}
+            </span>
+          </div>
+          <button class="btn-close" (click)="closeReviewModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+          </button>
+        </div>
+
+        <div class="split-body">
+          <!-- Left/Right depending on RTL, Section 1: Complaint details -->
+          <div class="split-panel complaint-details">
+            <h4 class="section-title text-danger">محتوى البلاغ</h4>
+            
+            <div class="meta-row mt-3">
+              <span class="meta-label">مقدم البلاغ:</span>
+              <span class="meta-val fw-bold">{{ selectedReport.reporterName }}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">تاريخ البلاغ:</span>
+              <span class="meta-val" dir="ltr">{{ selectedReport.date }}</span>
+            </div>
+            
+            <div class="reason-box mt-3">
+              <span class="box-label">السبب المصنف:</span>
+              <strong>{{ selectedReport.reasonCategory }}</strong>
+            </div>
+            
+            <div class="mt-4">
+              <span class="box-label">الشرح التفصيلي للشكوى:</span>
+              <p class="description-text">{{ selectedReport.fullDescription }}</p>
+            </div>
+
+            <!-- Show past action if already resolved -->
+            @if (selectedReport.status === 'تم اتخاذ إجراء' || selectedReport.status === 'ملغى') {
+              <div class="resolved-info-box mt-4">
+                <h5>قرار الإدارة السابق: {{ selectedReport.actionTaken }}</h5>
+                <p>{{ selectedReport.adminNote }}</p>
+              </div>
+            }
+
+          </div>
+
+          <!-- Section 2: Reported Content Snapshot -->
+          <div class="split-panel target-snapshot">
+            <h4 class="section-title">المحتوى المُبلغ عنه (Snapshot)</h4>
+            
+            <div class="snapshot-card mt-3">
+              <div class="snapshot-header">
+                <span class="target-type-tag">{{ selectedReport.targetType }}</span>
+                <span class="target-id" dir="ltr">{{ selectedReport.targetSnapshot.id }}</span>
+              </div>
+              <div class="snapshot-img-wrapper">
+                <img [src]="selectedReport.targetSnapshot.image" alt="Target Image">
+              </div>
+              <div class="snapshot-info">
+                <h5>{{ selectedReport.targetSnapshot.title }}</h5>
+                <p>{{ selectedReport.targetSnapshot.ownerName }}</p>
+              </div>
+              <button class="btn-outline-primary w-100 mt-3">الانتقال لصفحة التفاصيل الشاملة للمحتوى</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Action Area -->
+        <div class="modal-action-area">
+          <form [formGroup]="resolutionForm" class="w-100">
+            <div class="form-group pb-3 border-bottom">
+              <label>الملاحظات الإدارية / التبرير الداخلي لاتخاذ القرار (سجل داخلي إجباري):</label>
+              <textarea class="form-control" formControlName="adminNote" rows="3" placeholder="اكتب مبررات القرار هنا ليتم حفظه للرجوع إليه مستقبلا..."></textarea>
+              <span class="error-text" *ngIf="resolutionForm.get('adminNote')?.touched && resolutionForm.get('adminNote')?.invalid">
+                يجب كتابة مبرر أو ملاحظة للإغلاق لا تقل عن 5 أحرف.
+              </span>
+            </div>
+
+            <div class="modal-actions pt-3">
+              <!-- Admin decision buttons -->
+              <button type="button" class="btn-secondary" (click)="submitAction('تجاهل')" [disabled]="isSubmitting">
+                تجاهل البلاغ (لا توجد مخالفة)
+              </button>
+              <button type="button" class="btn-warning" (click)="submitAction('إنذار')" [disabled]="isSubmitting">
+                توجيه إنذار رسمي
+              </button>
+              <button type="button" class="btn-danger-full" (click)="submitAction('حذف')" [disabled]="isSubmitting">
+                حذف المحتوى بشكل نهائي
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>

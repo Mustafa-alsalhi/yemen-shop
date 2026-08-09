@@ -1,0 +1,27 @@
+<section class="hero-slider-section" (mouseenter)="onHoverEnter()" (mouseleave)="onHoverLeave()">
+  <div class="slider-container">
+    <div 
+      class="slider-track" 
+      [style.transform]="'translateX(' + (-currentIndex * 100) + '%)'">
+      
+      <!-- Each Slide -->
+      <div class="slide" *ngFor="let slide of slides" (click)="onSlideClick(slide.linkUrl)">
+        <img [src]="slide.imageUrl" [alt]="slide.altText" class="slide-image">
+      </div>
+      
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="nav-btn prev-btn" (click)="prevSlide()">❮</button>
+    <button class="nav-btn next-btn" (click)="nextSlide()">❯</button>
+
+    <!-- Pagination Dots -->
+    <div class="pagination-dots">
+      <span *ngFor="let slide of slides; let i = index" 
+            class="dot" 
+            [class.active]="i === currentIndex" 
+            (click)="goToSlide(i)">
+      </span>
+    </div>
+  </div>
+</section>

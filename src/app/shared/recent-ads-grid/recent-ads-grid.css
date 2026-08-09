@@ -1,0 +1,65 @@
+.recent-ads-section {
+  padding: 2rem 0 3rem;
+  background-color: var(--brand-off-white, #F8FAFC);
+}
+
+.grid-container {
+  max-width: var(--container-max, 1320px);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--brand-dark-teal);
+  margin: 0;
+}
+
+.view-all-btn {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-water-green);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.view-all-btn:hover {
+  opacity: 0.8;
+  color: var(--brand-dark-teal);
+  text-decoration: underline;
+}
+
+/* 
+  Responsive Grid Layout
+  - Base: 1 column (Mobile)
+  - Medium: 2 columns (Tablet) 
+  - Large: 4 columns (Desktop)
+*/
+.ads-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 Column default */
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .ads-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 Columns */
+  }
+}
+
+@media (min-width: 1024px) {
+  .ads-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 Columns */
+  }
+}

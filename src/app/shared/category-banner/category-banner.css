@@ -1,0 +1,111 @@
+.category-banner-section {
+    padding: 2rem 0 1rem;
+    background-color: var(--brand-card-white, #ffffff);
+}
+
+.banner-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.banner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.banner-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--brand-dark-teal);
+    margin: 0;
+}
+
+.view-all-btn {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand-water-green);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.view-all-btn:hover {
+    color: var(--brand-dark-teal);
+    text-decoration: underline;
+}
+
+.category-list {
+    display: grid;
+    /* This creates fluid columns automatically filling space */
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1.25rem;
+    padding: 0.5rem 0 1rem 0;
+    margin: 0;
+    list-style: none;
+}
+
+.category-item {
+    display: flex;
+    justify-content: center;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    width: 100%; /* Take full width of the grid cell */
+    max-width: 150px;
+    padding: 1.5rem 0.5rem; /* Larger padding for elegance */
+    background: var(--brand-card-white, #FFFFFF);
+    border-radius: var(--radius-2xl, 24px); /* Much softer rounded corners */
+    border: 1px solid var(--border-light, #e2e8f0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.category-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background-color: var(--brand-off-white, #F8FAFC); 
+    border-radius: 50%;
+    color: var(--brand-water-green);
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-water-green);
+}
+
+.category-card:hover .category-icon-wrapper {
+    background-color: var(--brand-water-green);
+    color: #ffffff;
+}
+
+.category-icon {
+    width: 28px;
+    height: 28px;
+    transition: transform 0.3s;
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1.1);
+}
+
+.category-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--brand-dark-teal);
+    text-align: center;
+    line-height: 1.3;
+}

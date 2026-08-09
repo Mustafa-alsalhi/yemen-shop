@@ -1,0 +1,79 @@
+<div class="page-container animation-fade-in">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>الملف الشخصي</h2>
+      <p>إدارة بيانات حسابك الشخصي وكلمة المرور بشكل آمن</p>
+    </div>
+  </div>
+
+  <div class="profile-layout">
+    
+    <!-- Profile Basic Info Card -->
+    <div class="card p-4">
+      <h3 class="card-title">البيانات الأساسية</h3>
+      
+      <div class="profile-image-section">
+        <div class="image-wrapper">
+          <img [src]="profileImagePreview" alt="Profile avatar"/>
+        </div>
+        <div class="image-actions">
+          <button class="btn-outline" (click)="fileInput.click()">تغيير الصورة</button>
+          <input type="file" #fileInput hidden accept="image/*" (change)="onImageChange($event)">
+          <span class="text-muted text-sm d-block mt-2">JPG أو PNG لا تتجاوز 2 ميجابايت</span>
+        </div>
+      </div>
+
+      <form [formGroup]="basicInfoForm" (ngSubmit)="saveBasicInfo()" class="mt-4 form-layout">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" class="form-control" formControlName="fullName">
+          <span class="error-text" *ngIf="basicInfoForm.get('fullName')?.invalid && basicInfoForm.get('fullName')?.touched">يرجى إدخال اسم صحيح.</span>
+        </div>
+
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" class="form-control" formControlName="email" dir="ltr">
+          <span class="error-text" *ngIf="basicInfoForm.get('email')?.invalid && basicInfoForm.get('email')?.touched">صيغة بريد غير صحيحة.</span>
+        </div>
+
+        <div class="form-actions mt-3">
+          <button type="submit" class="btn-primary-bold">حفظ الاستمارة</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Password Change Card -->
+    <div class="card p-4">
+      <h3 class="card-title">تغيير كلمة المرور</h3>
+      <p class="text-muted text-sm mb-4">إن تعيين كلمة مرور قوية يحمي حسابك من الوصول غير المصرح به.</p>
+
+      <form [formGroup]="passwordForm" (ngSubmit)="savePassword()" class="form-layout">
+        
+        <div class="form-group">
+          <label>كلمة المرور الحالية</label>
+          <input type="password" class="form-control" formControlName="currentPassword" dir="ltr">
+          <span class="error-text" *ngIf="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched">هذا الحقل مطلوب.</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" class="form-control" formControlName="newPassword" dir="ltr">
+          <span class="error-text" *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched">كلمة المرور يجب أن لا تقل عن 8 أحرف.</span>
+        </div>
+
+        <div class="form-group">
+          <label>تأكيد كلمة المرور الجديدة</label>
+          <input type="password" class="form-control" formControlName="confirmPassword" dir="ltr">
+          <span class="error-text" *ngIf="passwordForm.get('confirmPassword')?.hasError('passwordMismatch') && passwordForm.get('confirmPassword')?.touched">كلمات المرور غير متطابقة.</span>
+        </div>
+
+        <div class="form-actions mt-3">
+          <button type="submit" class="btn-primary-bold" [disabled]="passwordForm.invalid">تحديث كلمة المرور</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

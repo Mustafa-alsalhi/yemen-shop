@@ -1,0 +1,183 @@
+<div class="page-container animation-fade-in relative">
+  
+  <!-- Sticky Toolbar -->
+  <div class="toolbar sticky-toolbar d-flex justify-between items-center bg-card p-4 border-bottom">
+    <div class="header-titles">
+      <h2 class="m-0 text-brand">إضافة إعلان جديد</h2>
+      <p class="text-sm text-muted mt-1 m-0">نشر وتحرير إعلانات مخصصة للمنشآت والمستخدمين</p>
+    </div>
+    
+    <div class="actions-group d-flex gap-2">
+      <button class="btn-cancel d-flex items-center gap-2" (click)="goBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>
+        رجوع للقائمة
+      </button>
+      <button class="btn-primary-bold d-flex items-center gap-2" (click)="publishAd()" [disabled]="isPublishing">
+        @if (isPublishing) {
+          <svg class="spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+          جاري النشر...
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3.5 6a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-8a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 1 0-1h2A1.5 1.5 0 0 1 14 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-8A1.5 1.5 0 0 1 3.5 5h2a.5.5 0 0 1 0 1h-2z"/><path fill-rule="evenodd" d="M7.646.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 1.707V10.5a.5.5 0 0 1-1 0V1.707L5.354 3.854a.5.5 0 1 1-.708-.708l3-3z"/></svg>
+          نشر الإعلان
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="adForm" class="form-layout d-flex flex-column gap-3 p-4">
+
+      <!-- Error Message if invalid -->
+      <div class="error-banner mb-2" *ngIf="adForm.invalid && adForm.touched">
+        يرجى إكمال جميع الحقول الإجبارية وأقسام الوسائط لتمكين نشر الإعلان.
+      </div>
+
+      <!-- Card 1: Ad Owner -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/></svg>
+          مالك الإعلان (Ad Owner)
+        </h3>
+        
+        <div class="form-group mb-0">
+          <label>اختر المنشأة أو المستخدم صاحب الإعلان <span class="required">*</span></label>
+          <div class="custom-select-wrapper relative">
+            <select class="form-control" formControlName="ownerId">
+              <option value="" disabled selected>-- اختر من القائمة --</option>
+              @for (user of users; track user.id) {
+                <option [value]="user.id">{{ user.name }} ({{ user.type }})</option>
+              }
+            </select>
+            <div class="select-indicator">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
+            </div>
+          </div>
+          <span class="error-text mt-1" *ngIf="adForm.get('ownerId')?.invalid && adForm.get('ownerId')?.touched">مطلوب تحديد الجهة المصدرة للإعلان.</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Basic Details -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M14.5 3h-13a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path fill-rule="evenodd" d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/><circle cx="3" cy="5.5" r=".5"/><circle cx="3" cy="8" r=".5"/><circle cx="3" cy="10.5" r=".5"/></svg>
+          التفاصيل الأساسية (Basic Details)
+        </h3>
+        
+        <div class="form-grid">
+          <div class="form-group flex-2">
+            <label>عنوان الإعلان (Title) <span class="required">*</span></label>
+            <input type="text" class="form-control" formControlName="title" placeholder="اكتب عنواناً جذاباً ووصفياً للإعلان...">
+            <span class="error-text mt-1" *ngIf="adForm.get('title')?.invalid && adForm.get('title')?.touched">أدخل عنواناً واضحاً لا يقل عن 5 أحرف.</span>
+          </div>
+
+          <div class="form-group flex-1">
+            <label>السعر <span class="required">*</span> <span class="text-xs text-muted font-normal">(بالعملة الافتراضية للمنصة)</span></label>
+            <input type="number" class="form-control font-code" formControlName="price" placeholder="0.00" min="0">
+            <span class="error-text mt-1" *ngIf="adForm.get('price')?.invalid && adForm.get('price')?.touched">أدخل سعراً صالحاً.</span>
+          </div>
+        </div>
+
+        <div class="form-group mt-3">
+          <label>الوصف الشامل للإعلان (Description) <span class="required">*</span></label>
+          <textarea class="form-control textarea-lg" formControlName="description" placeholder="فصّل حالة المنتج، مميزاته، وأي متطلبات أو بيانات تهم المشتري..."></textarea>
+          <span class="error-text mt-1" *ngIf="adForm.get('description')?.invalid && adForm.get('description')?.touched">أدخل وصفاً مفصلاً لا يقل عن 20 حرفاً.</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Categories & Attributes -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/></svg>
+          التصنيف والخصائص (Classification)
+        </h3>
+
+        <div class="form-grid">
+          <div class="form-group flex-1">
+            <label>التصنيف الرئيسي <span class="required">*</span></label>
+            <div class="custom-select-wrapper">
+              <select class="form-control" formControlName="categoryId">
+                <option value="" disabled selected>-- اختر التصنيف --</option>
+                @for (cat of categories; track cat.id) {
+                  <option [value]="cat.id">{{ cat.name }}</option>
+                }
+              </select>
+              <div class="select-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg></div>
+            </div>
+          </div>
+          
+          <div class="form-group flex-1">
+            <label>التصنيف الفرعي <span class="required">*</span></label>
+            <div class="custom-select-wrapper">
+              <select class="form-control" formControlName="subCategoryId">
+                <option value="" disabled selected>-- القسم الفرعي --</option>
+                @for (sub of selectedCategorySubs; track sub.id) {
+                  <option [value]="sub.id">{{ sub.name }}</option>
+                }
+              </select>
+              <div class="select-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Field Simulator -->
+          <div class="form-group flex-1">
+            <label>المنطقة / الموقع الجغرافي <span class="required">*</span> <span class="badge-dynamic">خاصية ديناميكية</span></label>
+            <div class="custom-select-wrapper">
+              <select class="form-control" formControlName="regionId">
+                <option value="" disabled selected>-- حدد المدينة --</option>
+                <option value="sanaa">صنعاء</option>
+                <option value="aden">عدن</option>
+                <option value="taiz">تعز</option>
+              </select>
+              <div class="select-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Multimedia Upload -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4 d-flex justify-between items-center">
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2zM14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1zM2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1h-10z"/></svg>
+            الوسائط المتعددة (Multimedia & Images)
+          </div>
+          <span class="text-sm font-normal text-muted" *ngIf="uploadedImages.length > 0">{{ uploadedImages.length }} صورة مرفقة</span>
+        </h3>
+        
+        <!-- Dropzone Simulation -->
+        <div class="upload-zone mb-3 relative">
+          <input type="file" multiple class="file-input-hidden" accept="image/*" (change)="onFileChange($event)">
+          <div class="upload-placeholder" [class.compact]="uploadedImages.length > 0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 12.293V.5A.5.5 0 0 1 8 0z"/><path fill-rule="evenodd" d="M1 14.5A1.5 1.5 0 0 1 2.5 13h11a1.5 1.5 0 0 1 1.5 1.5V15H1v-.5z"/></svg>
+            <h4 class="mt-2 m-0 text-main font-bold">اسحب صور الإعلان أو اضغط للرفع هنا</h4>
+            <p class="text-sm text-muted mt-1 m-0">يمكنك رفع عدة صور بضغطة واحدة (دعم JPG، PNG، WEBP)</p>
+          </div>
+        </div>
+        <span class="error-text" *ngIf="uploadedImages.length === 0">يجب رفع صورة واحدة على الأقل.</span>
+
+        <!-- Gallery Grid -->
+        @if(uploadedImages.length > 0) {
+          <div class="gallery-grid mt-4">
+            @for (img of uploadedImages; track img.url; let i = $index) {
+              <div class="gallery-item-card relative" [class.primary]="img.isPrimary">
+                <img [src]="img.url" alt="Uploaded photo" class="b-radius">
+                
+                @if(img.isPrimary) {
+                  <div class="badge-primary-img">الصورة الرئيسية</div>
+                }
+
+                <div class="gallery-actions">
+                  <button type="button" class="btn-action-view" *ngIf="!img.isPrimary" (click)="setPrimaryImage(i)">اعتماد كرئيسية</button>
+                  <button type="button" class="btn-action-del" (click)="removeImage(i)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+    </form>
+  </div>
+</div>

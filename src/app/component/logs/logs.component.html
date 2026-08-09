@@ -1,0 +1,88 @@
+<div class="page-container animation-fade-in">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>سجل النشاطات</h2>
+      <p>مراقبة شاملة لكافة العمليات التي ينفذها المشرفون والإداريون داخل لوحة التحكم</p>
+    </div>
+  </div>
+
+  <div class="card p-0">
+    <!-- Toolbar -->
+    <div class="toolbar p-3 border-bottom d-flex flex-wrap gap-3 items-center bg-gray-50">
+      
+      <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+        </svg>
+        <input type="text" placeholder="البحث عن اسم المشرف أو تفاصيل..." [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+      </div>
+
+      <div class="filters d-flex gap-2 flex-wrap ml-auto">
+        <!-- Date Picker simulation (native input type date) -->
+        <input type="date" class="filter-input" title="الفلترة بالتاريخ">
+        
+        <select class="filter-select" [(ngModel)]="filterActionType" (ngModelChange)="applyFilters()">
+          <option value="all">كافة الإجراءات</option>
+          <option value="add">إضافة (إدخال)</option>
+          <option value="edit">تعديل (تحديث)</option>
+          <option value="delete">حذف قطعي</option>
+          <option value="approve">اعتماد / موافقة</option>
+          <option value="suspend">إيقاف / حظر</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Readonly Table -->
+    <div class="table-responsive">
+      <table class="custom-table read-only-table">
+        <thead>
+          <tr>
+            <th>المشرف (Admin)</th>
+            <th class="text-center">الإجراء (Action)</th>
+            <th>التفاصيل (Details)</th>
+            <th>التاريخ والوقت</th>
+            <th>عنوان IP</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (log of filteredLogs; track log.id) {
+            <tr>
+              <td>
+                <div class="admin-cell">
+                  <img [src]="log.adminAvatar" [alt]="log.adminName" class="admin-avatar">
+                  <span class="font-bold text-main">{{ log.adminName }}</span>
+                </div>
+              </td>
+              <td class="text-center">
+                <span class="action-badge" [ngClass]="'badge-' + log.actionType">
+                  {{ log.actionType === 'add' ? 'إضافة' : 
+                     log.actionType === 'edit' ? 'تعديل' :
+                     log.actionType === 'delete' ? 'حذف' :
+                     log.actionType === 'approve' ? 'اعتماد' : 'إيقاف' }}
+                </span>
+              </td>
+              <td>
+                <span class="text-main d-block font-md">{{ log.details }}</span>
+              </td>
+              <td>
+                <span class="text-muted d-block text-sm font-code" dir="ltr">{{ log.timestamp }}</span>
+              </td>
+              <td>
+                <span class="text-muted text-sm font-code">{{ log.ipAddress }}</span>
+              </td>
+            </tr>
+          }
+          @if (filteredLogs.length === 0) {
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  لا توجد سجلات تطابق عوامل التصفية الحالية.
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

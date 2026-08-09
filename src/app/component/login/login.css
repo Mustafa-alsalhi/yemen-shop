@@ -9,7 +9,7 @@
 
 .login-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+  background: linear-gradient(135deg, #022c22 0%, #134e4a 50%, #0f766e 100%);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -30,7 +30,7 @@
 .shape-1 {
   width: 350px;
   height: 350px;
-  background: #6366f1;
+  background: #14b8a6;
   top: -60px;
   left: -60px;
 }
@@ -38,15 +38,20 @@
 .shape-2 {
   width: 400px;
   height: 400px;
-  background: #a855f7;
+  background: #f97316;
   bottom: -80px;
   right: -80px;
   animation-delay: -5s;
 }
 
 @keyframes float {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-40px, -40px) scale(1.1); }
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-40px, -40px) scale(1.1);
+  }
 }
 
 /* Login Card with Smooth Entry Animation */
@@ -68,6 +73,7 @@
     opacity: 0;
     transform: scale(0.94) translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -84,8 +90,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  color: #2563eb;
+  background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+  color: #0f766e;
   font-weight: 700;
   font-size: 0.9rem;
   padding: 0.4rem 1rem;
@@ -132,14 +138,14 @@
 
 .forgot-link {
   font-size: 0.8rem;
-  color: #6366f1;
+  color: #14b8a6;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .forgot-link:hover {
-  color: #4f46e5;
+  color: #0f766e;
   text-decoration: underline;
 }
 
@@ -176,13 +182,13 @@
 }
 
 .input-wrapper input:focus {
-  border-color: #6366f1;
+  border-color: #14b8a6;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
 }
 
-.input-wrapper input:focus ~ .input-icon {
-  color: #6366f1;
+.input-wrapper input:focus~.input-icon {
+  color: #14b8a6;
 }
 
 .toggle-eye {
@@ -190,7 +196,7 @@
   left: 0.8rem;
   background: none;
   border: none;
-  color: #6366f1;
+  color: #14b8a6;
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
@@ -228,12 +234,12 @@
   background: #f8fafc;
 }
 
-.custom-checkbox input:checked ~ .checkmark {
-  background: #6366f1;
-  border-color: #6366f1;
+.custom-checkbox input:checked~.checkmark {
+  background: #f97316;
+  border-color: #f97316;
 }
 
-.custom-checkbox input:checked ~ .checkmark::after {
+.custom-checkbox input:checked~.checkmark::after {
   content: '✓';
   color: white;
   font-size: 0.82rem;
@@ -249,9 +255,19 @@
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
 }
 
 /* Submit Button */
@@ -264,7 +280,7 @@
   padding: 0.95rem;
   border: none;
   border-radius: 14px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
   color: #ffffff;
   font-weight: 700;
   font-size: 1.05rem;
@@ -274,13 +290,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
   transition: all 0.3s ease;
 }
 
 .submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.5);
+  box-shadow: 0 15px 30px -5px rgba(249, 115, 22, 0.5);
 }
 
 .submit-btn:disabled {
@@ -301,7 +317,7 @@
 }
 
 .link-bold {
-  color: #4f46e5;
+  color: #f97316;
   font-weight: 700;
   text-decoration: none;
   transition: all 0.2s ease;

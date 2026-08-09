@@ -1,0 +1,91 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-header',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './header.html',
+  styleUrl: './header.css'
+})
+export class HeaderComponent {
+  /* ── Theme & Language ── */
+  @Input() isDarkMode = false;
+  currentLang = 'ar';
+
+  /* ── User Profile ── */
+  userProfile = {
+    name: 'مستخدم 1',
+    email: 'user@yemenshop.com',
+    phone: '770000000',
+    city: 'صنعاء',
+    avatar: 'https://ui-avatars.com/api/?name=User&background=0F766E&color=fff&size=80'
+  };
+  isProfileEditOpen = false;
+
+  /* ── Notice Modal ── */
+  activeNotice: string | null = null;
+
+  /* ── Search & Filters ── */
+  searchQuery = '';
+  selectedCity = 'all';
+  cities: string[] = [
+    'صنعاء', 'عدن', 'تعز', 'الحديدة', 'إب',
+    'حضرموت', 'ذمار', 'عمران', 'مأرب', 'صعدة',
+    'المحويت', 'حجة', 'البيضاء', 'شبوة', 'لحج',
+  ];
+  favoriteCount = 0;
+
+  @Output() themeToggle = new EventEmitter<void>();
+
+  constructor(private router: Router) {}
+
+  toggleTheme(): void {
+    this.isDarkMode = !this.isDarkMode;
+    this.themeToggle.emit();
+  }
+
+  toggleLanguage(): void {
+    this.currentLang = this.currentLang === 'ar' ? 'en' : 'ar';
+  }
+
+  /* ── Profile Actions ── */
+  openProfileEdit(): void {
+    this.isProfileEditOpen = true;
+  }
+  
+  closeProfileEdit(): void {
+    this.isProfileEditOpen = false;
+  }
+
+  onAvatarSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.userProfile.avatar = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  saveProfile(): void {
+    this.isProfileEditOpen = false;
+    alert('✅ تم تحديث بيانات الملف الشخصي بنجاح!');
+  }
+
+  showNotice(type: string): void {
+    this.activeNotice = type;
+  }
+
+  onSearch(): void {
+    // Implement search navigation or emit event
+    console.log('Searching for:', this.searchQuery, 'in', this.selectedCity);
+  }
+
+  navigateToAddAd(): void {
+    this.router.navigate(['/add-ad']);
+  }
+}

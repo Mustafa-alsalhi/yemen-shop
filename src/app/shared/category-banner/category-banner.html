@@ -1,0 +1,20 @@
+<section class="category-banner-section">
+    <div class="banner-container">
+        <div class="banner-header">
+            <h3 class="banner-title">تسوق حسب القسم</h3>
+            <a routerLink="/category/all" class="view-all-btn">عرض الكل ❮</a>
+        </div>
+        <ul class="category-list">
+            <li *ngFor="let cat of categories" class="category-item">
+                <a [routerLink]="['/category', cat.id]" class="category-card">
+                    <div class="category-icon-wrapper">
+                        <!-- We use [innerHTML] to bind SVG paths into a wrapper SVG -->
+                        <svg class="category-icon stroke-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [innerHTML]="cat.iconSvg">
+                        </svg>
+                    </div>
+                    <span class="category-name">{{ cat.name }}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>

@@ -1,0 +1,134 @@
+<div class="page-container animation-fade-in relative">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3 mb-2">
+    <div class="header-titles">
+      <h2>صندوق الوارد (Inbox)</h2>
+      <p>إدارة رسائل واستفسارات المستخدمين والرد عليها</p>
+    </div>
+  </div>
+
+  <div class="split-view border-radius-20">
+    
+    <!-- Sidebar List (Inbox emails) -->
+    <div class="inbox-sidebar d-flex flex-column">
+      
+      <!-- List Header & Filters -->
+      <div class="inbox-header border-bottom p-3">
+        <div class="search-box mb-3">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+          <input type="text" placeholder="البحث بالاسم أو البريد..." [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+        </div>
+        <div class="filter-tabs d-flex">
+          <button class="filter-tab" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">الكل</button>
+          <button class="filter-tab" [class.active]="activeFilter === 'unread'" (click)="setFilter('unread')">غير مقروءة</button>
+          <button class="filter-tab" [class.active]="activeFilter === 'replied'" (click)="setFilter('replied')">تم الرد</button>
+        </div>
+      </div>
+
+      <!-- Messages List -->
+      <div class="messages-list">
+        @for (msg of filteredMessages; track msg.id) {
+          <div 
+             class="message-item border-bottom p-3" 
+             [class.active]="selectedMessage?.id === msg.id"
+             [class.unread]="msg.status === 'unread'"
+             (click)="selectMessage(msg)">
+            
+            <div class="d-flex justify-between items-center mb-1">
+               <strong class="msg-sender">{{ msg.senderName }}</strong>
+               <div class="msg-meta d-flex items-center gap-2">
+                 <span class="msg-date">{{ msg.date | slice:0:10 }}</span>
+                 @if(msg.status === 'unread') {
+                   <span class="unread-dot"></span>
+                 }
+                 @if(msg.status === 'replied') {
+                   <svg class="replied-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/><path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/></svg>
+                 }
+               </div>
+            </div>
+            
+            <p class="msg-snippet m-0">{{ getSnippet(msg.messageContent) }}</p>
+          </div>
+        }
+        @if(filteredMessages.length === 0) {
+          <div class="empty-state">لا توجد رسائل سابقة.</div>
+        }
+      </div>
+    </div>
+
+
+    <!-- Main Workspace (Viewer & Reply) -->
+    <div class="workspace-area d-flex flex-column">
+      @if (selectedMessage) {
+        
+        <!-- Viewer Header -->
+        <div class="viewer-header border-bottom p-4 bg-gray-50">
+          <div class="d-flex justify-between items-center flex-wrap gap-2 mb-3">
+             <div class="sender-info flex-1">
+               <h3 class="m-0 text-brand">{{ selectedMessage.senderName }}</h3>
+               <div class="d-flex gap-3 text-sm text-muted mt-2">
+                 <span class="d-flex items-center gap-1 font-code">
+                   <svg class="text-brand-sec" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/></svg>
+                   {{ selectedMessage.email }}
+                 </span>
+                 @if(selectedMessage.phone) {
+                   <span class="d-flex items-center gap-1 font-code">
+                     <svg class="text-brand-sec" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg>
+                     <span dir="ltr">{{ selectedMessage.phone }}</span>
+                   </span>
+                 }
+               </div>
+             </div>
+             <span class="badge-status" [ngClass]="selectedMessage.status">
+               {{ selectedMessage.status === 'replied' ? 'تم الرد' : (selectedMessage.status === 'read' ? 'مقروءة' : 'قيد الانتظار') }}
+             </span>
+          </div>
+          <span class="text-xs text-muted">تاريخ الإرسال: {{ selectedMessage.date }}</span>
+        </div>
+
+        <!-- Message Body -->
+        <div class="viewer-body p-4 flex-1">
+          <p class="full-message-text m-0 text-main">{{ selectedMessage.messageContent }}</p>
+
+          <!-- History / System Reply showing if replied -->
+          @if(selectedMessage.status === 'replied') {
+            <div class="reply-history-box mt-4 p-3 bg-gray-50 border-radius-12">
+              <strong class="d-flex items-center gap-2 mb-2 text-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M6.598 5.013a.144.144 0 0 1 .202.134V6.3a.5.5 0 0 0 .5.5c.667 0 2.013.005 3.3.822 1.989 1.258 3.11 3.832 3.12 3.849a.1.1 0 0 1-.168.118c-.1-.131-1.282-1.63-3.15-2.221A5.07 5.07 0 0 0 8 9.3a.5.5 0 0 0-.5.5v1.153a.144.144 0 0 1-.202.134L3.114 7.644a.145.145 0 0 1 0-.25l4.184-2.381z"/></svg>
+                الرد الصادر من الإدارة
+              </strong>
+              <p class="m-0 text-main">{{ selectedMessage.replyContent }}</p>
+            </div>
+          }
+        </div>
+
+        <!-- Reply Form Box -->
+        @if(selectedMessage.status !== 'replied') {
+          <div class="reply-container border-top p-4">
+            <h4 class="m-0 mb-3 text-main font-bold">الرد والتجاوب الفوري:</h4>
+            <form [formGroup]="replyForm" class="d-flex flex-column gap-3">
+              <textarea class="reply-textarea" formControlName="replyText" placeholder="اكتب ردك للعميل هنا لارساله كبريد إلكتروني..."></textarea>
+              <div class="d-flex justify-end">
+                <button type="button" class="btn-primary-bold" [disabled]="replyForm.invalid || isSending" (click)="sendReply()">
+                  @if (isSending) {
+                    جاري الإرسال...
+                  } @else {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/></svg>
+                    إرسال الـرد
+                  }
+                </button>
+              </div>
+            </form>
+          </div>
+        }
+
+      } @else {
+        <!-- Empty State No Selection -->
+        <div class="empty-viewer flex-1 d-flex flex-column items-center justify-center p-4">
+          <svg class="text-brand-sec opacity-25 mb-3" xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor" viewBox="0 0 16 16"><path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M7.066 4.76A1.665 1.665 0 0 0 4 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112zm4 0A1.665 1.665 0 0 0 8 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112z"/></svg>
+          <p class="text-muted font-bold m-0 text-md">اختر رسالة من القائمة لعرضها والرد عليها.</p>
+        </div>
+      }
+    </div>
+  </div>
+
+</div>

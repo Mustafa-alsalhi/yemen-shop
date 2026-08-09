@@ -1,0 +1,141 @@
+<div class="add-ad-page" [class.dark-theme]="isDarkMode" dir="rtl">
+    <app-header [isDarkMode]="isDarkMode" (themeToggle)="toggleTheme()"></app-header>
+
+    <div class="page-content-wrapper">
+      <div class="add-ad-card">
+
+        <!-- Header -->
+        <div class="card-header">
+            <div class="header-title-box">
+                <div class="header-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+                    </svg>
+                </div>
+                <div>
+                    <h2>إضافة إعلان جديد</h2>
+                    <p class="subtitle">قم بتعبئة بيانات إعلانك ليظهر لجميع مستخدمي منصة اليمن شوب</p>
+                </div>
+            </div>
+            <button type="button" class="close-btn" (click)="closeModal()">✕</button>
+        </div>
+
+        <!-- Modal Form Content -->
+        <form [formGroup]="adForm" (ngSubmit)="onSubmit()" class="modal-form">
+
+            <!-- Category Selector Tabs -->
+            <div class="form-group">
+                <label class="group-label">اختر قسم الإعلان <span class="required">*</span></label>
+                <div class="category-grid">
+                    <button type="button" *ngFor="let cat of categories" class="cat-select-btn"
+                        [class.active]="adForm.get('category')?.value === cat.id" (click)="selectCategory(cat.id)">
+                        <span class="cat-icon">{{ cat.icon }}</span>
+                        <span class="cat-name">{{ cat.name }}</span>
+                    </button>
+                </div>
+                <div class="error-text" *ngIf="isFieldInvalid('category')">
+                    يرجى اختيار قسم الإعلان
+                </div>
+            </div>
+
+            <!-- Multiple Image Upload Box -->
+            <div class="form-group">
+                <label class="group-label">صور الإعلان <span class="required">*</span> <small>(يمكنك إضافة حتى 5
+                        صور)</small></label>
+
+                <div class="image-upload-area">
+                    <input type="file" id="adImages" (change)="onFileSelected($event)" multiple accept="image/*"
+                        class="file-input-hidden" />
+
+                    <label for="adImages" class="upload-dropzone">
+                        <div class="upload-icon">📸</div>
+                        <span class="upload-title">انقر هنا لااختيار الصور</span>
+                        <span class="upload-sub">يدعم JPG, PNG, WEBP</span>
+                    </label>
+
+                    <!-- Selected Images Thumbnails -->
+                    <div class="selected-thumbnails" *ngIf="previewImages.length > 0">
+                        <div *ngFor="let img of previewImages; let i = index" class="thumb-card">
+                            <img [src]="img.url" alt="معاينة الصورة" />
+                            <button type="button" class="remove-img-btn" (click)="removeImage(i)">✕</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="error-text" *ngIf="isFieldInvalid('images')">
+                    يرجى إرفاق صورة واحدة على الأقل للإعلان
+                </div>
+            </div>
+
+            <!-- Mismatch Warning Box -->
+            <div class="mismatch-warning-box" *ngIf="imageMismatchError">
+                <div class="warning-icon">⚠️</div>
+                <div class="warning-content">
+                    <h4>تعارض بين صور/عنوان الإعلان والقسم المختار!</h4>
+                    <p>{{ imageMismatchError }}</p>
+                </div>
+            </div>
+
+            <!-- Form Inputs Grid -->
+            <div class="form-inputs-grid">
+
+                <!-- Ad Title -->
+                <div class="input-group full-width">
+                    <label for="title">عنوان الإعلان <span class="required">*</span></label>
+                    <input type="text" id="title" formControlName="title"
+                        placeholder="مثال: تويوتا كامري 2022 نظيف جداً مجمرك" />
+                    <div class="error-text" *ngIf="isFieldInvalid('title')">
+                        عنوان الإعلان مطلوب (على الأقل 5 أحرف)
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="input-group">
+                    <label for="price">السعر (بالريال اليمني) <span class="required">*</span></label>
+                    <div class="input-with-currency">
+                        <input type="number" id="price" formControlName="price" placeholder="أدخل السعر" />
+                        <span class="currency-tag">ر.ي</span>
+                    </div>
+                    <div class="error-text" *ngIf="isFieldInvalid('price')">
+                        يرجى إدخال سعر صحيح
+                    </div>
+                </div>
+
+                <!-- City Selection -->
+                <div class="input-group">
+                    <label for="city">المدينة <span class="required">*</span></label>
+                    <select id="city" formControlName="city">
+                        <option value="" disabled selected>اختر المدينة</option>
+                        <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+                    </select>
+                    <div class="error-text" *ngIf="isFieldInvalid('city')">
+                        يرجى تحديد المدينة
+                    </div>
+                </div>
+
+                <!-- Detailed Description -->
+                <div class="input-group full-width">
+                    <label for="description">تفاصيل ووصف الإعلان <span class="required">*</span></label>
+                    <textarea id="description" formControlName="description" rows="3"
+                        placeholder="اكتب المواصفات والتفاصيل الدقيقة للإعلان وخيارات التواصل..."></textarea>
+                    <div class="error-text" *ngIf="isFieldInvalid('description')">
+                        يرجى كتابة وصف وتفاصيل الإعلان (على الأقل 10 أحرف)
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Actions Footer -->
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" (click)="closeModal()">إلغاء</button>
+                <button type="submit" class="btn-submit" [disabled]="adForm.invalid || !!imageMismatchError">
+                    🚀 نشر الإعلان الآن
+                </button>
+            </div>
+
+        </form>
+    </div>
+    </div>
+    <app-footer></app-footer>
+</div>
