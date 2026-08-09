@@ -14,18 +14,18 @@
         <!-- Banner Slider (Standalone Component) -->
         <app-hero-slider></app-hero-slider>
 
-    <!-- ═══════════════════════════════════════════════════════════════════
+        <!-- ═══════════════════════════════════════════════════════════════════
        NEARBY ADS BUTTON
        ═══════════════════════════════════════════════════════════════════ -->
-    <div class="nearby-container">
-        <button class="nearby-btn" (click)="findNearbyAds()" [disabled]="isLocating">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
-            </svg>
-            <span>{{ isLocating ? 'جاري تحديد موقعك...' : 'استكشف الإعلانات الأقرب إليك' }}</span>
-        </button>
-    </div>
-</section>
+        <div class="nearby-container">
+            <button class="nearby-btn" (click)="findNearbyAds()" [disabled]="isLocating">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                </svg>
+                <span>{{ isLocating ? 'جاري تحديد موقعك...' : 'استكشف الإعلانات الأقرب إليك' }}</span>
+            </button>
+        </div>
+    </section>
 
 
     <!-- ═══════════════════════════════════════════════════════════════════
@@ -33,6 +33,10 @@
        ═══════════════════════════════════════════════════════════════════ -->
     <app-category-banner></app-category-banner>
 
+    <!-- ═══════════════════════════════════════════════════════════════════
+       PROMOTIONAL BANNERS
+       ═══════════════════════════════════════════════════════════════════ -->
+    <app-promotional-banners></app-promotional-banners>
 
     <!-- ═══════════════════════════════════════════════════════════════════
        POPULAR STORES SECTION
@@ -42,18 +46,21 @@
             <div class="section-header">
                 <div style="display: flex; align-items: center; gap: 0.8rem;">
                     <h3 class="section-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.371 2.371 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976l2.61-3.045zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0zM1.5 8.5A.5.5 0 0 1 2 9v6h1v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5h6V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5zM4 15h3v-5H4v5zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3zm3 0h-2v3h2v-3z"/>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.371 2.371 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976l2.61-3.045zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0zM1.5 8.5A.5.5 0 0 1 2 9v6h1v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5h6V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5zM4 15h3v-5H4v5zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3zm3 0h-2v3h2v-3z" />
                         </svg>
                         أشهر المتاجر
                     </h3>
-                    <span class="featured-badge-header" style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9; border-color: rgba(14, 165, 233, 0.2);">
+                    <span class="featured-badge-header"
+                        style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9; border-color: rgba(14, 165, 233, 0.2);">
                         أفضل المتاجر الموثوقة 🛒
                     </span>
                 </div>
                 <a routerLink="/category/all" class="view-all-btn">عرض الكل ❮</a>
             </div>
-            
+
             <div class="horizontal-scroll-track stores-track">
                 <div *ngFor="let store of featuredStores" class="store-card">
                     <!-- Cover Image -->
@@ -65,16 +72,20 @@
                         <div class="store-logo-wrapper">
                             <img [src]="store.logo" [alt]="store.name" class="store-logo" />
                             <span class="verified-badge" *ngIf="store.isVerified" title="متجر موثق">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#3B82F6" viewBox="0 0 16 16">
-                                    <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"/>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#3B82F6"
+                                    viewBox="0 0 16 16">
+                                    <path
+                                        d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z" />
                                 </svg>
                             </span>
                         </div>
                         <h4 class="store-name">{{ store.name }}</h4>
                         <div class="store-category">{{ store.category }}</div>
                         <div class="store-followers">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8Zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816ZM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                                viewBox="0 0 16 16">
+                                <path
+                                    d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8Zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816ZM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
                             </svg>
                             {{ store.followers | number }} متابع
                         </div>
@@ -169,7 +180,8 @@
             <div class="section-header">
                 <h3 class="section-title">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#EF4444" viewBox="0 0 16 16">
-                        <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16Zm0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15Z"/>
+                        <path
+                            d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16Zm0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15Z" />
                     </svg>
                     الرائجة الآن 🔥
                 </h3>
@@ -232,9 +244,11 @@
         <div class="section-container">
             <div class="section-header">
                 <h3 class="section-title">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
-                        <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
+                        <path
+                            d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
                     </svg>
                     آخر الإعلانات المشاهدة
                 </h3>
@@ -298,38 +312,46 @@
         <div class="section-container">
             <div class="section-header">
                 <h3 class="section-title">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M6.776 1.553a.5.5 0 0 1 .671.223l3 6a.5.5 0 0 1 0 .448l-3 6a.5.5 0 1 1-.894-.448L9.44 8 6.553 2.224a.5.5 0 0 1 .223-.671z"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M6.776 1.553a.5.5 0 0 1 .671.223l3 6a.5.5 0 0 1 0 .448l-3 6a.5.5 0 1 1-.894-.448L9.44 8 6.553 2.224a.5.5 0 0 1 .223-.671z" />
                     </svg>
                     سيارات ومركبات
                 </h3>
                 <a routerLink="/category/all" [queryParams]="{category: 'vehicles'}" class="view-all-btn">عرض الكل ❮</a>
             </div>
-            
+
             <!-- 🔥 Subcategory Pills (Vehicles) -->
             <div class="section-subcategories">
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'sales'}" class="sub-pill">سيارات للبيع</a>
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'rent'}" class="sub-pill">سيارات للإيجار</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'motorcycles'}" class="sub-pill">دراجات نارية</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'motorcycles'}" class="sub-pill">دراجات
+                    نارية</a>
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'parts'}" class="sub-pill">قطع غيار</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'trucks'}" class="sub-pill">شاحنات ومعدات ثقيلة</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'trucks'}" class="sub-pill">شاحنات ومعدات
+                    ثقيلة</a>
             </div>
-            
+
             <div class="horizontal-scroll-track">
                 <div *ngFor="let ad of vehicleAds" class="ad-card mini-card" (click)="openAdDetails(ad)">
                     <div class="card-img-wrap">
                         <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
                         <span class="city-tag">{{ ad.city }}</span>
                         <div class="views-tag">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                                viewBox="0 0 16 16">
                                 <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
-                                <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                                <path
+                                    d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
                             </svg>
                             {{ ad.viewsCount }}
                         </div>
                         <button class="fav-btn" [class.is-fav]="ad.isFavorite" (click)="toggleFavorite(ad, $event)">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                viewBox="0 0 16 16">
+                                <path
+                                    d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
                             </svg>
                         </button>
                     </div>
@@ -341,7 +363,8 @@
                         </div>
                         <div class="ad-meta">
                             <span class="meta-publisher">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                                    viewBox="0 0 16 16">
                                     <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                                     <path d="M0 14s1-4 8-4 8 4 8 4H0z" />
                                 </svg>
@@ -362,39 +385,51 @@
         <div class="section-container">
             <div class="section-header">
                 <h3 class="section-title">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H5z"/>
-                        <path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H5z" />
+                        <path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
                     </svg>
                     موبايل، تابلت، وأجهزة إلكترونية
                 </h3>
-                <a routerLink="/category/all" [queryParams]="{category: 'electronics'}" class="view-all-btn">عرض الكل ❮</a>
+                <a routerLink="/category/all" [queryParams]="{category: 'electronics'}" class="view-all-btn">عرض الكل
+                    ❮</a>
             </div>
-            
+
             <!-- 🔥 Subcategory Pills (Electronics) -->
             <div class="section-subcategories">
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'mobile'}" class="sub-pill">موبايلات الذكية</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'tablet'}" class="sub-pill">تابلت وأجهزة لوحية</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'laptop'}" class="sub-pill">لابتوبات وكمبيوتر</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'accessories'}" class="sub-pill">اكسسوارات إلكترونية</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'smartwatches'}" class="sub-pill">ساعات ذكية</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'mobile'}" class="sub-pill">موبايلات
+                    الذكية</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'tablet'}" class="sub-pill">تابلت وأجهزة
+                    لوحية</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'laptop'}" class="sub-pill">لابتوبات
+                    وكمبيوتر</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'accessories'}" class="sub-pill">اكسسوارات
+                    إلكترونية</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'smartwatches'}" class="sub-pill">ساعات
+                    ذكية</a>
             </div>
-            
+
             <div class="horizontal-scroll-track">
                 <div *ngFor="let ad of electronicsAds" class="ad-card mini-card" (click)="openAdDetails(ad)">
                     <div class="card-img-wrap">
                         <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
                         <span class="city-tag">{{ ad.city }}</span>
                         <div class="views-tag">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                                viewBox="0 0 16 16">
                                 <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
-                                <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                                <path
+                                    d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
                             </svg>
                             {{ ad.viewsCount }}
                         </div>
                         <button class="fav-btn" [class.is-fav]="ad.isFavorite" (click)="toggleFavorite(ad, $event)">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                viewBox="0 0 16 16">
+                                <path
+                                    d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
                             </svg>
                         </button>
                     </div>
@@ -406,7 +441,8 @@
                         </div>
                         <div class="ad-meta">
                             <span class="meta-publisher">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                                    viewBox="0 0 16 16">
                                     <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                                     <path d="M0 14s1-4 8-4 8 4 8 4H0z" />
                                 </svg>

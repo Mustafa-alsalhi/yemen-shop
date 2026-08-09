@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { LocationService } from '../../services/location.service';
 
 @Component({
   selector: 'app-header',
@@ -40,7 +41,16 @@ export class HeaderComponent {
 
   @Output() themeToggle = new EventEmitter<void>();
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private locationService: LocationService) {}
+
+  onSearch(): void {
+    if (this.selectedCity !== 'all') {
+      this.locationService.setCity(this.selectedCity);
+    } else {
+      this.locationService.setCity('all');
+    }
+    console.log('Searching for:', this.searchQuery, 'in', this.selectedCity);
+  }
 
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
@@ -80,10 +90,7 @@ export class HeaderComponent {
     this.activeNotice = type;
   }
 
-  onSearch(): void {
-    // Implement search navigation or emit event
-    console.log('Searching for:', this.searchQuery, 'in', this.selectedCity);
-  }
+
 
   navigateToAddAd(): void {
     this.router.navigate(['/add-ad']);

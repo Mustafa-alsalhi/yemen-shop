@@ -56,11 +56,14 @@ import { FooterComponent } from '../shared/footer/footer';
 import { CategoryBannerComponent } from '../shared/category-banner/category-banner';
 import { HeroSliderComponent } from '../shared/hero-slider/hero-slider';
 import { RecentAdsGridComponent } from '../shared/recent-ads-grid/recent-ads-grid';
+import { PromotionalBannersComponent } from '../shared/promotional-banners/promotional-banners';
+import { LocationService } from '../services/location.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, FooterComponent, CategoryBannerComponent, HeroSliderComponent, RecentAdsGridComponent],
+  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, FooterComponent, CategoryBannerComponent, HeroSliderComponent, RecentAdsGridComponent, PromotionalBannersComponent],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -87,13 +90,45 @@ export class Home implements OnInit, OnDestroy {
   featuredStores: Store[] = [];
   favoriteCount = 0;
 
-  constructor(private router: Router) { }
+  private originalAds: Ad[] = [];
+  private originalStores: Store[] = [];
+  private locationSub?: Subscription;
+
+  constructor(private router: Router, private locationService: LocationService) { }
 
   ngOnInit(): void {
     this.loadMockData();
+
+    this.locationSub = this.locationService.selectedCity$.subscribe(city => {
+      this.filterByCity(city);
+    });
   }
 
   ngOnDestroy(): void {
+    if (this.locationSub) {
+      this.locationSub.unsubscribe();
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     LOCATION FILTERING
+     ══════════════════════════════════════════════════════════════════════ */
+  private filterByCity(city: string) {
+    let filteredAds = this.originalAds;
+    let filteredStores = this.originalStores;
+
+    if (city !== 'all') {
+      filteredAds = this.originalAds.filter(ad => ad.city === city);
+      filteredStores = this.originalStores; // Assuming stores optionally have cities or just leaving stores global
+    }
+
+    this.featuredAds = filteredAds.filter(a => a.isFeatured).slice(0, 4);
+    this.recentAds = filteredAds.filter(a => !a.isFeatured).slice(0, 8);
+    this.trendingAds = filteredAds.filter(a => a.viewsCount > 1000).slice(0, 6);
+    this.vehicleAds = filteredAds.filter(a => a.category === 'vehicles').slice(0, 6);
+    this.electronicsAds = filteredAds.filter(a => a.category === 'electronics').slice(0, 6);
+    this.recentlyViewedAds = filteredAds.slice(0, 5).reverse();
+    this.featuredStores = filteredStores;
   }
 
   /* ══════════════════════════════════════════════════════════════════════
@@ -133,7 +168,7 @@ export class Home implements OnInit, OnDestroy {
     ];
 
     /* ── Stores ── */
-    this.featuredStores = [
+    this.originalStores = [
       {
         id: 'store-1',
         name: 'العالمية إكسبرس',
@@ -173,7 +208,7 @@ export class Home implements OnInit, OnDestroy {
     ];
 
     /* ── Ads (مميزة + عادية) ── */
-    this.allAds = [
+    this.originalAds = [
       /* ─── Featured / VIP ─── */
       {
         id: 1, title: 'تويوتا لاندكروزر 2023 فل كامل - مجمرك',
@@ -294,7 +329,7 @@ export class Home implements OnInit, OnDestroy {
     // Assign horizontal groups
     this.featuredAds = this.allAds.filter(a => a.isFeatured);
     this.recentAds = this.allAds.slice(0, 12);
-    
+
     // Simulate trending
     this.trendingAds = [...this.allAds].sort((a, b) => b.viewsCount - a.viewsCount).slice(0, 6);
     // Simulate recently viewed
@@ -314,13 +349,15 @@ export class Home implements OnInit, OnDestroy {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           this.isLocating = false;
-          const lat = position.coords.latitude;
-          const lng = position.coords.longitude;
-          this.router.navigate(['/category', 'all'], { queryParams: { nearby: 'true', lat, lng } });
+          // In a real app we'd reverse-geocode coords to city
+          // Here we mock finding "صنعاء" (Sana'a)
+          this.locationService.setCity('صنعاء');
+          // Optionally still send coords to the search page:
+          // this.router.navigate(['/category', 'all'], { queryParams: { nearby: 'true', lat, lng } });
         },
         (error) => {
           this.isLocating = false;
-          alert('يرجى السماح بصلاحية الموقع لعرض الإعلانات القريبة منك');
+          alert('تعذر تحديد موقعك. يرجى التأكد من تشغيل خدمة الموقع (GPS/Location) في جهازك.');
         }
       );
     } else {

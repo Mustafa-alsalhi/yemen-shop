@@ -1,0 +1,40 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+interface PromoBanner {
+  id: number;
+  imageUrl: string;
+  targetUrl: string;
+  altText: string;
+}
+
+@Component({
+  selector: 'app-promotional-banners',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './promotional-banners.html',
+  styleUrl: './promotional-banners.css'
+})
+export class PromotionalBannersComponent {
+  banners: PromoBanner[] = [
+    {
+      id: 1,
+      imageUrl: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80',
+      targetUrl: '/category/electronics',
+      altText: 'عروض الإلكترونيات'
+    },
+    {
+      id: 2,
+      imageUrl: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80',
+      targetUrl: '/category/fashion',
+      altText: 'خصومات الأزياء'
+    },
+    {
+      id: 3,
+      imageUrl: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
+      targetUrl: '/category/furniture',
+      altText: 'عروض الأثاث'
+    }
+  ];
+}
