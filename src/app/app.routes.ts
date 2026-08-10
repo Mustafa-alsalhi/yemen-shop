@@ -1,44 +1,50 @@
 import { Routes } from '@angular/router';
-import { Register } from './component/register/register';
-import { Login } from './component/login/login';
 import { AdminLayout } from './layout/admin-layout/admin-layout';
 
 export const routes: Routes = [
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
+  // Auth Routes
+  { path: 'login', loadComponent: () => import('./features/auth/login/login').then(c => c.Login) },
+  { path: 'register', loadComponent: () => import('./features/auth/register/register').then(c => c.Register) },
+  
+  // Admin Routes
   {
     path: 'admin',
     component: AdminLayout,
     children: [
-      // يمكنك استبدال المكونات الوهمية (dummy) لاحقاً بمكوناتك الفعلية لكل قسم
-      { path: 'dashboard', loadComponent: () => import('./component/dashboard/dashboard').then(c => c.DashboardComponent) },
-      { path: 'users', loadComponent: () => import('./component/users/users.component').then(c => c.UsersComponent) },
-      { path: 'categories', loadComponent: () => import('./component/categories/categories.component').then(c => c.CategoriesComponent) },
-      { path: 'stores', loadComponent: () => import('./component/stores/stores.component').then(c => c.StoresComponent) },
-      { path: 'ads', loadComponent: () => import('./component/ads/ads.component').then(c => c.AdsComponent) },
-      { path: 'reports', loadComponent: () => import('./component/reports/reports.component').then(c => c.ReportsComponent) },
-      { path: 'ratings', loadComponent: () => import('./component/ratings/ratings.component').then(c => c.RatingsComponent) },
-      { path: 'profile', loadComponent: () => import('./component/profile/profile.component').then(c => c.ProfileComponent) },
-      { path: 'broadcast', loadComponent: () => import('./component/broadcast/broadcast.component').then(c => c.BroadcastComponent) },
-      { path: 'packages', loadComponent: () => import('./component/packages/packages.component').then(c => c.PackagesComponent) },
-      { path: 'transactions', loadComponent: () => import('./component/transactions/transactions.component').then(c => c.TransactionsComponent) },
-      { path: 'messages', loadComponent: () => import('./component/messages/messages.component').then(c => c.MessagesComponent) },
-      { path: 'create-ad', loadComponent: () => import('./component/create-ad/create-ad.component').then(c => c.CreateAdComponent) },
-      { path: 'create-business', loadComponent: () => import('./component/create-business/create-business.component').then(c => c.CreateBusinessComponent) },
-      { path: 'banners', loadComponent: () => import('./component/banners/banners.component').then(c => c.BannersComponent) },
-      { path: 'policies', loadComponent: () => import('./component/policies/policies.component').then(c => c.PoliciesComponent) },
-      { path: 'currencies', loadComponent: () => import('./component/currencies/currencies.component').then(c => c.CurrenciesComponent) },
-      { path: 'report-reasons', loadComponent: () => import('./component/report-reasons/report-reasons.component').then(c => c.ReportReasonsComponent) },
-      { path: 'faqs', loadComponent: () => import('./component/faqs/faqs.component').then(c => c.FaqsComponent) },
-      { path: 'lookups', loadComponent: () => import('./component/lookups/lookups.component').then(c => c.LookupsComponent) },
-      { path: 'logs', loadComponent: () => import('./component/logs/logs.component').then(c => c.LogsComponent) },
-      { path: 'settings', loadComponent: () => import('./component/settings/settings.component').then(c => c.SettingsComponent) },
+      { path: 'dashboard', loadComponent: () => import('./features/admin/dashboard/dashboard').then(c => c.DashboardComponent) },
+      { path: 'users', loadComponent: () => import('./features/admin/users/users.component').then(c => c.UsersComponent) },
+      { path: 'categories', loadComponent: () => import('./features/admin/categories/categories.component').then(c => c.CategoriesComponent) },
+      { path: 'stores', loadComponent: () => import('./features/admin/stores/stores.component').then(c => c.StoresComponent) },
+      { path: 'ads', loadComponent: () => import('./features/admin/ads/ads.component').then(c => c.AdsComponent) },
+      { path: 'reports', loadComponent: () => import('./features/admin/reports/reports.component').then(c => c.ReportsComponent) },
+      { path: 'ratings', loadComponent: () => import('./features/admin/ratings/ratings.component').then(c => c.RatingsComponent) },
+      { path: 'profile', loadComponent: () => import('./features/admin/profile/profile.component').then(c => c.ProfileComponent) },
+      { path: 'broadcast', loadComponent: () => import('./features/admin/broadcast/broadcast.component').then(c => c.BroadcastComponent) },
+      { path: 'packages', loadComponent: () => import('./features/admin/packages/packages.component').then(c => c.PackagesComponent) },
+      { path: 'transactions', loadComponent: () => import('./features/admin/transactions/transactions.component').then(c => c.TransactionsComponent) },
+      { path: 'messages', loadComponent: () => import('./features/admin/messages/messages.component').then(c => c.MessagesComponent) },
+      { path: 'create-ad', loadComponent: () => import('./features/admin/create-ad/create-ad.component').then(c => c.CreateAdComponent) },
+      { path: 'create-business', loadComponent: () => import('./features/admin/create-business/create-business.component').then(c => c.CreateBusinessComponent) },
+      { path: 'banners', loadComponent: () => import('./features/admin/banners/banners.component').then(c => c.BannersComponent) },
+      { path: 'special-offers', loadComponent: () => import('./features/admin/special-offers/special-offers.component').then(c => c.SpecialOffersComponent) },
+      { path: 'policies', loadComponent: () => import('./features/admin/policies/policies.component').then(c => c.PoliciesComponent) },
+      { path: 'currencies', loadComponent: () => import('./features/admin/currencies/currencies.component').then(c => c.CurrenciesComponent) },
+      { path: 'report-reasons', loadComponent: () => import('./features/admin/report-reasons/report-reasons.component').then(c => c.ReportReasonsComponent) },
+      { path: 'faqs', loadComponent: () => import('./features/admin/faqs/faqs.component').then(c => c.FaqsComponent) },
+      { path: 'lookups', loadComponent: () => import('./features/admin/lookups/lookups.component').then(c => c.LookupsComponent) },
+      { path: 'logs', loadComponent: () => import('./features/admin/logs/logs.component').then(c => c.LogsComponent) },
+      { path: 'settings', loadComponent: () => import('./features/admin/settings/settings.component').then(c => c.SettingsComponent) },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
-  { path: 'home', loadComponent: () => import('./features/home/home').then(c => c.Home) },
-  { path: 'add-ad', loadComponent: () => import('./features/add-ad/add-ad').then(c => c.AddAd) },
-  { path: 'ad-details/:id', loadComponent: () => import('./features/ad-details/ad-details').then(c => c.AdDetails) },
-  { path: 'category/:id', loadComponent: () => import('./features/category-details/category-details').then(c => c.CategoryDetails) },
+
+  // Public/Consumer Routes
+  { path: 'home', loadComponent: () => import('./features/public/home/home').then(c => c.Home) },
+  { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd) },
+  { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
+  { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
+  
+  // Default Route
   { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: '**', redirectTo: 'home', pathMatch: 'full' }
 ];

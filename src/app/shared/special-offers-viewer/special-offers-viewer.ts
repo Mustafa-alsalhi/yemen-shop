@@ -10,13 +10,13 @@ interface PromoBanner {
 }
 
 @Component({
-  selector: 'app-promotional-banners',
+  selector: 'app-special-offers-viewer',
   standalone: true,
   imports: [CommonModule, RouterModule],
-  templateUrl: './promotional-banners.html',
-  styleUrl: './promotional-banners.css'
+  templateUrl: './special-offers-viewer.html',
+  styleUrl: './special-offers-viewer.css'
 })
-export class PromotionalBannersComponent {
+export class SpecialOffersViewerComponent {
   selectedImage: string | null = null;
   
   openImage(url: string, event: Event): void {

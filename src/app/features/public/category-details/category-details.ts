@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { HeaderComponent } from '../../shared/header/header';
-import { FooterComponent } from '../../shared/footer/footer';
+import { HeaderComponent } from '../../../shared/header/header';
+import { FooterComponent } from '../../../shared/footer/footer';
 
-import { Ad } from '../../core/models/ad.model';
+import { Ad } from '../../../core/models/ad.model';
 
 @Component({
   selector: 'app-category-details',

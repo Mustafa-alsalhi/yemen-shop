@@ -6,27 +6,27 @@ import { Router, RouterModule } from '@angular/router';
 /* ──────────────────────────────────────────────────────────────────────
    Interfaces
    ────────────────────────────────────────────────────────────────────── */
-import { Banner } from '../../core/models/banner.model';
-import { Category } from '../../core/models/category.model';
-import { Ad } from '../../core/models/ad.model';
-import { Store } from '../../core/models/store.model';
+import { Banner } from '../../../core/models/banner.model';
+import { Category } from '../../../core/models/category.model';
+import { Ad } from '../../../core/models/ad.model';
+import { Store } from '../../../core/models/store.model';
 
 /* ──────────────────────────────────────────────────────────────────────
    Component
    ────────────────────────────────────────────────────────────────────── */
-import { HeaderComponent } from '../../shared/header/header';
-import { FooterComponent } from '../../shared/footer/footer';
-import { CategoryBannerComponent } from '../../shared/category-banner/category-banner';
-import { HeroSliderComponent } from '../../shared/hero-slider/hero-slider';
-import { RecentAdsGridComponent } from '../../shared/recent-ads-grid/recent-ads-grid';
-import { PromotionalBannersComponent } from '../../shared/promotional-banners/promotional-banners';
-import { LocationService } from '../../core/services/location.service';
+import { HeaderComponent } from '../../../shared/header/header';
+import { FooterComponent } from '../../../shared/footer/footer';
+import { CategoryBannerComponent } from '../../../shared/category-banner/category-banner';
+import { HeroSliderComponent } from '../../../shared/hero-slider/hero-slider';
+import { RecentAdsGridComponent } from '../../../shared/recent-ads-grid/recent-ads-grid';
+import { SpecialOffersViewerComponent } from '../../../shared/special-offers-viewer/special-offers-viewer';
+import { LocationService } from '../../../core/services/location.service';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, FooterComponent, CategoryBannerComponent, HeroSliderComponent, RecentAdsGridComponent, PromotionalBannersComponent],
+  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, FooterComponent, CategoryBannerComponent, HeroSliderComponent, RecentAdsGridComponent, SpecialOffersViewerComponent],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

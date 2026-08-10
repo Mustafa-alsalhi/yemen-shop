@@ -34,7 +34,7 @@ export class BannersComponent implements OnInit {
   bannerForm!: FormGroup;
   uploadedImagePreview: string | null = null;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.initForm();
@@ -126,9 +126,9 @@ export class BannersComponent implements OnInit {
   }
 
   deleteBanner(id: string): void {
-    if(confirm('هل تريد فعلاً حذف هذا البنر الإعلاني نهائياً؟')) {
-       this.banners = this.banners.filter(b => b.id !== id);
-       this.applyFilters();
+    if (confirm('هل تريد فعلاً حذف هذا البنر الإعلاني نهائياً؟')) {
+      this.banners = this.banners.filter(b => b.id !== id);
+      this.applyFilters();
     }
   }
 
@@ -170,7 +170,7 @@ export class BannersComponent implements OnInit {
       this.bannerForm.markAllAsTouched();
       return;
     }
-    
+
     const formData = this.bannerForm.value;
 
     if (this.editingBannerId) {

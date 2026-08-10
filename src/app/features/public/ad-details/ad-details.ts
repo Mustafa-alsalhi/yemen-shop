@@ -3,9 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { HeaderComponent } from '../../shared/header/header';
-import { FooterComponent } from '../../shared/footer/footer';
-import { ReportAdModalComponent } from '../../shared/report-ad-modal/report-ad-modal';
+import { HeaderComponent } from '../../../shared/header/header';
+import { FooterComponent } from '../../../shared/footer/footer';
+import { ReportAdModalComponent } from '../../../shared/report-ad-modal/report-ad-modal';
 
 @Component({
   selector: 'app-ad-details',
