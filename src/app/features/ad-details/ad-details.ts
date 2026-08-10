@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
@@ -18,6 +18,12 @@ export class AdDetails implements OnInit {
   isDarkMode = false;
   activeImageIndex = 0;
   showPhoneNumber = false;
+  showFixedHeader = false;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.showFixedHeader = window.scrollY > 300;
+  }
   
   // Global state for current ad
   ad: any;

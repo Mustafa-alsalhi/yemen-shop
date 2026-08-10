@@ -706,3 +706,154 @@
   color: var(--text-muted);
   font-weight: 600;
 }
+
+/* ========================================= */
+/* FIXED ACTION HEADER (LIKE OPENSOOQ)       */
+/* ========================================= */
+.fixed-action-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 999;
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 1rem 0;
+}
+
+/* Show class when scrolled */
+.fixed-action-header.show {
+  transform: translateY(0);
+}
+
+.fixed-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.fixed-ad-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  overflow: hidden;
+}
+
+.fixed-ad-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--brand-dark-teal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fixed-ad-price {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--brand-water-green);
+}
+
+.fixed-seller-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-right: 1px solid var(--border-color);
+  padding-right: 1.5rem;
+}
+
+.fixed-seller-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+.fixed-seller-name {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fixed-contact-btns {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.btn-fixed-call, .btn-fixed-chat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-fixed-call:hover, .btn-fixed-chat:hover {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.btn-fixed-call {
+  background: var(--brand-fiery-orange);
+  color: white;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.btn-fixed-chat {
+  background: var(--brand-water-green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+}
+
+@media (max-width: 768px) {
+  /* On mobile, usually it is fixed to BOTTOM */
+  .fixed-action-header {
+    top: auto;
+    bottom: 0;
+    transform: translateY(100%);
+    border-bottom: none;
+    border-top: 1px solid var(--border-color);
+    padding: 0.8rem 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .fixed-header-content {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .fixed-seller-info {
+    display: none; /* Hide seller info on very small screens to save space */
+  }
+  
+  .fixed-contact-btns {
+    width: 100%;
+  }
+  
+  .btn-fixed-call, .btn-fixed-chat {
+    flex: 1;
+    justify-content: center;
+    border-radius: 12px;
+  }
+}
+
