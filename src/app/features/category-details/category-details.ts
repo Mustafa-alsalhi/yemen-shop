@@ -5,22 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../shared/header/header';
 import { FooterComponent } from '../../shared/footer/footer';
 
-interface Ad {
-  id: number;
-  title: string;
-  description: string;
-  price: number;
-  negotiable: boolean;
-  city: string;
-  category: string;
-  publisherName: string;
-  publisherType: 'individual' | 'establishment';
-  image: string;
-  timeAgo: string;
-  viewsCount: number;
-  isFeatured: boolean;
-  isFavorite: boolean;
-}
+import { Ad } from '../../core/models/ad.model';
 
 @Component({
   selector: 'app-category-details',

@@ -6,47 +6,10 @@ import { Router, RouterModule } from '@angular/router';
 /* ──────────────────────────────────────────────────────────────────────
    Interfaces
    ────────────────────────────────────────────────────────────────────── */
-interface Banner {
-  id: number;
-  image: string;
-  title: string;
-  subtitle: string;
-  linkText: string;
-}
-
-interface Category {
-  id: string;
-  name: string;
-  image: string;
-  count: number;
-}
-
-interface Ad {
-  id: number;
-  title: string;
-  description: string;
-  price: number;
-  negotiable: boolean;
-  city: string;
-  category: string;
-  publisherName: string;
-  publisherType: 'individual' | 'establishment';
-  image: string;
-  timeAgo: string;
-  viewsCount: number;
-  isFeatured: boolean;
-  isFavorite: boolean;
-}
-
-interface Store {
-  id: string;
-  name: string;
-  category: string;
-  followers: number;
-  logo: string;
-  cover: string;
-  isVerified: boolean;
-}
+import { Banner } from '../../core/models/banner.model';
+import { Category } from '../../core/models/category.model';
+import { Ad } from '../../core/models/ad.model';
+import { Store } from '../../core/models/store.model';
 
 /* ──────────────────────────────────────────────────────────────────────
    Component

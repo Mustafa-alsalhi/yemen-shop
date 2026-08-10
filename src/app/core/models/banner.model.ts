@@ -1,0 +1,7 @@
+export interface Banner {
+  id: number;
+  image: string;
+  title: string;
+  subtitle: string;
+  linkText: string;
+}
