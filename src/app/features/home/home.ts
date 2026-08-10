@@ -51,13 +51,13 @@ interface Store {
 /* ──────────────────────────────────────────────────────────────────────
    Component
    ────────────────────────────────────────────────────────────────────── */
-import { HeaderComponent } from '../shared/header/header';
-import { FooterComponent } from '../shared/footer/footer';
-import { CategoryBannerComponent } from '../shared/category-banner/category-banner';
-import { HeroSliderComponent } from '../shared/hero-slider/hero-slider';
-import { RecentAdsGridComponent } from '../shared/recent-ads-grid/recent-ads-grid';
-import { PromotionalBannersComponent } from '../shared/promotional-banners/promotional-banners';
-import { LocationService } from '../services/location.service';
+import { HeaderComponent } from '../../shared/header/header';
+import { FooterComponent } from '../../shared/footer/footer';
+import { CategoryBannerComponent } from '../../shared/category-banner/category-banner';
+import { HeroSliderComponent } from '../../shared/hero-slider/hero-slider';
+import { RecentAdsGridComponent } from '../../shared/recent-ads-grid/recent-ads-grid';
+import { PromotionalBannersComponent } from '../../shared/promotional-banners/promotional-banners';
+import { LocationService } from '../../core/services/location.service';
 import { Subscription } from 'rxjs';
 
 @Component({

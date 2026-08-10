@@ -36,9 +36,9 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
-  { path: 'home', loadComponent: () => import('./home/home').then(c => c.Home) },
-  { path: 'add-ad', loadComponent: () => import('./add-ad/add-ad').then(c => c.AddAd) },
-  { path: 'ad-details/:id', loadComponent: () => import('./ad-details/ad-details').then(c => c.AdDetails) },
-  { path: 'category/:id', loadComponent: () => import('./category-details/category-details').then(c => c.CategoryDetails) },
+  { path: 'home', loadComponent: () => import('./features/home/home').then(c => c.Home) },
+  { path: 'add-ad', loadComponent: () => import('./features/add-ad/add-ad').then(c => c.AddAd) },
+  { path: 'ad-details/:id', loadComponent: () => import('./features/ad-details/ad-details').then(c => c.AdDetails) },
+  { path: 'category/:id', loadComponent: () => import('./features/category-details/category-details').then(c => c.CategoryDetails) },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
 ];

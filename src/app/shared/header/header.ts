@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { LocationService } from '../../services/location.service';
+import { LocationService } from '../../core/services/location.service';
 
 @Component({
   selector: 'app-header',
