@@ -7,6 +7,13 @@ import { ThemeService } from '../../../core/services/theme.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { TranslatePipe } from '../../../core/services/translation.service';
 
+interface TopCategory {
+  id: string;
+  name: string;
+  icon: string;
+  subcategories: {id: string, name: string}[];
+}
+
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -45,7 +52,35 @@ export class HeaderComponent {
     'حضرموت', 'ذمار', 'عمران', 'مأرب', 'صعدة',
     'المحويت', 'حجة', 'البيضاء', 'شبوة', 'لحج',
   ];
+  citySearchQuery = '';
+  get filteredCities(): string[] {
+    return this.cities.filter(c => c.includes(this.citySearchQuery));
+  }
+  
   favoriteCount = 0;
+
+  activeCategory: TopCategory | null = null;
+  mainCategories: TopCategory[] = [
+    { id: '1', name: 'سيارات ومركبات', icon: 'directions_car', subcategories: [ {id: '11', name: 'سيارات للبيع'}, {id: '12', name: 'سيارات للإيجار'}, {id: '13', name: 'دراجات نارية'}, {id: '14', name: 'قطع غيار واكسسوارات'} ] },
+    { id: '2', name: 'عقارات', icon: 'real_estate_agent', subcategories: [ {id: '21', name: 'شقق للإيجار'}, {id: '22', name: 'شقق للبيع'}, {id: '23', name: 'أراضي ومزارع'}, {id: '24', name: 'محلات ومكاتب'} ] },
+    { id: '3', name: 'موبايلات وتابلت', icon: 'smartphone', subcategories: [ {id: '31', name: 'آبل - آيفون'}, {id: '32', name: 'سامسونج'}, {id: '33', name: 'شاومي/هواوي'}, {id: '34', name: 'ساعات ذكية'} ] },
+    { id: '4', name: 'الكترونيات وأجهزة', icon: 'computer', subcategories: [ {id: '41', name: 'لابتوب وكمبيوتر'}, {id: '42', name: 'شاشات وبروجكتور'}, {id: '43', name: 'أجهزة منزلية'}, {id: '44', name: 'أجهزة ألعاب'} ] },
+    { id: '5', name: 'وظائف وأعمال', icon: 'work', subcategories: [ {id: '51', name: 'وظائف شاغرة'}, {id: '52', name: 'باحثين عن عمل'}, {id: '53', name: 'معدات مهنية'}, {id: '54', name: 'خدمات أعمال'} ] }
+  ];
+
+  hoverCategory(cat: TopCategory) {
+    this.activeCategory = cat;
+  }
+  resetHover() {
+    this.activeCategory = null;
+  }
+
+  selectCity(city: string) {
+    this.selectedCity = city;
+    this.locationService.setCity(city);
+    this.citySearchQuery = '';
+    // close dropdown practically handled by css hover in this demo
+  }
 
   constructor(
     private router: Router,

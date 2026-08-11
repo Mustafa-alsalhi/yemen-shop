@@ -1,5 +1,93 @@
-  <header class="main-header" [class.dark-mode]="isDarkMode">
-    <div class="header-container">
+
+<!-- OpenSooq Style Top Navigation Bar -->
+<div class="top-nav-bar">
+  <div class="top-nav-container">
+    <div class="tn-right">
+      
+      <!-- Categories Mega Menu Dropdown -->
+      <div class="tn-dropdown dropdown-hover" (mouseleave)="resetHover()">
+        <span class="tn-label">
+          <span>كل الأقسام</span>
+          <span class="material-icons-round tn-arrow">expand_more</span>
+        </span>
+        <div class="tn-menu category-mega-menu">
+           <div class="mega-menu-grid">
+              
+              <!-- Main Categories List -->
+              <div class="main-cats">
+                 <ul class="tn-list categories-list">
+                   <li *ngFor="let cat of mainCategories" (mouseenter)="hoverCategory(cat)" [class.active]="activeCategory?.id === cat.id">
+                     <span class="cat-icon-text">
+                       <span class="material-icons-round text-muted">{{ cat.icon }}</span> 
+                       {{ cat.name }}
+                     </span>
+                     <span class="material-icons-round arrow-ltr">chevron_left</span>
+                   </li>
+                 </ul>
+              </div>
+
+              <!-- Sub Categories View -->
+              <div class="sub-cats" *ngIf="activeCategory">
+                 <div class="sub-cat-header">
+                   <span class="material-icons-round color-primary">{{ activeCategory.icon }}</span>
+                   <h4 class="sub-cat-title">{{ activeCategory.name }}</h4>
+                 </div>
+                 <ul class="sub-cat-grid">
+                    <li *ngFor="let sub of activeCategory.subcategories">
+                       <a routerLink="/category/{{ sub.id }}" class="sub-cat-link">{{ sub.name }}</a>
+                    </li>
+                 </ul>
+                 <a routerLink="/category/{{ activeCategory.id }}" class="view-all-link">عرض كل إعلانات {{ activeCategory.name }}</a>
+              </div>
+
+           </div>
+        </div>
+      </div>
+
+      <!-- Location/City Dropdown -->
+      <div class="tn-dropdown dropdown-hover">
+        <span class="tn-label">
+          <span class="material-icons-round text-danger">location_on</span> 
+          <span style="min-width: 60px;">{{ selectedCity === 'all' ? 'كل المدن' : selectedCity }}</span>
+          <span class="material-icons-round tn-arrow">expand_more</span>
+        </span>
+        <div class="tn-menu city-menu">
+           <div class="city-search-box">
+             <span class="material-icons-round">search</span>
+             <input type="text" [(ngModel)]="citySearchQuery" placeholder="ابحث عن مدينة..." class="tn-search-input">
+           </div>
+           
+           <div class="city-list-wrapper">
+             <ul class="tn-list list-selectable">
+               <li [class.selected]="selectedCity === 'all'" (click)="selectCity('all')">
+                 كل المدن (اليمن)
+               </li>
+               <li *ngFor="let city of filteredCities" [class.selected]="selectedCity === city" (click)="selectCity(city)">
+                 {{ city }}
+               </li>
+             </ul>
+           </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Quick Links (Left side) -->
+    <div class="tn-left">
+       <a routerLink="/support" class="tn-link">المساعدة</a>
+       <a routerLink="/seller" class="tn-link">دخول المتاجر</a>
+       
+       <!-- Language (Moved to Top Nav) -->
+       <button class="action-icon-small lang-icon" (click)="toggleLanguage()" title="تغيير اللغة">
+         <span class="material-icons-round" style="font-size: 1rem;">language</span>
+         <span>{{ currentLang === 'ar' ? 'English' : 'عربي' }}</span>
+       </button>
+    </div>
+  </div>
+</div>
+
+<header class="main-header" [class.dark-mode]="isDarkMode">
+  <div class="header-container">
 
       <!-- Brand -->
       <div class="brand" routerLink="/home" style="cursor: pointer;">
@@ -15,14 +103,11 @@
         </div>
       </div>
 
-      <!-- Search Bar (Inline in Header) -->
+      <!-- Search Bar -->
       <div class="header-search">
-        <div class="h-search-city">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-          <select [(ngModel)]="selectedCity" (change)="onSearch()">
-            <option value="all">{{ 'header.all_cities' | translate }}</option>
-            <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
-          </select>
+        <div class="h-search-city" title="تصفح المدينة">
+          <span class="material-icons-round text-muted" style="font-size: 1.1rem;">place</span>
+          <span class="city-name-inline">{{ selectedCity === 'all' ? 'اليمن' : selectedCity }}</span>
         </div>
         <div class="h-search-divider"></div>
         <div class="h-search-input">
@@ -36,15 +121,8 @@
       <div class="header-actions">
         <!-- Dark Mode Toggle -->
         <button class="action-icon theme-toggle-btn" (click)="toggleTheme()" [title]="isDarkMode ? 'الوضع النهاري' : 'الوضع الليلي'" [class.is-dark]="isDarkMode">
-          <!-- Sun Icon (for Dark Mode) -->
-          <svg class="sun-icon" *ngIf="isDarkMode" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8z"/></svg>
-          <!-- Moon Icon (for Light Mode) -->
-          <svg class="moon-icon" *ngIf="!isDarkMode" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/></svg>
-        </button>
-
-        <!-- Language -->
-        <button class="action-icon lang-icon" (click)="toggleLanguage()" title="تغيير اللغة">
-          <span>{{ currentLang === 'ar' ? 'EN' : 'عربي' }}</span>
+          <span class="material-icons-round" *ngIf="isDarkMode">light_mode</span>
+          <span class="material-icons-round" *ngIf="!isDarkMode">dark_mode</span>
         </button>
 
         <!-- Notifications -->
