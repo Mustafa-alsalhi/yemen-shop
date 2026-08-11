@@ -11,7 +11,7 @@ interface TopCategory {
   id: string;
   name: string;
   icon: string;
-  subcategories: {id: string, name: string}[];
+  subcategories: { id: string, name: string }[];
 }
 
 @Component({
@@ -26,17 +26,17 @@ export class HeaderComponent {
   get currentLang(): string {
     return this.languageService.currentLang;
   }
-  
+
   get isDarkMode(): boolean {
     return this.themeService.isDarkMode;
   }
 
   /* ── User Profile ── */
   userProfile = {
-    name: 'مستخدم 1',
+    name: ' مصطفى الصالحي',
     email: 'user@yemenshop.com',
-    phone: '770000000',
-    city: 'صنعاء',
+    phone: '776780551',
+    city: 'تعز',
     avatar: 'https://ui-avatars.com/api/?name=User&background=0F766E&color=fff&size=80'
   };
   isProfileEditOpen = false;
@@ -56,16 +56,50 @@ export class HeaderComponent {
   get filteredCities(): string[] {
     return this.cities.filter(c => c.includes(this.citySearchQuery));
   }
-  
-  favoriteCount = 0;
+  favoriteCount = 3;
+
+  /* ── Dropdowns ── */
+  activeDropdown: 'notifications' | 'favorites' | null = null;
+
+  notifications = [
+    { id: 1, title: 'رسالة جديدة', body: 'لديك رسالة جديدة من البائع.', time: 'منذ 5 دقائق', isRead: false, icon: 'chat' },
+    { id: 2, title: 'تحديث حالة الطلب', body: 'تم شحن طلبك بنجاح!', time: 'منذ ساعتين', isRead: false, icon: 'local_shipping' },
+    { id: 3, title: 'عروض جديدة', body: 'خصم 50% على الأجهزة الكهربائية.', time: 'أمس', isRead: true, icon: 'local_offer' }
+  ];
+
+  favorites = [
+    { id: 101, title: 'آيفون 14 برو ماكس', price: '$900', img: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=100' },
+    { id: 102, title: 'لابتوب ديل XPS', price: '$1200', img: 'https://images.unsplash.com/photo-1593642702739-c3b246f6ce8f?w=100' },
+    { id: 103, title: 'سماعات سوني WH', price: '$250', img: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=100' }
+  ];
+
+  get unreadNotifications() {
+    return this.notifications.filter(n => !n.isRead).length;
+  }
+
+  toggleDropdown(type: 'notifications' | 'favorites') {
+    if (this.activeDropdown === type) {
+      this.activeDropdown = null;
+    } else {
+      this.activeDropdown = type;
+      if (type === 'notifications') {
+        // Mark all as read when opened in this demo
+        this.notifications.forEach(n => n.isRead = true);
+      }
+    }
+  }
+
+  closeDropdown() {
+    this.activeDropdown = null;
+  }
 
   activeCategory: TopCategory | null = null;
   mainCategories: TopCategory[] = [
-    { id: '1', name: 'سيارات ومركبات', icon: 'directions_car', subcategories: [ {id: '11', name: 'سيارات للبيع'}, {id: '12', name: 'سيارات للإيجار'}, {id: '13', name: 'دراجات نارية'}, {id: '14', name: 'قطع غيار واكسسوارات'} ] },
-    { id: '2', name: 'عقارات', icon: 'real_estate_agent', subcategories: [ {id: '21', name: 'شقق للإيجار'}, {id: '22', name: 'شقق للبيع'}, {id: '23', name: 'أراضي ومزارع'}, {id: '24', name: 'محلات ومكاتب'} ] },
-    { id: '3', name: 'موبايلات وتابلت', icon: 'smartphone', subcategories: [ {id: '31', name: 'آبل - آيفون'}, {id: '32', name: 'سامسونج'}, {id: '33', name: 'شاومي/هواوي'}, {id: '34', name: 'ساعات ذكية'} ] },
-    { id: '4', name: 'الكترونيات وأجهزة', icon: 'computer', subcategories: [ {id: '41', name: 'لابتوب وكمبيوتر'}, {id: '42', name: 'شاشات وبروجكتور'}, {id: '43', name: 'أجهزة منزلية'}, {id: '44', name: 'أجهزة ألعاب'} ] },
-    { id: '5', name: 'وظائف وأعمال', icon: 'work', subcategories: [ {id: '51', name: 'وظائف شاغرة'}, {id: '52', name: 'باحثين عن عمل'}, {id: '53', name: 'معدات مهنية'}, {id: '54', name: 'خدمات أعمال'} ] }
+    { id: '1', name: 'سيارات ومركبات', icon: 'directions_car', subcategories: [{ id: '11', name: 'سيارات للبيع' }, { id: '12', name: 'سيارات للإيجار' }, { id: '13', name: 'دراجات نارية' }, { id: '14', name: 'قطع غيار واكسسوارات' }] },
+    { id: '2', name: 'عقارات', icon: 'real_estate_agent', subcategories: [{ id: '21', name: 'شقق للإيجار' }, { id: '22', name: 'شقق للبيع' }, { id: '23', name: 'أراضي ومزارع' }, { id: '24', name: 'محلات ومكاتب' }] },
+    { id: '3', name: 'موبايلات وتابلت', icon: 'smartphone', subcategories: [{ id: '31', name: 'آبل - آيفون' }, { id: '32', name: 'سامسونج' }, { id: '33', name: 'شاومي/هواوي' }, { id: '34', name: 'ساعات ذكية' }] },
+    { id: '4', name: 'الكترونيات وأجهزة', icon: 'computer', subcategories: [{ id: '41', name: 'لابتوب وكمبيوتر' }, { id: '42', name: 'شاشات وبروجكتور' }, { id: '43', name: 'أجهزة منزلية' }, { id: '44', name: 'أجهزة ألعاب' }] },
+    { id: '5', name: 'وظائف وأعمال', icon: 'work', subcategories: [{ id: '51', name: 'وظائف شاغرة' }, { id: '52', name: 'باحثين عن عمل' }, { id: '53', name: 'معدات مهنية' }, { id: '54', name: 'خدمات أعمال' }] }
   ];
 
   hoverCategory(cat: TopCategory) {
@@ -87,7 +121,7 @@ export class HeaderComponent {
     private locationService: LocationService,
     private themeService: ThemeService,
     private languageService: LanguageService
-  ) {}
+  ) { }
 
   onSearch(): void {
     if (this.selectedCity !== 'all') {
@@ -110,7 +144,7 @@ export class HeaderComponent {
   openProfileEdit(): void {
     this.isProfileEditOpen = true;
   }
-  
+
   closeProfileEdit(): void {
     this.isProfileEditOpen = false;
   }

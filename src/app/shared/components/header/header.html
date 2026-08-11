@@ -125,17 +125,63 @@
           <span class="material-icons-round" *ngIf="!isDarkMode">dark_mode</span>
         </button>
 
-        <!-- Notifications -->
-        <button class="action-icon has-badge" title="الإشعارات" (click)="showNotice('notifications')">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917z"/></svg>
-          <span class="badge-dot">0</span>
-        </button>
+        <!-- Notifications Dropdown -->
+        <div class="h-dropdown-wrapper">
+          <button class="action-icon has-badge" title="الإشعارات" (click)="toggleDropdown('notifications')">
+            <span class="material-icons-round">notifications</span>
+            <span class="badge-dot" *ngIf="unreadNotifications > 0">{{ unreadNotifications }}</span>
+          </button>
+          
+          <div class="h-dropdown-menu notice-dropdown" [class.show]="activeDropdown === 'notifications'">
+            <div class="h-dropdown-header">
+              <h3>الإشعارات</h3>
+              <button class="btn-text" (click)="closeDropdown()">تحديد الكل كمقروء</button>
+            </div>
+            <div class="h-dropdown-body scrollbar-custom">
+              <div class="notice-item" *ngFor="let item of notifications" [class.unread]="!item.isRead">
+                <div class="notice-icon">
+                  <span class="material-icons-round">{{ item.icon }}</span>
+                </div>
+                <div class="notice-content">
+                  <h4>{{ item.title }}</h4>
+                  <p>{{ item.body }}</p>
+                  <span class="notice-time">{{ item.time }}</span>
+                </div>
+                <span class="unread-dot" *ngIf="!item.isRead"></span>
+              </div>
+            </div>
+            <div class="h-dropdown-footer">
+              <a routerLink="/seller/content-news" class="view-all">عرض كل الإشعارات</a>
+            </div>
+          </div>
+        </div>
 
-        <!-- Favorites -->
-        <button class="action-icon has-badge" title="المفضلة">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>
-          <span class="badge-dot">{{ favoriteCount }}</span>
-        </button>
+        <!-- Favorites Dropdown -->
+        <div class="h-dropdown-wrapper">
+          <button class="action-icon has-badge" title="المفضلة" (click)="toggleDropdown('favorites')">
+            <span class="material-icons-round">favorite_border</span>
+            <span class="badge-dot" *ngIf="favorites.length > 0">{{ favorites.length }}</span>
+          </button>
+          
+          <div class="h-dropdown-menu favorites-dropdown" [class.show]="activeDropdown === 'favorites'">
+            <div class="h-dropdown-header">
+              <h3>المفضلة</h3>
+            </div>
+            <div class="h-dropdown-body scrollbar-custom">
+              <div class="fav-item" *ngFor="let fav of favorites">
+                <img [src]="fav.img" [alt]="fav.title" class="fav-img">
+                <div class="fav-info">
+                  <h4>{{ fav.title }}</h4>
+                  <span class="fav-price">{{ fav.price }}</span>
+                </div>
+                <button class="fav-remove" title="إزالة">✕</button>
+              </div>
+            </div>
+            <div class="h-dropdown-footer">
+              <a routerLink="/seller/products" class="view-all">الذهاب إلى سلّتي / المفضلة</a>
+            </div>
+          </div>
+        </div>
 
         <!-- Messages -->
         <button class="action-icon has-badge" title="الرسائل" routerLink="/chat">
