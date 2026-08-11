@@ -59,7 +59,7 @@ export class HeaderComponent {
   favoriteCount = 3;
 
   /* ── Dropdowns ── */
-  activeDropdown: 'notifications' | 'favorites' | null = null;
+  activeDropdown: 'notifications' | 'favorites' | 'profile' | null = null;
 
   notifications = [
     { id: 1, title: 'رسالة جديدة', body: 'لديك رسالة جديدة من البائع.', time: 'منذ 5 دقائق', isRead: false, icon: 'chat' },
@@ -77,13 +77,12 @@ export class HeaderComponent {
     return this.notifications.filter(n => !n.isRead).length;
   }
 
-  toggleDropdown(type: 'notifications' | 'favorites') {
+  toggleDropdown(type: 'notifications' | 'favorites' | 'profile') {
     if (this.activeDropdown === type) {
       this.activeDropdown = null;
     } else {
       this.activeDropdown = type;
       if (type === 'notifications') {
-        // Mark all as read when opened in this demo
         this.notifications.forEach(n => n.isRead = true);
       }
     }
@@ -140,13 +139,17 @@ export class HeaderComponent {
     this.languageService.toggleLanguage();
   }
 
-  /* ── Profile Actions ── */
-  openProfileEdit(): void {
-    this.isProfileEditOpen = true;
-  }
+  /* ──────── Profile Settings / Submenus ─────── */
+  isAdsMenuOpen = false;
+  isAccountMenuOpen = false;
 
-  closeProfileEdit(): void {
-    this.isProfileEditOpen = false;
+  toggleProfileSubmenu(menu: 'ads' | 'account', event: Event) {
+    event.stopPropagation();
+    if (menu === 'ads') {
+      this.isAdsMenuOpen = !this.isAdsMenuOpen;
+    } else if (menu === 'account') {
+      this.isAccountMenuOpen = !this.isAccountMenuOpen;
+    }
   }
 
   onAvatarSelected(event: Event): void {

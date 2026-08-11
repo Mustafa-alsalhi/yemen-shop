@@ -189,75 +189,83 @@
           <span class="badge-dot">0</span>
         </button>
 
-        <!-- Profile Pill -->
-        <div class="profile-pill" title="تعديل الملف الشخصي" (click)="openProfileEdit()">
-          <img [src]="userProfile.avatar" [alt]="userProfile.name" class="profile-avatar" />
-          <span class="profile-name">{{ userProfile.name }}</span>
+        <!-- Profile Dropdown -->
+        <div class="h-dropdown-wrapper">
+          <div class="profile-pill" title="القائمة الشخصية" (click)="toggleDropdown('profile')">
+            <img [src]="userProfile.avatar" [alt]="userProfile.name" class="profile-avatar" />
+            <span class="profile-name">{{ userProfile.name }}</span>
+            <span class="material-icons-round tn-arrow" style="font-size: 1rem !important; margin-right: 2px;">expand_more</span>
+          </div>
+
+          <div class="h-dropdown-menu profile-dropdown scrollbar-custom" [class.show]="activeDropdown === 'profile'">
+            <div class="h-dropdown-body">
+              
+              <a routerLink="/home" class="profile-menu-item">
+                <span class="material-icons-round">home</span> الرئيسية
+              </a>
+              <a routerLink="/chat" class="profile-menu-item">
+                <span class="material-icons-round">chat</span> دردشاتي
+              </a>
+              <a routerLink="/seller/content-news" class="profile-menu-item">
+                <span class="material-icons-round">notifications</span> تنبيهاتي
+              </a>
+
+              <div class="profile-menu-divider"></div>
+              
+              <!-- Ads Submenu -->
+              <div class="profile-menu-group">
+                <a class="profile-menu-item submenu-header" (click)="toggleProfileSubmenu('ads', $event)">
+                  <span class="material-icons-round">campaign</span> الإعلانات
+                  <span class="material-icons-round submenu-arrow" [class.open]="isAdsMenuOpen">chevron_left</span>
+                </a>
+                <div class="submenu-content" [class.open]="isAdsMenuOpen">
+                  <a routerLink="/seller/products" class="profile-menu-item nested">إعلاناتي</a>
+                  <a routerLink="/seller/products" class="profile-menu-item nested">الإعلانات المشاهدة</a>
+                  <a routerLink="/seller/products" class="profile-menu-item nested">الإعلانات من المتابعون</a>
+                  <a routerLink="/seller/products" class="profile-menu-item nested">طلبات التوظيف</a>
+                </div>
+              </div>
+
+              <!-- Account Submenu -->
+              <div class="profile-menu-group">
+                <a class="profile-menu-item submenu-header" (click)="toggleProfileSubmenu('account', $event)">
+                  <span class="material-icons-round">person</span> الحساب
+                  <span class="material-icons-round submenu-arrow" [class.open]="isAccountMenuOpen">chevron_left</span>
+                </a>
+                <div class="submenu-content" [class.open]="isAccountMenuOpen">
+                  <a routerLink="/seller/account-settings" class="profile-menu-item nested">حسابي</a>
+                  <a routerLink="/seller/business-profile" class="profile-menu-item nested">السيرة الذاتية</a>
+                  <a routerLink="/seller/analytics" class="profile-menu-item nested">التقييم</a>
+                  <a routerLink="/seller/analytics" class="profile-menu-item nested">المحفظة</a>
+                  <a routerLink="/seller/analytics" class="profile-menu-item nested">المتابعون</a>
+                  <a routerLink="/seller/account-settings" class="profile-menu-item nested">الإعدادات</a>
+                </div>
+              </div>
+
+              <a class="profile-menu-item" (click)="toggleLanguage()">
+                <span class="material-icons-round">language</span> {{ currentLang === 'ar' ? 'English (EN)' : 'العربية (AR)' }}
+              </a>
+
+              <div class="profile-menu-divider"></div>
+              
+              <a class="profile-menu-item">
+                <span class="material-icons-round">share</span> ادعو أصدقائك
+              </a>
+              <a class="profile-menu-item">
+                <span class="material-icons-round">lightbulb</span> أضف مقترح
+              </a>
+
+              <div class="profile-menu-divider"></div>
+
+              <a class="profile-menu-item logout-btn">
+                <span class="material-icons-round">logout</span> تسجيل الخروج
+              </a>
+
+            </div>
+          </div>
         </div>
 
       </div>
 
     </div>
   </header>
-
-  <!-- ═══════════════════════════════════════════════════════════════════
-       NOTICE MODAL
-       ═══════════════════════════════════════════════════════════════════ -->
-  <div class="notice-backdrop" *ngIf="activeNotice" (click)="activeNotice = null">
-    <div class="notice-card" (click)="$event.stopPropagation()">
-      <div class="notice-emoji">{{ activeNotice === 'chat' ? '💬' : '🔔' }}</div>
-      <h3>{{ activeNotice === 'chat' ? 'لا توجد محادثات حالياً' : 'لا توجد إشعارات جديدة' }}</h3>
-      <p>{{ activeNotice === 'chat' ? 'سيتم تفعيل قسم الدردشة المباشرة قريباً.' : 'سيتم تنبيهك فور وجود إشعارات جديدة.' }}</p>
-      <button class="btn-primary" (click)="activeNotice = null">حسناً، فهمت</button>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════════
-       PROFILE EDIT MODAL
-       ═══════════════════════════════════════════════════════════════════ -->
-  <div class="profile-modal-backdrop" *ngIf="isProfileEditOpen" (click)="closeProfileEdit()">
-    <div class="profile-modal-card" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <h3 class="modal-title">تعديل الملف الشخصي</h3>
-        <button class="close-btn" (click)="closeProfileEdit()">✕</button>
-      </div>
-      <div class="modal-content">
-        <div class="avatar-edit-section">
-          <div class="avatar-wrapper">
-            <img [src]="userProfile.avatar" alt="Avatar" />
-            <label class="avatar-upload-btn" title="تغيير الصورة">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg>
-              <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden />
-            </label>
-          </div>
-          <p class="avatar-hint">JPG, PNG أو WEBP (أقصى حجم 2MB)</p>
-        </div>
-
-        <div class="form-group">
-          <label>الاسم الكامل</label>
-          <input type="text" [(ngModel)]="userProfile.name" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label>البريد الإلكتروني</label>
-          <input type="email" [(ngModel)]="userProfile.email" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label>رقم الهاتف</label>
-          <div class="phone-input">
-            <span class="country-code">+967</span>
-            <input type="tel" [(ngModel)]="userProfile.phone" class="form-control" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>المدينة</label>
-          <select [(ngModel)]="userProfile.city" class="form-control">
-            <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-secondary" (click)="closeProfileEdit()">إلغاء</button>
-        <button class="btn-primary" (click)="saveProfile()">حفظ التغييرات</button>
-      </div>
-    </div>
-  </div>
