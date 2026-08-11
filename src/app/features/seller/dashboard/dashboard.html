@@ -1,0 +1,126 @@
+<div class="dashboard-page">
+  <div class="page-header">
+    <div class="welcome-section">
+      <h1 class="page-title">مرحباً بك، {{ ownerName }} 👋</h1>
+      <p class="page-subtitle">إليك ملخص نشاط منشأتك لهذا اليوم.</p>
+    </div>
+    
+    <div class="header-actions">
+      <button class="btn btn-primary" aria-label="إضافة منتج">
+        <span class="material-icons-round">add</span>
+        إنشاء جديد
+      </button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    @for (stat of stats; track stat.title) {
+      <div class="stat-card">
+        <div class="stat-icon-wrapper" [class]="'bg-' + stat.color + '-light color-' + stat.color">
+          <span class="material-icons-round">{{ stat.icon }}</span>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ stat.value }}</h3>
+          <p class="stat-title">{{ stat.title }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="dashboard-main-grid">
+    
+    <div class="card recent-activity">
+      <div class="card-header">
+        <h2 class="card-title">أحدث النشاطات</h2>
+        <button class="btn btn-text">عرض الكل</button>
+      </div>
+      <div class="card-body">
+        <ul class="activity-list">
+          @for (activity of recentActivities; track $index) {
+            <li class="activity-item">
+              <div class="activity-timeline">
+                <div class="activity-icon bg-{{ activity.color }}-light color-{{ activity.color }}">
+                  <span class="material-icons-round">{{ activity.icon }}</span>
+                </div>
+                <!-- line is handled via css -->
+              </div>
+              <div class="activity-content">
+                <p class="activity-text">{{ activity.text }}</p>
+                <span class="activity-time">{{ activity.time }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="side-column">
+      <div class="card website-status-card">
+        <div class="card-header">
+          <h2 class="card-title">حالة الموقع الإلكتروني</h2>
+        </div>
+        <div class="card-body">
+          <div class="status-indicator live">
+            <span class="pulse"></span>
+            <span class="status-text">منشور ويعمل بنجاح</span>
+          </div>
+          
+          <div class="last-update">
+            <span class="material-icons-round text-muted">update</span>
+            <span>آخر تحديث: قبل 5 ساعات</span>
+          </div>
+
+          <div class="quick-actions-grid mt-4">
+            <a href="/website/preview" target="_blank" class="action-btn-card">
+              <span class="material-icons-round color-primary">open_in_new</span>
+              <span>عرض الموقع</span>
+            </a>
+            <button class="action-btn-card">
+              <span class="material-icons-round color-secondary">design_services</span>
+              <span>تخصيص التصميم</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card quick-actions-list-card">
+        <div class="card-header">
+          <h2 class="card-title">إجراءات سريعة</h2>
+        </div>
+        <div class="card-body p-0">
+          <div class="action-list">
+            <button class="action-list-item">
+              <div class="icon-bg bg-success-light color-success">
+                <span class="material-icons-round">inventory_2</span>
+              </div>
+              <span>إضافة منتج جديد</span>
+              <span class="material-icons-round ml-auto arrow-icon">chevron_left</span>
+            </button>
+            <button class="action-list-item">
+              <div class="icon-bg bg-warning-light color-warning">
+                <span class="material-icons-round">local_offer</span>
+              </div>
+              <span>نشر عرض جديد</span>
+              <span class="material-icons-round ml-auto arrow-icon">chevron_left</span>
+            </button>
+            <button class="action-list-item">
+              <div class="icon-bg bg-info-light color-info">
+                <span class="material-icons-round">article</span>
+              </div>
+              <span>نشر خبر</span>
+              <span class="material-icons-round ml-auto arrow-icon">chevron_left</span>
+            </button>
+            <button class="action-list-item">
+              <div class="icon-bg bg-primary-light color-primary">
+                <span class="material-icons-round">store</span>
+              </div>
+              <span>تعديل بيانات المنشأة</span>
+              <span class="material-icons-round ml-auto arrow-icon">chevron_left</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>

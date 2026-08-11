@@ -1,0 +1,143 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">المنتجات والخدمات</h1>
+      <p class="page-subtitle">إدارة الكتالوج الخاص بالمنشأة وتعديل معروضات الموقع</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline-primary" aria-label="أنواع الفئات">
+        <span class="material-icons-round">category</span>
+        التصنيفات
+      </button>
+      <button class="btn btn-primary" aria-label="إضافة عنصر جديد">
+        <span class="material-icons-round">add</span>
+        إضافة جديد
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar p-3 border-bottom">
+      <div class="btn-group">
+        <button class="btn btn-filter" [class.active]="filterType() === 'all'" (click)="setFilter('all')">الكل</button>
+        <button class="btn btn-filter" [class.active]="filterType() === 'product'" (click)="setFilter('product')">المنتجات (ملموسة)</button>
+        <button class="btn btn-filter" [class.active]="filterType() === 'service'" (click)="setFilter('service')">الخدمات (رقمية)</button>
+      </div>
+      
+      <div class="search-box">
+        <span class="material-icons-round prefix-icon">search</span>
+        <input type="text" placeholder="ابحث باسم المنتج أو الخدمة..." class="form-control">
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>صورة/أيقونة</th>
+              <th>الاسم الوصفي</th>
+              <th>النوع</th>
+              <th>السعر الافتراضي</th>
+              <th>المخزون المتوفر</th>
+              <th>الحالة (الموقع)</th>
+              <th class="text-left">تعديل</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filteredProducts; track item.id) {
+              <tr>
+                <td>
+                  <img [src]="item.image" [alt]="item.name" class="item-img">
+                </td>
+                <td><strong>{{ item.name }}</strong></td>
+                <td>
+                  @if (item.type === 'product') {
+                    <span class="type-badge bg-info-light color-info"><span class="material-icons-round text-sm">inventory_2</span> منتج</span>
+                  } @else {
+                    <span class="type-badge bg-primary-light color-primary"><span class="material-icons-round text-sm">design_services</span> خدمة</span>
+                  }
+                </td>
+                <td>{{ item.price }} ر.س</td>
+                <td>
+                  @if (item.type === 'product') {
+                    <span [class.text-danger]="item.stock != null && item.stock < 10">{{ item.stock }} قطعة</span>
+                  } @else {
+                    <span class="text-muted">غير محدود</span>
+                  }
+                </td>
+                <td>
+                  <label class="toggle-switch">
+                    <input type="checkbox" [checked]="item.status === 'active'">
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td class="text-left actions-cell">
+                  <button class="btn-icon text-primary" (click)="openEditModal(item)"><span class="material-icons-round">edit</span></button>
+                  <button class="btn-icon text-danger"><span class="material-icons-round">delete</span></button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Product Modal -->
+@if (editingProduct()) {
+  <div class="modal-backdrop d-flex justify-content-center align-items-center" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 1000; padding: var(--spacing-lg);">
+    <div class="modal-content card" style="width: 100%; max-width: 500px; animation: modalIn 0.3s ease-out;">
+      
+      <div class="card-header border-bottom d-flex justify-content-between align-items-center" style="padding: var(--spacing-md) var(--spacing-lg);">
+        <h2 class="card-title m-0">تعديل: {{ editingProduct()?.name }}</h2>
+        <button class="btn-icon text-muted" (click)="closeModal()"><span class="material-icons-round">close</span></button>
+      </div>
+
+      <div class="card-body" style="padding: var(--spacing-lg);">
+        <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+          
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">الاسم <span class="text-danger">*</span></label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon">title</span>
+              <input type="text" formControlName="name" class="form-control" [class.is-invalid]="editForm.get('name')?.invalid && editForm.get('name')?.touched">
+            </div>
+          </div>
+          
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">السعر (ر.س) <span class="text-danger">*</span></label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon text-primary">sell</span>
+              <input type="number" formControlName="price" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('price')?.invalid && editForm.get('price')?.touched">
+            </div>
+          </div>
+          
+          @if (editingProduct()?.type === 'product') {
+            <div class="form-group custom-input-group mb-2">
+              <label class="form-label">الكمية المتوفرة (المخزون) <span class="text-danger">*</span></label>
+              <div class="input-with-icon">
+                <span class="material-icons-round prefix-icon text-info">inventory_2</span>
+                <input type="number" formControlName="stock" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('stock')?.invalid && editForm.get('stock')?.touched">
+              </div>
+            </div>
+          }
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-4 border-top">
+            <button type="button" class="btn btn-text" (click)="closeModal()">إلغاء</button>
+            <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || isSaving()">
+              @if (isSaving()) {
+                <span class="spinner"></span> حفظ...
+              } @else {
+                حفظ التعديلات
+              }
+            </button>
+          </div>
+
+        </form>
+      </div>
+    
+    </div>
+  </div>
+}

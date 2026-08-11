@@ -1,20 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../../../core/services/translation.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { HeaderComponent } from '../../../shared/header/header';
-import { FooterComponent } from '../../../shared/footer/footer';
+import { HeaderComponent } from '../../../shared/components/header/header';
+import { FooterComponent } from '../../../shared/components/footer/footer';
 
 import { Ad } from '../../../core/models/ad.model';
 
 @Component({
   selector: 'app-category-details',
-  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent, FooterComponent],
+  standalone: true,
+  imports: [CommonModule, RouterLink, FormsModule, HeaderComponent, FooterComponent, TranslatePipe],
   templateUrl: './category-details.html',
   styleUrl: './category-details.css',
 })
 export class CategoryDetails implements OnInit {
-  isDarkMode = false;
   isNearbySearch = false;
   categoryId: string = '';
   categoryName: string = '';
@@ -47,7 +48,6 @@ export class CategoryDetails implements OnInit {
   ngOnInit(): void {
     // Scroll to top
     window.scrollTo(0, 0);
-    this.checkSystemTheme();
 
     this.route.paramMap.subscribe(params => {
       this.categoryId = params.get('id') || 'all';
@@ -61,18 +61,6 @@ export class CategoryDetails implements OnInit {
       this.isNearbySearch = qParams.get('nearby') === 'true';
       this.applyFilters();
     });
-  }
-
-  checkSystemTheme(): void {
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      this.isDarkMode = true;
-      document.body.classList.add('dark-theme');
-    }
-  }
-
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-    document.body.classList.toggle('dark-theme', this.isDarkMode);
   }
 
   updateCategoryName(): void {

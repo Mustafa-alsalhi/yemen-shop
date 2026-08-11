@@ -156,7 +156,7 @@
   border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 700;
-  margin-right: 1rem;
+  margin-inline-end: 1rem;
 }
 
 .action-icons {
@@ -516,7 +516,7 @@
   line-height: 1.6;
   padding: 1rem;
   background: rgba(249, 115, 22, 0.05);
-  border-left: 3px solid var(--brand-fiery-orange);
+  border-inline-start: 3px solid var(--brand-fiery-orange);
   border-radius: 8px;
 }
 
@@ -767,8 +767,8 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  border-right: 1px solid var(--border-color);
-  padding-right: 1.5rem;
+  border-inline-end: 1px solid var(--border-color);
+  padding-inline-end: 1.5rem;
 }
 
 .fixed-seller-avatar {

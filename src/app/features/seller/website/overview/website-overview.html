@@ -1,0 +1,94 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <h1 class="page-title">إدارة الموقع الإلكتروني</h1>
+      <p class="page-subtitle">نظرة عامة على أداء وحالة موقع المنشأة الإلكتروني</p>
+    </div>
+    <div class="header-actions">
+      <a [routerLink]="['/website/design']" class="btn btn-primary">
+        <span class="material-icons-round">design_services</span>
+        تخصيص الموقع
+      </a>
+      <a href="/website/preview" target="_blank" class="btn btn-outline-success">
+        <span class="material-icons-round">open_in_new</span>
+        عرض الموقع
+      </a>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    
+    <!-- Status Card -->
+    <div class="card status-card">
+      <div class="card-body status-body">
+        <div class="status-icon bg-success-light color-success">
+          <span class="material-icons-round">language</span>
+        </div>
+        <div class="status-info">
+          <h3>حالة البث الحالية</h3>
+          <div class="status-badge live">
+            <span class="pulse"></span>
+            منشور ويعمل بانتظام
+          </div>
+        </div>
+        <div class="url-section">
+          <span class="text-muted text-sm">رابط الموقع:</span>
+          <a [href]="websiteUrl" target="_blank" class="website-link" dir="ltr">{{ websiteUrl }}</a>
+          <button class="btn btn-icon btn-text" aria-label="نسخ الرابط"><span class="material-icons-round">content_copy</span></button>
+        </div>
+        <div class="update-info">
+          <span class="material-icons-round">update</span>
+          آخر تحديث: {{ lastUpdated }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-cards">
+      @for (stat of stats; track stat.label) {
+        <div class="card stat-card-minimal">
+          <div class="card-body text-center">
+            <span class="material-icons-round color-{{ stat.color }} mb-2" style="font-size: 2rem;">{{ stat.icon }}</span>
+            <h4 class="stat-value">{{ stat.value }}</h4>
+            <p class="stat-label">{{ stat.label }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <h2 class="section-title mt-5 mb-4">أقسام إدارة المحتوى</h2>
+  <div class="management-grid">
+    <a [routerLink]="['/website/home']" class="card management-card hover-lift">
+      <div class="card-body">
+        <div class="icon-circle bg-primary-light color-primary"><span class="material-icons-round">home</span></div>
+        <h3>الصفحة الرئيسية</h3>
+        <p>إدارة وتغيير هيكل الصفحة الأولى للموقع.</p>
+      </div>
+    </a>
+    
+    <a [routerLink]="['/website/pages']" class="card management-card hover-lift">
+      <div class="card-body">
+        <div class="icon-circle bg-info-light color-info"><span class="material-icons-round">layers</span></div>
+        <h3>الصفحات التعريفية</h3>
+        <p>إنشاء وإدارة الصفحات المستقلة داخل موقعك.</p>
+      </div>
+    </a>
+    
+    <a [routerLink]="['/website/gallery']" class="card management-card hover-lift">
+      <div class="card-body">
+        <div class="icon-circle bg-warning-light color-warning"><span class="material-icons-round">collections</span></div>
+        <h3>معرض الصور</h3>
+        <p>رفع وترتيب الصور المخصصة لمعرض الموقع.</p>
+      </div>
+    </a>
+    
+    <a [routerLink]="['/website/sections']" class="card management-card hover-lift">
+      <div class="card-body">
+        <div class="icon-circle bg-secondary-light color-secondary"><span class="material-icons-round">view_agenda</span></div>
+        <h3>أقسام الموقع</h3>
+        <p>تفعيل أو إخفاء أقسام الموقع الداخلية (Services, About, etc).</p>
+      </div>
+    </a>
+  </div>
+</div>

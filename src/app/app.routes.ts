@@ -38,6 +38,43 @@ export const routes: Routes = [
     ]
   },
 
+  // Seller Dashboard Routes
+  {
+    path: 'seller',
+    loadComponent: () => import('./layout/dashboard-layout/dashboard-layout').then(c => c.DashboardLayout),
+    children: [
+      { path: 'dashboard', loadComponent: () => import('./features/seller/dashboard/dashboard').then(c => c.Dashboard) },
+      
+      // Business Profile
+      { path: 'business-profile', loadComponent: () => import('./features/seller/business/profile/business-profile').then(c => c.BusinessProfile) },
+      
+      // Products/Services
+      { path: 'products', loadComponent: () => import('./features/seller/products/list/products-list').then(c => c.ProductsList) },
+      { path: 'products/create', loadComponent: () => import('./features/seller/products/create/product-create').then(c => c.ProductCreate) },
+      { path: 'products/categories', loadComponent: () => import('./features/seller/products/categories/products-categories').then(c => c.ProductsCategories) },
+      { path: 'orders', loadComponent: () => import('./features/seller/products/order/products-order').then(c => c.ProductsOrder) },
+      
+      // Content & Interaction
+      { path: 'content-news', loadComponent: () => import('./features/seller/content/news/content-news').then(c => c.ContentNews) },
+      { path: 'content-comments', loadComponent: () => import('./features/seller/content/comments/content-comments').then(c => c.ContentComments) },
+      
+      // Website Builder
+      { path: 'website', loadComponent: () => import('./features/seller/website/overview/website-overview').then(c => c.WebsiteOverview) },
+      { path: 'website/pages', loadComponent: () => import('./features/seller/website/pages-list/pages-list').then(c => c.PagesList) },
+      { path: 'website/sections', loadComponent: () => import('./features/seller/website/sections/website-sections').then(c => c.WebsiteSections) },
+      { path: 'website/gallery', loadComponent: () => import('./features/seller/website/gallery/website-gallery').then(c => c.WebsiteGallery) },
+      { path: 'website/design', loadComponent: () => import('./features/seller/website/design/website-design').then(c => c.WebsiteDesign) },
+      { path: 'website/about', loadComponent: () => import('./features/seller/website/about/website-about').then(c => c.WebsiteAbout) },
+      { path: 'website/contact', loadComponent: () => import('./features/seller/website/contact/website-contact').then(c => c.WebsiteContact) },
+
+      // Analytics
+      { path: 'analytics', loadComponent: () => import('./features/seller/analytics/analytics').then(c => c.Analytics) },
+      
+      // Settings
+      { path: 'account-settings', loadComponent: () => import('./features/seller/account/account-settings').then(c => c.AccountSettings) },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+    ]
+  },
   // Public/Consumer Routes
   { path: 'home', loadComponent: () => import('./features/public/home/home').then(c => c.Home) },
   { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd) },

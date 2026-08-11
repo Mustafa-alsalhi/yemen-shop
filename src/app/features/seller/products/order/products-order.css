@@ -1,0 +1,82 @@
+.product-card {
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-border);
+}
+
+.product-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.05);
+}
+
+.sort-btn {
+  background: transparent;
+  color: var(--color-text-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.sort-btn:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+  color: var(--color-primary);
+}
+
+.sort-btn:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.border-end {
+  border-inline-end: 1px solid var(--color-border);
+}
+
+.pe-3 {
+  padding-inline-end: 1rem;
+}
+
+.ps-3 {
+  padding-inline-start: 1rem;
+}
+
+.product-thumb {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: var(--color-info);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 0 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drag-indicator {
+  opacity: 0.2;
+  transition: opacity 0.2s;
+  cursor: grab;
+}
+
+.product-card:hover .drag-indicator {
+  opacity: 0.8;
+}
+
+.drag-indicator:active {
+  cursor: grabbing;
+}

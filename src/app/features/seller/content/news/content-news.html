@@ -1,0 +1,53 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">أخبار المنشأة</h1>
+      <p class="page-subtitle">إدارة ونشر أخبار ومستجدات المنشأة على الموقع الإلكتروني</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" aria-label="إضافة خبر">
+        <span class="material-icons-round">add</span>
+        كتابة خبر جديد
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>عنوان الخبر</th>
+              <th>تاريخ النشر</th>
+              <th>الحالة</th>
+              <th>المشاهدات</th>
+              <th class="text-left">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (news of newsList; track news.id) {
+              <tr>
+                <td><strong>{{ news.title }}</strong></td>
+                <td>{{ news.date }}</td>
+                <td>
+                  @if (news.status === 'published') {
+                    <span class="badge bg-success-light color-success">منشور</span>
+                  } @else {
+                    <span class="badge bg-warning-light color-warning">مسودة</span>
+                  }
+                </td>
+                <td>{{ news.views }}</td>
+                <td class="text-left actions-cell">
+                  <button class="btn-icon text-muted" aria-label="عرض"><span class="material-icons-round">visibility</span></button>
+                  <button class="btn-icon text-primary" aria-label="تعديل"><span class="material-icons-round">edit</span></button>
+                  <button class="btn-icon text-danger" aria-label="حذف"><span class="material-icons-round">delete</span></button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

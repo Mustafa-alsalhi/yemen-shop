@@ -1,0 +1,30 @@
+<section class="promo-section">
+  <div class="container">
+    <div class="section-header">
+      <h3 class="section-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        {{ 'home.special_offers' | translate }}
+      </h3>
+      <a routerLink="/category/all" [queryParams]="{offer: 'true'}" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
+    </div>
+    
+    <div class="banners-grid">
+      <!-- We change this to a div or button for accessibility, but keep same classes -->
+      <div *ngFor="let banner of banners" class="banner-link" (click)="openImage(banner.imageUrl, $event)" tabindex="0" role="button">
+        <div class="banner-image-wrapper">
+          <img [src]="banner.imageUrl" [alt]="banner.altText" loading="lazy" class="banner-img">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Image Preview Modal -->
+<div class="image-modal-backdrop" *ngIf="selectedImage" (click)="closeImage()">
+  <div class="image-modal-card" (click)="$event.stopPropagation()">
+    <button class="close-modal-btn" (click)="closeImage()">✕</button>
+    <img [src]="selectedImage" class="full-size-img" alt="عرض ترويجي" />
+  </div>
+</div>

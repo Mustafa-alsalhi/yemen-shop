@@ -1,0 +1,167 @@
+<div class="customizer-layout">
+  <!-- Settings Panel -->
+  <div class="settings-panel">
+    <div class="panel-header">
+      <div class="d-flex align-items-center gap-2">
+        <a routerLink="/website" class="btn btn-icon btn-text"><span class="material-icons-round">arrow_forward</span></a>
+        <h2>تخصيص التصميم</h2>
+      </div>
+      <button class="btn btn-primary" (click)="saveDesign()">حفظ ونشر</button>
+    </div>
+
+    <div class="panel-tabs">
+      <button class="tab-btn" [class.active]="activeTab() === 'templates'" (click)="activeTab.set('templates')">القوالب</button>
+      <button class="tab-btn" [class.active]="activeTab() === 'colors'" (click)="activeTab.set('colors')">الألوان & الخطوط</button>
+      <button class="tab-btn" [class.active]="activeTab() === 'layout'" (click)="activeTab.set('layout')">تخطيط الموقع</button>
+    </div>
+
+    <form [formGroup]="designForm" class="panel-content">
+      
+      <!-- Templates Tab -->
+      @if (activeTab() === 'templates') {
+        <div class="tab-pane">
+          <h3>القوالب المتاحة</h3>
+          <div class="templates-grid">
+            @for (template of templates; track template.id) {
+              <div class="template-card" [class.active]="template.active" (click)="selectTemplate(template.id)">
+                <img [src]="template.image" [alt]="template.name">
+                <div class="template-name">
+                  <span>{{ template.name }}</span>
+                  @if (template.active) {
+                    <span class="material-icons-round text-success">check_circle</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Colors & Fonts Tab -->
+      @if (activeTab() === 'colors') {
+        <div class="tab-pane">
+          <div class="form-group mb-4">
+            <label class="form-label">اللون الرئيسي (Primary Color)</label>
+            <div class="color-picker-grid">
+              @for (color of colors; track color) {
+                <button type="button" class="color-swatch" 
+                        [style.backgroundColor]="color" 
+                        [class.active]="designForm.get('primaryColor')?.value === color"
+                        (click)="selectColor('primary', color)"
+                        aria-label="اختيار اللون"></button>
+              }
+              <input type="color" class="color-custom" formControlName="primaryColor">
+            </div>
+          </div>
+          
+          <div class="form-group mb-4">
+            <label class="form-label">اللون الفرعي (Secondary Color)</label>
+            <div class="color-picker-grid">
+              @for (color of colors; track color) {
+                <button type="button" class="color-swatch" 
+                        [style.backgroundColor]="color" 
+                        [class.active]="designForm.get('secondaryColor')?.value === color"
+                        (click)="selectColor('secondary', color)"
+                        aria-label="اختيار اللون"></button>
+              }
+              <input type="color" class="color-custom" formControlName="secondaryColor">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">خط الموقع (Typography)</label>
+            <select class="form-control" formControlName="fontFamily">
+              @for (font of fonts; track font) {
+                <option [value]="font">{{ font }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      }
+
+      <!-- Layout Tab -->
+      @if (activeTab() === 'layout') {
+        <div class="tab-pane">
+          <div class="form-group mb-4">
+            <label class="form-label">شكل الهيدر (Header)</label>
+            <select class="form-control" formControlName="headerStyle">
+              <option value="sticky">ثابت (Sticky)</option>
+              <option value="normal">عادي (Normal)</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-4">
+            <label class="form-label">الفوتر (Footer)</label>
+            <label class="toggle-switch d-flex align-items-center gap-2">
+              <input type="checkbox" formControlName="showFooter">
+              <span class="slider"></span>
+              إظهار الفوتر
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">نمط الأزرار (Buttons)</label>
+            <select class="form-control" formControlName="buttonStyle">
+              <option value="rounded">دائري (Rounded)</option>
+              <option value="square">مربع (Square)</option>
+              <option value="pill">بيضاوي (Pill)</option>
+            </select>
+          </div>
+        </div>
+      }
+    </form>
+  </div>
+
+  <!-- Live Preview Panel -->
+  <div class="preview-panel">
+    <div class="preview-toolbar">
+      <div class="preview-url">alofoq.nawa.sa</div>
+      <div class="device-toggles">
+        <button class="btn-icon active"><span class="material-icons-round">desktop_mac</span></button>
+        <button class="btn-icon"><span class="material-icons-round">tablet_mac</span></button>
+        <button class="btn-icon"><span class="material-icons-round">smartphone</span></button>
+      </div>
+    </div>
+    <div class="preview-frame-container">
+      <!-- Mock Iframe representing the website preview -->
+      <div class="mock-iframe" 
+           [style.--preview-primary]="designForm.get('primaryColor')?.value"
+           [style.--preview-secondary]="designForm.get('secondaryColor')?.value"
+           [style.--preview-font]="designForm.get('fontFamily')?.value">
+        <!-- Mock Website Header -->
+        <header class="mock-header">
+          <div class="mock-logo">مؤسسة الأفق</div>
+          <nav class="mock-nav">
+            <span>الرئيسية</span>
+            <span>المنتجات</span>
+            <span>من نحن</span>
+            <span>اتصل بنا</span>
+          </nav>
+        </header>
+
+        <!-- Mock Website Hero -->
+        <div class="mock-hero">
+          <h1>مرحباً بك في مؤسسة الأفق والتجارة</h1>
+          <p>أفضل المنتجات وأرقى الخدمات تجدها لدينا</p>
+          <button class="mock-btn" 
+                  [class.pill]="designForm.get('buttonStyle')?.value === 'pill'"
+                  [class.rounded]="designForm.get('buttonStyle')?.value === 'rounded'"
+                  [class.square]="designForm.get('buttonStyle')?.value === 'square'">
+            تصفح المنتجات
+          </button>
+        </div>
+        
+        <div class="mock-content text-center" style="padding: 40px;">
+           <span class="material-icons-round" style="font-size: 4rem; color: var(--preview-primary)">store</span>
+           <h2 style="font-family: var(--preview-font)">تصميم {{ activeTemplateName }}</h2>
+        </div>
+
+        @if(designForm.get('showFooter')?.value) {
+          <footer class="mock-footer">
+            جميع الحقوق محفوظة &copy; مؤسسة الأفق
+          </footer>
+        }
+      </div>
+    </div>
+  </div>
+</div>

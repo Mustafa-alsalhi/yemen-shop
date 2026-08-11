@@ -97,11 +97,11 @@
 }
 
 .slider-prev {
-    right: 20px;
+    inset-inline-end: 20px;
 }
 
 .slider-next {
-    left: 20px;
+    inset-inline-start: 20px;
 }
 
 /* Slider Dots */
@@ -304,7 +304,7 @@
     padding: 0.35rem 0.9rem;
     border-radius: var(--radius-full);
     border: 1px solid var(--brand-water-green);
-    background: #fff;
+    background: var(--brand-card-white);
     color: var(--brand-dark-teal);
     font-family: inherit;
     font-size: 0.78rem;
@@ -460,14 +460,15 @@
 .vip-ribbon {
     position: absolute;
     top: 14px;
-    right: -1px;
+    inset-inline-end: -1px;
     z-index: 4;
     background: linear-gradient(135deg, var(--brand-fiery-orange) 0%, #EA580C 100%);
     color: #fff;
     padding: 0.3rem 1rem 0.3rem 0.8rem;
     font-size: 0.75rem;
     font-weight: 800;
-    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    border-start-start-radius: var(--radius-sm);
+    border-end-start-radius: var(--radius-sm);
     box-shadow: 0 3px 10px rgba(249, 115, 22, 0.4);
 }
 
@@ -495,7 +496,7 @@
 .city-tag {
     position: absolute;
     top: 12px;
-    left: 12px;
+    inset-inline-start: 12px;
     background: rgba(15, 23, 42, 0.75);
     backdrop-filter: blur(6px);
     color: #fff;
@@ -508,7 +509,7 @@
 .category-tag {
     position: absolute;
     top: 12px;
-    right: 12px;
+    inset-inline-end: 12px;
     background: linear-gradient(135deg, var(--brand-dark-teal), var(--brand-water-green));
     color: #fff;
     padding: 0.2rem 0.65rem;
@@ -520,7 +521,7 @@
 .views-tag {
     position: absolute;
     bottom: 10px;
-    left: 10px;
+    inset-inline-start: 10px;
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(4px);
     color: #fff;
@@ -542,7 +543,7 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.92);
+    background: var(--brand-card-white);
     border: none;
     color: var(--text-muted);
     cursor: pointer;
@@ -559,7 +560,7 @@
 
 .fav-btn.is-fav {
     color: #EF4444;
-    background: #fff;
+    background: var(--brand-card-white);
 }
 
 /* Card Body */
@@ -609,6 +610,7 @@
     background: rgba(20, 184, 166, 0.08);
     padding: 0.1rem 0.5rem;
     border-radius: 6px;
+    margin-inline-end: 1rem;
 }
 
 .ad-meta {
@@ -668,7 +670,7 @@
 .empty-state {
     text-align: center;
     padding: 4rem 1rem;
-    background: #fff;
+    background: var(--brand-card-white);
     border-radius: var(--radius-xl);
     border: 2px dashed var(--border-light);
 }
@@ -698,7 +700,7 @@
 .fab-add {
     position: fixed;
     bottom: 28px;
-    left: 28px;
+    inset-inline-start: 28px;
     z-index: 90;
     display: flex;
     align-items: center;

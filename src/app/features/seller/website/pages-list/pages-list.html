@@ -1,0 +1,62 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">الصفحات التعريفية</h1>
+      <p class="page-subtitle">إدارة الصفحات المستقلة داخل موقعك الإلكتروني</p>
+    </div>
+    <button class="btn btn-primary">
+      <span class="material-icons-round">add</span>
+      إضافة صفحة جديدة
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>اسم الصفحة</th>
+              <th>الحالة</th>
+              <th>آخر تعديل</th>
+              <th>المشاهدات</th>
+              <th class="text-left">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (page of pages; track page.id) {
+              <tr>
+                <td><strong>{{ page.name }}</strong></td>
+                <td>
+                  @if (page.status === 'published') {
+                    <span class="badge bg-success-light color-success">منشورة</span>
+                  } @else {
+                    <span class="badge bg-warning-light color-warning">مسودة</span>
+                  }
+                </td>
+                <td>{{ page.lastUpdate }}</td>
+                <td>{{ page.views }}</td>
+                <td class="text-left actions-cell">
+                  <button class="btn-icon text-muted" aria-label="عرض"><span class="material-icons-round">visibility</span></button>
+                  <button class="btn-icon text-primary" aria-label="تعديل"><span class="material-icons-round">edit</span></button>
+                  <button class="btn-icon text-danger" aria-label="حذف"><span class="material-icons-round">delete</span></button>
+                </td>
+              </tr>
+            }
+            @if (pages.length === 0) {
+              <tr>
+                <td colspan="5">
+                  <div class="empty-state">
+                    <span class="material-icons-round empty-icon">description</span>
+                    <h3>لا توجد صفحات حتى الآن</h3>
+                    <p>ابدأ بإنشاء أول صفحة تعريفية لمنشأتك</p>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

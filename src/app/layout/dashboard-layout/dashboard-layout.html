@@ -1,0 +1,18 @@
+<div class="layout-wrapper" [class.sidebar-collapsed]="!isSidebarExpanded">
+  <!-- Mobile Overlay -->
+  @if (isSidebarExpanded) {
+    <div class="sidebar-overlay" (click)="isSidebarExpanded = false"></div>
+  }
+  
+  <app-sidebar class="layout-sidebar" (expandSidebar)="isSidebarExpanded = true"></app-sidebar>
+  
+  <div class="layout-main">
+    <app-topbar (toggleSidebar)="isSidebarExpanded = !isSidebarExpanded" class="layout-topbar"></app-topbar>
+    
+    <main class="layout-content">
+      <div class="content-container">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>
