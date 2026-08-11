@@ -80,6 +80,7 @@ export const routes: Routes = [
   { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd) },
   { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
   { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
+  { path: 'chat', loadComponent: () => import('./features/public/chat/chat').then(c => c.Chat) },
   
   // Default Route
   { path: '', redirectTo: 'home', pathMatch: 'full' },
