@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../../core/services/translation.service';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/components/header/header';
 import { FooterComponent } from '../../../shared/components/footer/footer';
@@ -11,7 +11,7 @@ import { Ad } from '../../../core/models/ad.model';
 @Component({
   selector: 'app-category-details',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, HeaderComponent, FooterComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, HeaderComponent, FooterComponent, TranslatePipe],
   templateUrl: './category-details.html',
   styleUrl: './category-details.css',
 })

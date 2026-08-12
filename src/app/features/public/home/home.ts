@@ -1,13 +1,9 @@
 import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-<<<<<<< HEAD
-import { Router, RouterModule } from '@angular/router';
-import { LanguageService } from '../../../core/services/language.service';
-=======
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { LanguageService } from '../../../core/services/language.service';
 import { TranslatePipe } from '../../../core/services/translation.service';
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
 
 /* ──────────────────────────────────────────────────────────────────────
    Interfaces
@@ -27,7 +23,6 @@ import { HeroSliderComponent } from '../../../shared/components/hero-slider/hero
 import { RecentAdsGridComponent } from '../../../shared/components/recent-ads-grid/recent-ads-grid';
 import { SpecialOffersViewerComponent } from '../../../shared/components/special-offers-viewer/special-offers-viewer';
 import { LocationService } from '../../../core/services/location.service';
-import { LanguageService } from '../../../core/services/language.service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -52,17 +47,11 @@ export class Home implements OnInit, OnDestroy {
   public langService = inject(LanguageService);
 
   /* ── Theme & Language ── */
-<<<<<<< HEAD
   isDarkMode = false;
-=======
-  get currentLang(): string {
-    return this.languageService.currentLang;
-  }
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
   isLocating = false;
 
-  get currentLang() {
-    return this.langService.currentLang();
+  get currentLang(): string {
+    return this.languageService.currentLang;
   }
 
   /* ── Filter State ── */
@@ -131,15 +120,7 @@ export class Home implements OnInit, OnDestroy {
      HEADER ACTIONS
      ══════════════════════════════════════════════════════════════════════ */
   toggleLanguage(): void {
-<<<<<<< HEAD
-    this.langService.toggleLanguage();
-  }
-
-  t(key: string): string {
-    return this.langService.translate(key);
-=======
     this.languageService.toggleLanguage();
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
   }
 
   /* ══════════════════════════════════════════════════════════════════════
