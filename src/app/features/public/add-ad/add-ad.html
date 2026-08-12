@@ -45,6 +45,18 @@
                 <label class="group-label">صور الإعلان <span class="required">*</span> <small>(يمكنك إضافة حتى 5
                         صور)</small></label>
 
+                <!-- Model Status Bar -->
+                <div class="model-status-bar" *ngIf="isModelLoading">
+                    <span class="pulse-dot"></span>
+                    <span>جاري تهيئة محرك الذكاء الاصطناعي لفحص الصور...</span>
+                </div>
+
+                <!-- Analysis Loader -->
+                <div class="analysis-loader" *ngIf="isAnalyzing">
+                    <span class="spinner"></span>
+                    <span>جاري تحليل محتوى الصور بالذكاء الاصطناعي لضمان مطابقة الفئة...</span>
+                </div>
+
                 <div class="image-upload-area">
                     <input type="file" id="adImages" (change)="onFileSelected($event)" multiple accept="image/*"
                         class="file-input-hidden" />
@@ -74,6 +86,9 @@
                 <div class="warning-content">
                     <h4>تعارض بين صور/عنوان الإعلان والقسم المختار!</h4>
                     <p>{{ imageMismatchError }}</p>
+                    <button *ngIf="suggestedCategoryId" type="button" class="fix-category-btn" (click)="applySuggestedCategory()">
+                        تغيير القسم تلقائياً إلى "{{ getSuggestedCategoryName() }}"
+                    </button>
                 </div>
             </div>
 

@@ -429,3 +429,115 @@
     cursor: not-allowed;
     box-shadow: none;
 }
+
+/* AI Model Status & Loader */
+.model-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.2rem;
+    background: rgba(79, 70, 229, 0.08);
+    border: 1.5px solid rgba(79, 70, 229, 0.3);
+    border-radius: 16px;
+    color: #4f46e5;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.add-ad-page.dark-theme .model-status-bar {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.4);
+    color: #a5b4fc;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #4f46e5;
+    border-radius: 50%;
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+.add-ad-page.dark-theme .pulse-dot {
+    background-color: #818cf8;
+}
+
+.analysis-loader {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.2rem;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1.5px solid rgba(16, 185, 129, 0.3);
+    border-radius: 16px;
+    color: #065f46;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.add-ad-page.dark-theme .analysis-loader {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Suggested Category Autofix Button */
+.fix-category-btn {
+    background: #ffffff;
+    color: #b91c1c;
+    border: 1.5px solid #ef4444;
+    padding: 0.45rem 1rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.6rem;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    display: inline-block;
+}
+
+.fix-category-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.add-ad-page.dark-theme .fix-category-btn {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border-color: #ef4444;
+}
+
+.add-ad-page.dark-theme .fix-category-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+/* Keyframes */
+@keyframes pulse {
+    0% { transform: scale(0.85); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.85); opacity: 0.5; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

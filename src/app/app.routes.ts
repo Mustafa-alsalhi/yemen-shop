@@ -1,15 +1,20 @@
 import { Routes } from '@angular/router';
 import { AdminLayout } from './layout/admin-layout/admin-layout';
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   // Auth Routes
   { path: 'login', loadComponent: () => import('./features/auth/login/login').then(c => c.Login) },
   { path: 'register', loadComponent: () => import('./features/auth/register/register').then(c => c.Register) },
-  
-  // Admin Routes
+  { path: 'forgot-password', loadComponent: () => import('./features/auth/forgot-password/forgot-password').then(c => c.ForgotPassword) },
+  { path: 'business/pending', loadComponent: () => import('./features/auth/business-pending/business-pending').then(c => c.BusinessPending) },
+
+  // Admin Routes (Protected with authGuard & roleGuard)
   {
     path: 'admin',
     component: AdminLayout,
+    canActivate: [authGuard, roleGuard(['admin', 'business'])],
     children: [
       { path: 'dashboard', loadComponent: () => import('./features/admin/dashboard/dashboard').then(c => c.DashboardComponent) },
       { path: 'users', loadComponent: () => import('./features/admin/users/users.component').then(c => c.UsersComponent) },
@@ -43,8 +48,8 @@ export const routes: Routes = [
   { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd) },
   { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
   { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
-  
-  // Default Route
-  { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: '**', redirectTo: 'home', pathMatch: 'full' }
+
+  // Default Route (تحديد صفحة الدخول كصفحة رئيسية افتراضية)
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '**', redirectTo: 'login', pathMatch: 'full' }
 ];

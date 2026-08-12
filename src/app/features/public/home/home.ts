@@ -1,7 +1,8 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { LanguageService } from '../../../core/services/language.service';
 
 /* ──────────────────────────────────────────────────────────────────────
    Interfaces
@@ -31,11 +32,15 @@ import { Subscription } from 'rxjs';
   styleUrl: './home.css',
 })
 export class Home implements OnInit, OnDestroy {
+  public langService = inject(LanguageService);
 
   /* ── Theme & Language ── */
   isDarkMode = false;
-  currentLang = 'ar';
   isLocating = false;
+
+  get currentLang() {
+    return this.langService.currentLang();
+  }
 
   /* ── Filter State ── */
   selectedCategory = 'all';
@@ -102,7 +107,11 @@ export class Home implements OnInit, OnDestroy {
   }
 
   toggleLanguage(): void {
-    this.currentLang = this.currentLang === 'ar' ? 'en' : 'ar';
+    this.langService.toggleLanguage();
+  }
+
+  t(key: string): string {
+    return this.langService.translate(key);
   }
 
   /* ══════════════════════════════════════════════════════════════════════

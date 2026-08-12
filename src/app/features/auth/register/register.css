@@ -1,453 +1,307 @@
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
-
 :host {
   display: block;
-  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
-  color: #1e293b;
   min-height: 100vh;
+  background: rgba(0, 47, 52, 0.75);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
 }
 
-.register-wrapper {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #022c22 0%, #134e4a 50%, #0f766e 100%);
+.olx-auth-overlay {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 2.5rem 1rem;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: rgba(0, 26, 29, 0.65);
+}
+
+.olx-modal {
   position: relative;
-  overflow: hidden;
-}
-
-/* Background animated shapes */
-.bg-shape {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.4;
-  animation: float 10s infinite alternate ease-in-out;
-}
-
-.shape-1 {
-  width: 350px;
-  height: 350px;
-  background: #14b8a6;
-  top: -80px;
-  right: -80px;
-}
-
-.shape-2 {
-  width: 400px;
-  height: 400px;
-  background: #f97316;
-  bottom: -100px;
-  left: -100px;
-  animation-delay: -5s;
-}
-
-@keyframes float {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  100% {
-    transform: translate(40px, 40px) scale(1.1);
-  }
-}
-
-/* Register Card */
-.register-card {
   width: 100%;
-  max-width: 680px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  border-radius: 24px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-  padding: 2.5rem;
-  position: relative;
-  z-index: 10;
-  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2.2rem 2rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  color: #002f34;
+  animation: modalPop 0.3s ease-out;
 }
 
-@keyframes slideUp {
+@keyframes modalPop {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: scale(0.95) translateY(10px);
   }
-
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1) translateY(0);
   }
 }
 
-/* Brand Header */
-.brand-header {
+.modal-close-btn {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  color: #002f34;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.modal-close-btn:hover {
+  opacity: 1;
+}
+
+.olx-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
-.brand-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
-  color: #0f766e;
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 0.4rem 1rem;
-  border-radius: 50px;
-  margin-bottom: 1rem;
-}
-
-.brand-header h1 {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 0.5rem;
-  line-height: 1.4;
-}
-
-.brand-header .subtitle {
-  color: #64748b;
-  font-size: 0.95rem;
-}
-
-/* Tabs */
-.account-type-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  background: #f1f5f9;
-  padding: 0.4rem;
-  border-radius: 16px;
-}
-
-.tab-btn {
+.olx-logo {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.85rem 1rem;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.logo-text {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #002f34;
+  letter-spacing: -0.5px;
+}
+
+.logo-badge {
+  font-size: 0.75rem;
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.olx-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #002f34;
+  margin: 0;
+}
+
+.role-selector {
+  display: flex;
+  background: #ebeeef;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 4px;
+  margin-bottom: 1.25rem;
+}
+
+.role-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.55rem;
   border: none;
   background: transparent;
-  border-radius: 12px;
+  color: #406367;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
-.tab-btn.active {
-  background: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.icon-circle {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #e2e8f0;
-  color: #64748b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.tab-btn.active .icon-circle {
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+.role-tab.active {
+  background: #002f34;
   color: #ffffff;
 }
 
-.tab-info {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
-}
-
-.tab-title {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #1e293b;
-}
-
-.tab-desc {
-  font-size: 0.75rem;
-  color: #64748b;
-}
-
-/* Form Grid */
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem;
-}
-
-@media (max-width: 640px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .account-type-tabs {
-    grid-template-columns: 1fr;
-  }
-}
-
-.input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.input-group label {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #334155;
-}
-
-.required {
-  color: #ef4444;
-}
-
-.optional {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 400;
-}
-
-.input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.input-wrapper input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.92rem;
-  background: #f8fafc;
-  transition: all 0.25s ease;
-  outline: none;
-}
-
-.input-wrapper input:focus {
-  border-color: #14b8a6;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
-}
-
-.toggle-eye {
-  position: absolute;
-  left: 0.8rem;
-  background: none;
-  border: none;
-  color: #14b8a6;
-  font-weight: 700;
+.business-badge-info {
+  background: #e6f4f1;
+  border-right: 4px solid #002f34;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
   font-size: 0.8rem;
-  cursor: pointer;
-  font-family: inherit;
+  color: #002f34;
+  margin-bottom: 0.4rem;
 }
 
-/* File Upload Button */
-.file-upload-wrapper {
-  position: relative;
+.olx-alert {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
 }
 
-.file-input-hidden {
-  display: none;
-}
-
-.file-upload-btn {
+.olx-form {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1.5px dashed #cbd5e1;
-  border-radius: 12px;
-  background: #f8fafc;
-  color: #64748b;
-  font-size: 0.88rem;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-.file-upload-btn:hover {
-  border-color: #14b8a6;
-  color: #14b8a6;
-  background: #f0fdfa;
-}
-
-/* Establishment Section Animation */
-.establishment-section {
-  animation: fadeIn 0.4s ease-in-out;
-  grid-column: 1 / -1;
-  margin-top: 0.5rem;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.section-divider {
+.form-row {
   display: flex;
-  align-items: center;
-  margin: 1.2rem 0;
+  gap: 0.75rem;
 }
 
-.section-divider span {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #475569;
-  background: #ffffff;
-  padding-left: 1rem;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-.section-divider::after {
-  content: '';
+.form-group.half {
   flex: 1;
-  height: 1px;
-  background: #e2e8f0;
 }
 
-/* Terms Checkbox */
-.terms-group {
-  margin-top: 1.5rem;
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #002f34;
 }
 
-.custom-checkbox {
+.input-box {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background: #ffffff;
+  border: 1px solid #c8d3d5;
+  border-radius: 8px;
+  color: #002f34;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-box input:focus {
+  border-color: #002f34;
+  box-shadow: 0 0 0 2px rgba(0, 47, 52, 0.15);
+}
+
+.input-box input.is-invalid {
+  border-color: #d9383a;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.85rem;
+  font-size: 0.95rem;
+  opacity: 0.6;
+}
+
+.toggle-pwd-btn {
+  position: absolute;
+  left: 0.6rem;
+  background: transparent;
+  border: none;
+  color: #5b7c80;
+  font-size: 1rem;
   cursor: pointer;
-  user-select: none;
-  font-size: 0.88rem;
-  color: #475569;
+  padding: 0.2rem;
 }
 
-.custom-checkbox input {
-  display: none;
+.error-msg {
+  color: #d9383a;
+  font-size: 0.76rem;
 }
 
-.checkmark {
+.form-options {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #406367;
+  cursor: pointer;
+}
+
+.checkbox-container input {
+  accent-color: #002f34;
+  width: 15px;
+  height: 15px;
+}
+
+.btn-olx-primary {
+  width: 100%;
+  padding: 0.85rem;
+  background: #002f34;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-top: 0.2rem;
+}
+
+.btn-olx-primary:hover:not(:disabled) {
+  background: #00454d;
+}
+
+.btn-olx-social {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  color: #002f34;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-olx-social:hover:not(:disabled) {
+  border-color: #002f34;
+  background: #f8fafc;
+}
+
+.social-icon {
   width: 20px;
   height: 20px;
-  border: 2px solid #cbd5e1;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  background: #f8fafc;
 }
 
-.custom-checkbox input:checked~.checkmark {
-  background: #f97316;
-  border-color: #f97316;
-}
-
-.custom-checkbox input:checked~.checkmark::after {
-  content: '✓';
-  color: white;
-  font-size: 0.85rem;
-  font-weight: bold;
-}
-
-.link {
-  color: #f97316;
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-/* Error Text */
-.error-text {
-  color: #ef4444;
-  font-size: 0.78rem;
-  margin-top: 0.2rem;
-  animation: shake 0.3s ease;
-}
-
-@keyframes shake {
-
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  25% {
-    transform: translateX(-4px);
-  }
-
-  75% {
-    transform: translateX(4px);
-  }
-}
-
-/* Submit Button */
-.form-actions {
-  margin-top: 2rem;
-}
-
-.submit-btn {
-  width: 100%;
-  padding: 0.95rem;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1.05rem;
-  font-family: inherit;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
-  transition: all 0.3s ease;
-}
-
-.submit-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 30px -5px rgba(249, 115, 22, 0.5);
-}
-
-.submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-/* Footer */
-.card-footer {
+.olx-footer {
   text-align: center;
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: #64748b;
-  display: flex;
-  justify-content: center;
-  gap: 0.4rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ebeeef;
 }
 
-.link-bold {
-  color: #f97316;
+.olx-footer p {
+  font-size: 0.88rem;
+  color: #002f34;
+  margin: 0;
+}
+
+.olx-register-link {
+  color: #d9383a;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  margin-right: 0.25rem;
 }
 
-.link-bold:hover {
-  text-decoration: underline;
+.olx-register-link:hover {
+  color: #b91c1c;
 }

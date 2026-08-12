@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LocationService } from '../../core/services/location.service';
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-header',
@@ -12,9 +13,14 @@ import { LocationService } from '../../core/services/location.service';
   styleUrl: './header.css'
 })
 export class HeaderComponent {
+  public langService = inject(LanguageService);
+
   /* ── Theme & Language ── */
   @Input() isDarkMode = false;
-  currentLang = 'ar';
+
+  get currentLang() {
+    return this.langService.currentLang();
+  }
 
   /* ── User Profile ── */
   userProfile = {
@@ -58,7 +64,11 @@ export class HeaderComponent {
   }
 
   toggleLanguage(): void {
-    this.currentLang = this.currentLang === 'ar' ? 'en' : 'ar';
+    this.langService.toggleLanguage();
+  }
+
+  t(key: string): string {
+    return this.langService.translate(key);
   }
 
   /* ── Profile Actions ── */

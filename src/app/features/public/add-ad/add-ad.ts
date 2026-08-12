@@ -4,6 +4,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { HeaderComponent } from '../../../shared/header/header';
 import { FooterComponent } from '../../../shared/footer/footer';
+import * as tf from '@tensorflow/tfjs';
+import * as cocoSsd from '@tensorflow-models/coco-ssd';
 
 @Component({
   selector: 'app-add-ad',
@@ -18,6 +20,13 @@ export class AddAd implements OnInit {
   adForm!: FormGroup;
   previewImages: { url: string; name: string }[] = [];
   imageMismatchError: string | null = null;
+  suggestedCategoryId: string | null = null;
+
+  // AI Model loading & analysis state
+  isModelLoading = false;
+  isAnalyzing = false;
+  modelLoadingError = false;
+  private model: cocoSsd.ObjectDetection | null = null;
 
   cities: string[] = [
     'صنعاء', 'عدن', 'تعز', 'الحديدة', 'إب',
@@ -43,6 +52,29 @@ export class AddAd implements OnInit {
       description: ['', [Validators.required, Validators.minLength(10)]],
       images: [[], Validators.required],
     });
+
+    // Load TensorFlow model in the background
+    this.loadTensorFlowModel();
+
+    // Listen to category changes to re-validate against uploaded images
+    this.adForm.get('category')?.valueChanges.subscribe(() => {
+      this.validateCategoryWithImages();
+    });
+  }
+
+  async loadTensorFlowModel(): Promise<void> {
+    this.isModelLoading = true;
+    this.modelLoadingError = false;
+    try {
+      await tf.ready();
+      this.model = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
+      console.log('TensorFlow.js and COCO-SSD model loaded successfully.');
+    } catch (error) {
+      console.error('Failed to load TensorFlow/COCO-SSD model:', error);
+      this.modelLoadingError = true;
+    } finally {
+      this.isModelLoading = false;
+    }
   }
 
   selectCategory(catId: string): void {
@@ -53,13 +85,21 @@ export class AddAd implements OnInit {
     const input = event.target as HTMLInputElement;
     if (!input.files) return;
 
-    Array.from(input.files).forEach((file) => {
+    const filesArray = Array.from(input.files);
+    let loadedCount = 0;
+
+    filesArray.forEach((file) => {
       if (this.previewImages.length >= 5) return;
       const reader = new FileReader();
-      reader.onload = (e: any) => {
+      reader.onload = async (e: any) => {
         this.previewImages.push({ url: e.target.result, name: file.name });
         this.adForm.get('images')?.setValue(this.previewImages.map(img => img.url));
         this.adForm.get('images')?.updateValueAndValidity();
+        
+        loadedCount++;
+        if (loadedCount === filesArray.length || this.previewImages.length >= 5) {
+          await this.validateCategoryWithImages();
+        }
       };
       reader.readAsDataURL(file);
     });
@@ -70,9 +110,151 @@ export class AddAd implements OnInit {
     this.previewImages.splice(index, 1);
     this.adForm.get('images')?.setValue(this.previewImages.map(img => img.url));
     this.adForm.get('images')?.updateValueAndValidity();
+    this.validateCategoryWithImages();
+  }
+
+  async validateCategoryWithImages(): Promise<void> {
     if (this.previewImages.length === 0) {
       this.imageMismatchError = null;
+      this.suggestedCategoryId = null;
+      return;
     }
+
+    if (!this.model) {
+      // Model not loaded yet, reset error and let user proceed
+      this.imageMismatchError = null;
+      this.suggestedCategoryId = null;
+      return;
+    }
+
+    this.isAnalyzing = true;
+    this.imageMismatchError = null;
+    this.suggestedCategoryId = null;
+
+    try {
+      const selectedCategory = this.adForm.get('category')?.value;
+      const detectedClasses = new Set<string>();
+
+      for (const imgData of this.previewImages) {
+        const predictions = await this.detectObjects(imgData.url);
+        predictions.forEach(p => {
+          if (p.score > 0.5) {
+            detectedClasses.add(p.class.toLowerCase());
+          }
+        });
+      }
+
+      console.log('Detected objects in uploaded images:', Array.from(detectedClasses));
+
+      if (detectedClasses.size > 0) {
+        this.checkCategoryMismatch(selectedCategory, Array.from(detectedClasses));
+      }
+    } catch (error) {
+      console.error('Image analysis error:', error);
+    } finally {
+      this.isAnalyzing = false;
+    }
+  }
+
+  private detectObjects(imageUrl: string): Promise<any[]> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.src = imageUrl;
+      img.onload = async () => {
+        try {
+          if (this.model) {
+            const predictions = await this.model.detect(img);
+            resolve(predictions);
+          } else {
+            resolve([]);
+          }
+        } catch (e) {
+          console.error('Detection error:', e);
+          resolve([]);
+        }
+      };
+      img.onerror = () => resolve([]);
+    });
+  }
+
+  private checkCategoryMismatch(selectedCategory: string, detectedObjects: string[]): void {
+    const vehicleClasses = ['car', 'motorcycle', 'bus', 'truck', 'bicycle', 'train', 'airplane', 'boat'];
+    const electronicClasses = ['cell phone', 'laptop', 'tv', 'keyboard', 'mouse', 'refrigerator', 'microwave', 'oven', 'toaster'];
+    const furnitureClasses = ['chair', 'sofa', 'couch', 'bed', 'dining table'];
+    const lostFoundClasses = ['backpack', 'umbrella', 'handbag', 'tie', 'suitcase'];
+
+    let detectedCategory: string | null = null;
+    let detectedObjectNameAr = '';
+
+    for (const obj of detectedObjects) {
+      if (vehicleClasses.includes(obj)) {
+        detectedCategory = 'vehicles';
+        detectedObjectNameAr = this.translateObjectToArabic(obj);
+        break;
+      } else if (electronicClasses.includes(obj) || furnitureClasses.includes(obj)) {
+        detectedCategory = 'general';
+        detectedObjectNameAr = this.translateObjectToArabic(obj);
+        break;
+      } else if (lostFoundClasses.includes(obj)) {
+        detectedCategory = 'lost-found';
+        detectedObjectNameAr = this.translateObjectToArabic(obj);
+        break;
+      }
+    }
+
+    if (detectedCategory && detectedCategory !== selectedCategory) {
+      this.suggestedCategoryId = detectedCategory;
+      const selectedName = this.categories.find(c => c.id === selectedCategory)?.name || selectedCategory;
+      const suggestedName = this.categories.find(c => c.id === detectedCategory)?.name || detectedCategory;
+
+      this.imageMismatchError = `الصورة المرفوعة تبدو وكأنها تحتوي على (${detectedObjectNameAr})، وهو ما ينتمي إلى قسم (${suggestedName})، بينما اخترت أنت قسم (${selectedName}). يرجى التحقق من صحة القسم المختار.`;
+    }
+  }
+
+  private translateObjectToArabic(englishName: string): string {
+    const translations: { [key: string]: string } = {
+      'car': 'سيارة',
+      'motorcycle': 'دراجة نارية',
+      'bus': 'حافلة / باص',
+      'truck': 'شاحنة',
+      'bicycle': 'دراجة هوائية',
+      'train': 'قطار',
+      'airplane': 'طائرة',
+      'boat': 'قارب',
+      'cell phone': 'هاتف محمول',
+      'laptop': 'كمبيوتر محمول / لابتوب',
+      'tv': 'تلفزيون / شاشة',
+      'keyboard': 'لوحة مفاتيح',
+      'mouse': 'فأرة كمبيوتر',
+      'refrigerator': 'ثلاجة',
+      'microwave': 'مايكرويف',
+      'oven': 'فرن',
+      'toaster': 'محمصة خبز',
+      'chair': 'كرسي',
+      'sofa': 'كنبة / صوفا',
+      'couch': 'كنبة / صوفا',
+      'bed': 'سرير',
+      'dining table': 'طاولة طعام',
+      'backpack': 'حقيبة ظهر',
+      'umbrella': 'مظلة',
+      'handbag': 'حقيبة يد',
+      'tie': 'ربطة عنق',
+      'suitcase': 'حقيبة سفر'
+    };
+    return translations[englishName.toLowerCase()] || englishName;
+  }
+
+  applySuggestedCategory(): void {
+    if (this.suggestedCategoryId) {
+      this.adForm.get('category')?.setValue(this.suggestedCategoryId);
+      this.imageMismatchError = null;
+      this.suggestedCategoryId = null;
+    }
+  }
+
+  getSuggestedCategoryName(): string {
+    if (!this.suggestedCategoryId) return '';
+    return this.categories.find(c => c.id === this.suggestedCategoryId)?.name || '';
   }
 
   isFieldInvalid(fieldName: string): boolean {
@@ -111,11 +293,11 @@ export class AddAd implements OnInit {
       description: this.adForm.value.description,
     };
 
-    // Submit API call should go here.
     alert('🎉 تم نشر إعلانك بنجاح على منصة اليمن شوب!');
     this.adForm.reset();
     this.previewImages = [];
     this.imageMismatchError = null;
+    this.suggestedCategoryId = null;
     this.router.navigate(['/home']);
   }
 }
