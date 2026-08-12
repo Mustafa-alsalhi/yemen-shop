@@ -85,7 +85,14 @@ export const routes: Routes = [
   { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd) },
   { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
   { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
+<<<<<<< HEAD
 
+=======
+  { path: 'chat', loadComponent: () => import('./features/public/chat/chat').then(c => c.Chat) },
+  { path: 'favorites', loadComponent: () => import('./features/public/favorites/favorites').then(c => c.Favorites) },
+  { path: 'notifications', loadComponent: () => import('./features/public/notifications/notifications').then(c => c.Notifications) },
+  
+>>>>>>> b30dbba23e1602237dd4adde693f50c0bb3ea1de
   // Default Route
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home', pathMatch: 'full' }

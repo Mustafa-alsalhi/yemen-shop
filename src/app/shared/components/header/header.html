@@ -178,7 +178,7 @@
               </div>
             </div>
             <div class="h-dropdown-footer">
-              <a routerLink="/seller/products" class="view-all">الذهاب إلى سلّتي / المفضلة</a>
+              <a routerLink="/favorites" class="view-all" (click)="closeDropdown()">الذهاب إلى سلّتي / المفضلة</a>
             </div>
           </div>
         </div>
@@ -203,10 +203,10 @@
               <a routerLink="/home" class="profile-menu-item">
                 <span class="material-icons-round">home</span> الرئيسية
               </a>
-              <a routerLink="/chat" class="profile-menu-item">
+              <a routerLink="/chat" class="profile-menu-item" (click)="closeDropdown()">
                 <span class="material-icons-round">chat</span> دردشاتي
               </a>
-              <a routerLink="/seller/content-news" class="profile-menu-item">
+              <a routerLink="/notifications" class="profile-menu-item" (click)="closeDropdown()">
                 <span class="material-icons-round">notifications</span> تنبيهاتي
               </a>
 

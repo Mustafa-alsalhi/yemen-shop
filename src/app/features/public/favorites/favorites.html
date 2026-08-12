@@ -1,0 +1,40 @@
+<div class="favorites-page">
+  <div class="page-header">
+    <div class="header-content">
+      <h2>مفضلتي</h2>
+      <p>الأشياء التي نالت إعجابك وتخطط لشرائها 💖</p>
+    </div>
+    <span class="count-badge">{{ favorites.length }} إعلان</span>
+  </div>
+
+  <div class="favorites-grid" *ngIf="favorites.length > 0; else emptyState">
+    <div class="fav-card" *ngFor="let fav of favorites">
+      <div class="card-image">
+        <img [src]="fav.img" [alt]="fav.title">
+        <button class="btn-remove" title="إزالة من المفضلة" (click)="remove(fav.id)">
+          <span class="material-icons-round">favorite</span>
+        </button>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">{{ fav.title }}</h3>
+        <p class="card-price">{{ fav.price }}</p>
+        <div class="card-meta">
+          <span><span class="material-icons-round">place</span> {{ fav.location }}</span>
+          <span><span class="material-icons-round">schedule</span> {{ fav.date }}</span>
+        </div>
+        <button class="btn-action">
+          <span class="material-icons-round">chat</span> تواصل مع البائع
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <div class="empty-icon">💔</div>
+      <h3>لا توجد إعلانات في المفضلة</h3>
+      <p>تصفح أحدث الإعلانات وأضف ما يعجبك إلى مفضلتك لتصل إليه بسرعة.</p>
+      <button class="btn-primary" routerLink="/home">تصفح الإعلانات</button>
+    </div>
+  </ng-template>
+</div>
