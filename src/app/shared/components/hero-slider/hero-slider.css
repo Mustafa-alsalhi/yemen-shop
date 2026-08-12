@@ -9,20 +9,20 @@
 /* Force container to RTL if needed, but flex-direction row in LTR means index 0 is left. 
    To support RTL natively without breaking transform math, this is standard approach */
 .slider-container {
-  max-width: 1320px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
   position: relative;
   overflow: hidden;
-  height: 250px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  height: 200px;
+  border-radius: 0;
 }
 
 @media (min-width: 768px) {
   .slider-container {
-    height: 400px;
-    border-radius: 16px;
-    margin-top: 1rem;
+    height: 340px;
+    border-radius: 0;
+    margin-top: 0;
   }
 }
 

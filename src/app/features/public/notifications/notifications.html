@@ -1,0 +1,50 @@
+<div class="notifications-page">
+  <div class="page-header">
+    <div class="header-content">
+      <h2>الإشعارات والتنبيهات</h2>
+      <p>ابقَ على اطلاع دائم بآخر التحديثات، الطلبات والرسائل 🔔</p>
+    </div>
+    <div class="header-actions">
+      <span class="count-badge" *ngIf="unreadCount > 0">{{ unreadCount }} جديدة</span>
+      <button class="btn-outline" (click)="markAllAsRead()" *ngIf="unreadCount > 0">
+        <span class="material-icons-round">done_all</span> تحديد الكل كمقروء
+      </button>
+    </div>
+  </div>
+
+  <div class="notifications-list" *ngIf="notifications.length > 0; else emptyState">
+    <div class="notice-card" 
+         *ngFor="let notice of notifications" 
+         [class.unread]="!notice.isRead"
+         (click)="markAsRead(notice.id)">
+         
+      <div class="notice-icon" [ngClass]="notice.type">
+        <span class="material-icons-round">{{ notice.icon }}</span>
+      </div>
+      
+      <div class="notice-content">
+        <div class="notice-main">
+          <h3 class="notice-title">{{ notice.title }}</h3>
+          <span class="notice-time">{{ notice.time }}</span>
+        </div>
+        <p class="notice-message">{{ notice.message }}</p>
+      </div>
+      
+      <div class="notice-actions">
+        <div class="unread-dot" *ngIf="!notice.isRead"></div>
+        <button class="btn-delete" title="حذف الإشعار" (click)="deleteNotification(notice.id, $event)">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>لا توجد إشعارات حالياً</h3>
+      <p>عندما يكون هناك تحديث بخصوص طلباتك أو رسائل جديدة، ستظهر هنا.</p>
+    </div>
+  </ng-template>
+</div>
