@@ -1,0 +1,50 @@
+<div class="profile-layout-container">
+  
+  <!-- Sidebar Profile Area -->
+  <aside class="profile-sidebar">
+    <div class="user-card">
+      <div class="avatar-wrap">
+        <img [src]="user.avatar" alt="Avatar">
+        <button class="edit-avatar-btn"><span class="material-icons-round">edit</span></button>
+      </div>
+      <h3 class="user-name">{{ user.name }}</h3>
+      <p class="user-meta">عضو منذ {{ user.joinDate }}</p>
+      
+      <div class="user-stats">
+        <div class="stat-box">
+          <span class="stat-value">4.8</span>
+          <span class="stat-label">التقييم</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value text-green">{{ user.balance }}</span>
+          <span class="stat-label">المحفظة</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="profile-nav">
+      <a *ngFor="let item of menuItems" 
+         [routerLink]="item.route" 
+         routerLinkActive="active" 
+         class="nav-item">
+        <span class="material-icons-round nav-icon">{{ item.icon }}</span>
+        <span class="nav-text">{{ item.title }}</span>
+        <span class="material-icons-round nav-arrow">chevron_left</span>
+      </a>
+
+      <div class="nav-divider"></div>
+
+      <a routerLink="/home" class="nav-item back-home-btn">
+        <span class="material-icons-round nav-icon">public</span>
+        <span class="nav-text">العودة للموقع</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Content Area (Router Outlet for children) -->
+  <main class="profile-content">
+    <div class="content-card">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

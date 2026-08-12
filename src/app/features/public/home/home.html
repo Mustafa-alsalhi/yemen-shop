@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 <div class="home-page" [class.dark-theme]="isDarkMode" [dir]="langService.isRtl() ? 'rtl' : 'ltr'">
-=======
-<div class="home-page">
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
 
     <!-- ═══════════════════════════════════════════════════════════════════
        HEADER COMPONENT
@@ -26,11 +22,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                     <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
                 </svg>
-<<<<<<< HEAD
-                <span>{{ isLocating ? t('home.locating') : t('home.exploreNearby') }}</span>
-=======
                 <span>{{ (isLocating ? 'home.locating' : 'home.explore_nearby') | translate }}</span>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </button>
         </div>
     </section>
@@ -59,16 +51,6 @@
                             <path
                                 d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.371 2.371 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976l2.61-3.045zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0zM1.5 8.5A.5.5 0 0 1 2 9v6h1v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5h6V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5zM4 15h3v-5H4v5zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3zm3 0h-2v3h2v-3z" />
                         </svg>
-<<<<<<< HEAD
-                        {{ t('home.popularStores') }}
-                    </h3>
-                    <span class="featured-badge-header"
-                        style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9; border-color: rgba(14, 165, 233, 0.2);">
-                        {{ t('home.trustedStores') }}
-                    </span>
-                </div>
-                <a routerLink="/category/all" class="view-all-btn">{{ t('home.viewAll') }}</a>
-=======
                         {{ 'home.popular_stores' | translate }}
                     </h3>
                     <span class="featured-badge-header"
@@ -77,7 +59,6 @@
                     </span>
                 </div>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
 
             <div class="horizontal-scroll-track stores-track">
@@ -106,15 +87,9 @@
                                 <path
                                     d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8Zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816ZM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
                             </svg>
-<<<<<<< HEAD
-                            {{ store.followers | number }} {{ t('home.followers') }}
-                        </div>
-                        <button class="visit-store-btn">{{ t('home.visitStore') }}</button>
-=======
                             {{ store.followers | number }} {{ 'home.followers' | translate }}
                         </div>
                         <button class="visit-store-btn">{{ 'home.visit_store' | translate }}</button>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
                     </div>
                 </div>
             </div>
@@ -135,24 +110,16 @@
                             <path
                                 d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.2-.39.744-.39.944 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
                         </svg>
-<<<<<<< HEAD
-                        {{ t('home.featuredVipAds') }}
-                    </h3>
-                    <span class="featured-badge-header">{{ t('home.vipPackages') }}</span>
-                </div>
-                <a routerLink="/category/all" class="view-all-btn">{{ t('home.viewAll') }}</a>
-=======
                         {{ 'home.featured_ads' | translate }}
                     </h3>
                     <span class="featured-badge-header">{{ 'home.vip_packages' | translate }}</span>
                 </div>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
             <div class="featured-grid">
                 <div *ngFor="let ad of featuredAds" class="ad-card featured-card" (click)="openAdDetails(ad)">
                     <!-- Featured Badge -->
-                    <div class="vip-ribbon">{{ t('home.vipRibbon') }}</div>
+                    <div class="vip-ribbon">{{ 'home.vip_packages' | translate }}</div>
 
                     <!-- Card Image -->
                     <div class="card-img-wrap">
@@ -183,7 +150,7 @@
                         <div class="ad-price">
                             {{ formatPrice(ad.price) }}
                             <small *ngIf="ad.price > 0"> {{ currentLang === 'ar' ? 'ر.ي' : 'YR' }}</small>
-                            <span class="negotiable-tag" *ngIf="ad.negotiable">{{ t('home.negotiable') }}</span>
+                            <span class="negotiable-tag" *ngIf="ad.negotiable">{{ 'ad.negotiable' | translate }}</span>
                         </div>
                         <div class="ad-meta">
                             <span class="meta-publisher">
@@ -195,7 +162,7 @@
                                 {{ ad.publisherName }}
                             </span>
                             <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-                                {{ ad.publisherType === 'establishment' ? t('home.establishment') : t('home.individual') }}
+                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
                             </span>
                         </div>
                         <span class="ad-time">{{ ad.timeAgo }}</span>
@@ -216,15 +183,9 @@
                         <path
                             d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16Zm0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15Z" />
                     </svg>
-<<<<<<< HEAD
-                    {{ t('home.trendingNow') }}
-                </h3>
-                <a routerLink="/category/all" class="view-all-btn">{{ t('home.viewAll') }}</a>
-=======
                     {{ 'home.trending_now' | translate }}
                 </h3>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
             <div class="horizontal-scroll-track">
                 <div *ngFor="let ad of trendingAds" class="ad-card mini-card" (click)="openAdDetails(ad)">
@@ -253,13 +214,8 @@
                         <h4 class="ad-title">{{ ad.title }}</h4>
                         <div class="ad-price">
                             {{ formatPrice(ad.price) }}
-<<<<<<< HEAD
-                            <small *ngIf="ad.price > 0"> {{ currentLang === 'ar' ? 'ر.ي' : 'YR' }}</small>
-                            <span class="negotiable-tag" *ngIf="ad.negotiable">{{ t('home.negotiable') }}</span>
-=======
                             <small *ngIf="ad.price > 0"> {{ 'ad.currency' | translate }}</small>
                             <span class="negotiable-tag" *ngIf="ad.negotiable">{{ 'ad.negotiable' | translate }}</span>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
                         </div>
                         <div class="ad-meta">
                             <span class="meta-publisher">
@@ -271,11 +227,7 @@
                                 {{ ad.publisherName }}
                             </span>
                             <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-<<<<<<< HEAD
-                                {{ ad.publisherType === 'establishment' ? t('home.establishment') : t('home.individual') }}
-=======
                                 {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
                             </span>
                         </div>
                         <span class="ad-time">{{ ad.timeAgo }}</span>
@@ -298,17 +250,11 @@
                         <path
                             d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
                     </svg>
-<<<<<<< HEAD
-                    {{ t('home.lastViewed') }}
-                </h3>
-                <a routerLink="/category/all" class="view-all-btn">{{ t('home.viewAll') }}</a>
-=======
                     {{ 'home.recent_ads' | translate }}
                 </h3>
                 <a routerLink="/categories" class="view-all-btn">
                     {{ 'home.view_all' | translate }} ❮
                 </a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
             <div class="horizontal-scroll-track">
                 <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card" (click)="openAdDetails(ad)">
@@ -338,7 +284,7 @@
                         <div class="ad-price">
                             {{ formatPrice(ad.price) }}
                             <small *ngIf="ad.price > 0"> {{ currentLang === 'ar' ? 'ر.ي' : 'YR' }}</small>
-                            <span class="negotiable-tag" *ngIf="ad.negotiable">{{ t('home.negotiable') }}</span>
+                            <span class="negotiable-tag" *ngIf="ad.negotiable">{{ 'ad.negotiable' | translate }}</span>
                         </div>
                         <div class="ad-meta">
                             <span class="meta-publisher">
@@ -350,7 +296,7 @@
                                 {{ ad.publisherName }}
                             </span>
                             <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-                                {{ ad.publisherType === 'establishment' ? t('home.establishment') : t('home.individual') }}
+                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
                             </span>
                         </div>
                         <span class="ad-time">{{ ad.timeAgo }}</span>
@@ -373,32 +319,18 @@
                         <path
                             d="M6.776 1.553a.5.5 0 0 1 .671.223l3 6a.5.5 0 0 1 0 .448l-3 6a.5.5 0 1 1-.894-.448L9.44 8 6.553 2.224a.5.5 0 0 1 .223-.671z" />
                     </svg>
-<<<<<<< HEAD
-                    {{ t('home.vehicles') }}
-                </h3>
-                <a routerLink="/category/all" [queryParams]="{category: 'vehicles'}" class="view-all-btn">{{ t('home.viewAll') }}</a>
-=======
                     {{ 'home.vehicles' | translate }}
                 </h3>
                 <a routerLink="/category/all" [queryParams]="{category: 'vehicles'}" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
 
             <!-- 🔥 Subcategory Pills (Vehicles) -->
             <div class="section-subcategories">
-<<<<<<< HEAD
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'sales'}" class="sub-pill">{{ t('vehiclesSub.sales') }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'rent'}" class="sub-pill">{{ t('vehiclesSub.rent') }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'motorcycles'}" class="sub-pill">{{ t('vehiclesSub.motorcycles') }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'parts'}" class="sub-pill">{{ t('vehiclesSub.parts') }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'trucks'}" class="sub-pill">{{ t('vehiclesSub.trucks') }}</a>
-=======
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'sales'}" class="sub-pill">{{ 'home.cars_sale' | translate }}</a>
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'rent'}" class="sub-pill">{{ 'home.cars_rent' | translate }}</a>
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'motorcycles'}" class="sub-pill">{{ 'home.motorcycles' | translate }}</a>
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'parts'}" class="sub-pill">{{ 'home.parts' | translate }}</a>
                 <a routerLink="/category/vehicles" [queryParams]="{sub: 'trucks'}" class="sub-pill">{{ 'home.trucks' | translate }}</a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
 
             <div class="horizontal-scroll-track">
@@ -427,11 +359,7 @@
                         <h4 class="ad-title">{{ ad.title }}</h4>
                         <div class="ad-price">
                             {{ formatPrice(ad.price) }}
-<<<<<<< HEAD
-                            <small *ngIf="ad.price > 0"> {{ currentLang === 'ar' ? 'ر.ي' : 'YR' }}</small>
-=======
                             <small *ngIf="ad.price > 0"> {{ 'ad.currency' | translate }}</small>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
                         </div>
                         <div class="ad-meta">
                             <span class="meta-publisher">
@@ -463,32 +391,18 @@
                             d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H5z" />
                         <path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
                     </svg>
-<<<<<<< HEAD
-                    {{ t('home.electronics') }}
-                </h3>
-                <a routerLink="/category/all" [queryParams]="{category: 'electronics'}" class="view-all-btn">{{ t('home.viewAll') }}</a>
-=======
                     {{ 'home.electronics' | translate }}
                 </h3>
                 <a routerLink="/category/all" [queryParams]="{category: 'electronics'}" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
 
             <!-- 🔥 Subcategory Pills (Electronics) -->
             <div class="section-subcategories">
-<<<<<<< HEAD
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'mobile'}" class="sub-pill">{{ t('electronicsSub.mobile') }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'tablet'}" class="sub-pill">{{ t('electronicsSub.tablet') }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'laptop'}" class="sub-pill">{{ t('electronicsSub.laptop') }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'accessories'}" class="sub-pill">{{ t('electronicsSub.accessories') }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'smartwatches'}" class="sub-pill">{{ t('electronicsSub.smartwatches') }}</a>
-=======
                 <a routerLink="/category/electronics" [queryParams]="{sub: 'mobile'}" class="sub-pill">{{ 'home.smart_phones' | translate }}</a>
                 <a routerLink="/category/electronics" [queryParams]="{sub: 'tablet'}" class="sub-pill">{{ 'home.tablets' | translate }}</a>
                 <a routerLink="/category/electronics" [queryParams]="{sub: 'laptop'}" class="sub-pill">{{ 'home.laptops' | translate }}</a>
                 <a routerLink="/category/electronics" [queryParams]="{sub: 'accessories'}" class="sub-pill">{{ 'home.accessories' | translate }}</a>
                 <a routerLink="/category/electronics" [queryParams]="{sub: 'smartwatches'}" class="sub-pill">{{ 'home.smart_watches' | translate }}</a>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
             </div>
 
             <div class="horizontal-scroll-track">
@@ -551,16 +465,12 @@
     <!-- ═══════════════════════════════════════════════════════════════════
        FLOATING ADD AD BUTTON
        ═══════════════════════════════════════════════════════════════════ -->
-    <button class="fab-add" (click)="navigateToAddAd()" [title]="t('home.floatingAddAd')">
+    <button class="fab-add" (click)="navigateToAddAd()" [title]="'home.add_ad_fab' | translate">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
             <path
                 d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
         </svg>
-<<<<<<< HEAD
-        <span>{{ t('home.floatingAddAd') }}</span>
-=======
         <span>{{ 'home.add_ad_fab' | translate }}</span>
->>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
     </button>
 
 </div>

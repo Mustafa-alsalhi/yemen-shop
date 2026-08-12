@@ -200,6 +200,18 @@
           <div class="h-dropdown-menu profile-dropdown scrollbar-custom" [class.show]="activeDropdown === 'profile'">
             <div class="h-dropdown-body">
               
+              <!-- Mini Profile Card (Dropdown Header) -->
+              <a routerLink="/profile" class="dropdown-user-card" (click)="closeDropdown()">
+                  <img [src]="userProfile.avatar" [alt]="userProfile.name" class="duc-avatar">
+                  <div class="duc-info">
+                      <span class="duc-name">{{ userProfile.name }}</span>
+                      <span class="duc-phone">{{ userProfile.phone || '770000000' }}</span>
+                      <span class="duc-link">عرض الملف الشخصي</span>
+                  </div>
+              </a>
+
+              <div class="profile-menu-divider"></div>
+              
               <a routerLink="/home" class="profile-menu-item">
                 <span class="material-icons-round">home</span> الرئيسية
               </a>
@@ -219,10 +231,10 @@
                   <span class="material-icons-round submenu-arrow" [class.open]="isAdsMenuOpen">chevron_left</span>
                 </a>
                 <div class="submenu-content" [class.open]="isAdsMenuOpen">
-                  <a routerLink="/seller/products" class="profile-menu-item nested">إعلاناتي</a>
-                  <a routerLink="/seller/products" class="profile-menu-item nested">الإعلانات المشاهدة</a>
-                  <a routerLink="/seller/products" class="profile-menu-item nested">الإعلانات من المتابعون</a>
-                  <a routerLink="/seller/products" class="profile-menu-item nested">طلبات التوظيف</a>
+                  <a routerLink="/profile/my-ads" class="profile-menu-item nested" (click)="closeDropdown()">إعلاناتي</a>
+                  <a routerLink="/profile/viewed" class="profile-menu-item nested" (click)="closeDropdown()">الإعلانات المشاهدة</a>
+                  <a routerLink="/profile/following-ads" class="profile-menu-item nested" (click)="closeDropdown()">الإعلانات من المتابعون</a>
+                  <a routerLink="/profile/jobs" class="profile-menu-item nested" (click)="closeDropdown()">طلبات التوظيف</a>
                 </div>
               </div>
 
@@ -233,12 +245,13 @@
                   <span class="material-icons-round submenu-arrow" [class.open]="isAccountMenuOpen">chevron_left</span>
                 </a>
                 <div class="submenu-content" [class.open]="isAccountMenuOpen">
-                  <a routerLink="/seller/account-settings" class="profile-menu-item nested">حسابي</a>
-                  <a routerLink="/seller/business-profile" class="profile-menu-item nested">السيرة الذاتية</a>
-                  <a routerLink="/seller/analytics" class="profile-menu-item nested">التقييم</a>
-                  <a routerLink="/seller/analytics" class="profile-menu-item nested">المحفظة</a>
-                  <a routerLink="/seller/analytics" class="profile-menu-item nested">المتابعون</a>
-                  <a routerLink="/seller/account-settings" class="profile-menu-item nested">الإعدادات</a>
+                  <a routerLink="/profile/account" class="profile-menu-item nested" (click)="closeDropdown()">حسابي</a>
+                  <a routerLink="/profile/resume" class="profile-menu-item nested" (click)="closeDropdown()">السيرة الذاتية</a>
+                  <a routerLink="/profile/ratings" class="profile-menu-item nested" (click)="closeDropdown()">التقييم</a>
+                  <a routerLink="/profile/wallet" class="profile-menu-item nested" (click)="closeDropdown()">المحفظة</a>
+                  <a routerLink="/profile/followers" class="profile-menu-item nested" (click)="closeDropdown()">المتابِعون</a>
+                  <a routerLink="/profile/following" class="profile-menu-item nested" (click)="closeDropdown()">المتابَعون</a>
+                  <a routerLink="/profile/settings" class="profile-menu-item nested" (click)="closeDropdown()">الإعدادات</a>
                 </div>
               </div>
 
@@ -257,7 +270,7 @@
 
               <div class="profile-menu-divider"></div>
 
-              <a class="profile-menu-item logout-btn">
+              <a class="profile-menu-item logout-btn" (click)="logout()">
                 <span class="material-icons-round">logout</span> تسجيل الخروج
               </a>
 

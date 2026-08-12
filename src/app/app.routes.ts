@@ -85,14 +85,30 @@ export const routes: Routes = [
   { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd) },
   { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
   { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
-<<<<<<< HEAD
-
-=======
   { path: 'chat', loadComponent: () => import('./features/public/chat/chat').then(c => c.Chat) },
   { path: 'favorites', loadComponent: () => import('./features/public/favorites/favorites').then(c => c.Favorites) },
   { path: 'notifications', loadComponent: () => import('./features/public/notifications/notifications').then(c => c.Notifications) },
   
->>>>>>> b30dbba23e1602237dd4adde693f50c0bb3ea1de
+  // User Profile Routes (Public Dashboard)
+  {
+    path: 'profile',
+    loadComponent: () => import('./features/public/profile/profile-layout').then(c => c.ProfileLayout),
+    children: [
+      { path: 'my-ads', loadComponent: () => import('./features/public/profile/my-ads/my-ads').then(c => c.MyAds) },
+      { path: 'wallet', loadComponent: () => import('./features/public/profile/wallet/wallet').then(c => c.Wallet) },
+      { path: 'account', loadComponent: () => import('./features/public/profile/account-info/account-info').then(c => c.AccountInfo) },
+      { path: 'resume', loadComponent: () => import('./features/public/profile/resume/resume').then(c => c.Resume) },
+      { path: 'ratings', loadComponent: () => import('./features/public/profile/ratings/ratings').then(c => c.Ratings) },
+      { path: 'settings', loadComponent: () => import('./features/public/profile/settings/settings').then(c => c.Settings) },
+      { path: 'followers', loadComponent: () => import('./features/public/profile/followers/followers').then(c => c.Followers) },
+      { path: 'following', loadComponent: () => import('./features/public/profile/following/following').then(c => c.Following) },
+      { path: 'jobs', loadComponent: () => import('./features/public/profile/jobs/jobs').then(c => c.Jobs) },
+      { path: 'following-ads', loadComponent: () => import('./features/public/profile/following-ads/following-ads').then(c => c.FollowingAds) },
+      { path: 'viewed', loadComponent: () => import('./features/public/profile/viewed/viewed').then(c => c.ViewedAds) },
+      
+      { path: '', redirectTo: 'my-ads', pathMatch: 'full' }
+    ]
+  },
   // Default Route
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home', pathMatch: 'full' }

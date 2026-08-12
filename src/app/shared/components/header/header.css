@@ -120,9 +120,76 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
   color: var(--text-primary);
   cursor: default;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   DROPDOWN USER CARD (MINI PROFILE)
+   ══════════════════════════════════════════════════════════════════════ */
+.dropdown-user-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin: 0.5rem;
+  background: var(--brand-off-white, #f8fafc);
+  border-radius: var(--radius-lg, 0.75rem);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  border: 1px solid var(--border-light, #e2e8f0);
+}
+
+.dropdown-user-card:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.1);
+  border-color: var(--brand-water-green);
+}
+
+.duc-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.duc-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.duc-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.1rem;
+}
+
+.duc-phone {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  direction: ltr; /* keep phone numbers LTR aligned */
+  text-align: right;
+}
+
+.duc-link {
+  font-size: 0.78rem;
+  color: var(--brand-water-green);
+  font-weight: 800;
+  margin-top: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.dropdown-user-card:hover .duc-link {
+  color: var(--brand-dark-teal);
+  text-decoration: underline;
 }
 
 .dropdown-hover:hover .tn-menu {

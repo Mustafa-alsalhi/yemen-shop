@@ -231,7 +231,7 @@ export class AuthService {
       if (user.businessStatus === 'pending') {
         return '/business/pending';
       }
-      return '/admin/create-business'; // Or /business/dashboard / /admin/stores
+      return '/seller/dashboard';
     }
 
     // Default Regular User

@@ -6,6 +6,7 @@ import { LocationService } from '../../../core/services/location.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { TranslatePipe } from '../../../core/services/translation.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 interface TopCategory {
   id: string;
@@ -22,7 +23,14 @@ interface TopCategory {
   styleUrl: './header.css'
 })
 export class HeaderComponent {
-  /* ── Theme & Language ── */
+  constructor(
+    private router: Router,
+    private locationService: LocationService,
+    private themeService: ThemeService,
+    private languageService: LanguageService,
+    public authService: AuthService
+  ) {}
+
   get currentLang(): string {
     return this.languageService.currentLang;
   }
@@ -115,13 +123,6 @@ export class HeaderComponent {
     // close dropdown practically handled by css hover in this demo
   }
 
-  constructor(
-    private router: Router,
-    private locationService: LocationService,
-    private themeService: ThemeService,
-    private languageService: LanguageService
-  ) { }
-
   onSearch(): void {
     if (this.selectedCity !== 'all') {
       this.locationService.setCity(this.selectedCity);
@@ -176,5 +177,10 @@ export class HeaderComponent {
 
   navigateToAddAd(): void {
     this.router.navigate(['/add-ad']);
+  }
+
+  logout(): void {
+    this.closeDropdown();
+    this.authService.logout();
   }
 }

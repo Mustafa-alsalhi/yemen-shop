@@ -46,4 +46,8 @@ export class LanguageService {
   get currentLang(): string {
     return this.lang;
   }
+
+  isRtl(): boolean {
+    return this.lang === 'ar';
+  }
 }
