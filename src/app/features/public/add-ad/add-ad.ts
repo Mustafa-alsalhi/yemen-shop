@@ -2,10 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+<<<<<<< HEAD
 import { HeaderComponent } from '../../../shared/header/header';
 import { FooterComponent } from '../../../shared/footer/footer';
 import * as tf from '@tensorflow/tfjs';
 import * as cocoSsd from '@tensorflow-models/coco-ssd';
+=======
+import { HeaderComponent } from '../../../shared/components/header/header';
+import { FooterComponent } from '../../../shared/components/footer/footer';
+>>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
 
 @Component({
   selector: 'app-add-ad',
@@ -15,8 +20,6 @@ import * as cocoSsd from '@tensorflow-models/coco-ssd';
   styleUrl: './add-ad.css',
 })
 export class AddAd implements OnInit {
-  isDarkMode = false;
-
   adForm!: FormGroup;
   previewImages: { url: string; name: string }[] = [];
   imageMismatchError: string | null = null;
@@ -264,10 +267,6 @@ export class AddAd implements OnInit {
 
   closeModal(): void {
     this.router.navigate(['/home']);
-  }
-
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
   }
 
   onSubmit(): void {

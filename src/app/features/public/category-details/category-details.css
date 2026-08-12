@@ -137,17 +137,17 @@
       object-fit: cover;
     }
     .city-tag {
-      position: absolute; top: 12px; left: 12px;
+      position: absolute; top: 12px; inset-inline-start: 12px;
       background: rgba(15,23,42,0.75); color: #fff; padding: 0.2rem 0.65rem;
       border-radius: 50px; font-size: 0.72rem; font-weight: 700;
     }
     .category-tag {
-      position: absolute; top: 12px; right: 12px;
+      position: absolute; top: 12px; inset-inline-end: 12px;
       background: var(--brand-dark-teal, #0F766E); color: #fff; padding: 0.2rem 0.65rem;
       border-radius: 50px; font-size: 0.72rem; font-weight: 700;
     }
     .fav-btn {
-      position: absolute; bottom: 10px; left: 10px;
+      position: absolute; bottom: 10px; inset-inline-start: 10px;
       width: 32px; height: 32px; border-radius: 50%;
       background: rgba(255,255,255,0.92); border: none;
       color: var(--text-muted, #94a3b8); cursor: pointer;

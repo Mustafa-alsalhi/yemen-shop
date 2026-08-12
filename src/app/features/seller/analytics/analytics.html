@@ -1,0 +1,123 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">إحصائيات المنشأة والموقع</h1>
+      <p class="page-subtitle">راقب أداء موقعك الإلكتروني ومنتجاتك خلال الفترات الماضية</p>
+    </div>
+    
+    <select class="form-control" style="width: auto;">
+      <option value="last7">آخر 7 أيام</option>
+      <option value="last30" selected>آخر 30 يوماً</option>
+      <option value="last90">آخر 90 يوماً</option>
+      <option value="year">هذا العام</option>
+    </select>
+  </div>
+
+  <div class="stats-grid mb-5">
+    <div class="stat-card">
+      <div class="stat-icon-wrapper bg-primary-light color-primary">
+        <span class="material-icons-round">visibility</span>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">12,450</h3>
+        <p class="stat-title">الزيارات الكلية</p>
+        <span class="trend up"><span class="material-icons-round">trending_up</span> +14.5%</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon-wrapper bg-success-light color-success">
+        <span class="material-icons-round">people</span>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">3,890</h3>
+        <p class="stat-title">الزوار الجدد</p>
+        <span class="trend up"><span class="material-icons-round">trending_up</span> +5.2%</span>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon-wrapper bg-warning-light color-warning">
+        <span class="material-icons-round">touch_app</span>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">64%</h3>
+        <p class="stat-title">معدل التفاعل</p>
+        <span class="trend down"><span class="material-icons-round">trending_down</span> -2.1%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-header border-bottom">
+        <h3 class="card-title">حركة الزيارات (آخر 30 يوماً)</h3>
+      </div>
+      <div class="card-body">
+        <div class="mock-chart area-chart">
+          <!-- Fake SVG Chart for visual representation -->
+          <svg viewBox="0 0 500 200" preserveAspectRatio="none" style="width:100%; height:100%;">
+            <path d="M0 200 L0 150 Q50 160 100 120 T200 90 T300 110 T400 60 T500 40 L500 200 Z" fill="rgba(14, 165, 233, 0.2)" />
+            <path d="M0 150 Q50 160 100 120 T200 90 T300 110 T400 60 T500 40" fill="none" stroke="var(--color-primary)" stroke-width="3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header border-bottom">
+        <h3 class="card-title">مصادر الزيارات</h3>
+      </div>
+      <div class="card-body d-flex justify-content-center align-items-center">
+        <div class="mock-donut-chart">
+          <div class="donut-segment s1"></div>
+          <div class="donut-segment s2"></div>
+          <div class="donut-segment s3"></div>
+          <div class="donut-hole">
+            <span>الكل</span>
+          </div>
+        </div>
+        <div class="chart-legend ml-4">
+          <div class="legend-item"><span class="dot color-primary-bg"></span> محركات البحث (45%)</div>
+          <div class="legend-item"><span class="dot color-success-bg"></span> تواصل اجتماعي (35%)</div>
+          <div class="legend-item"><span class="dot color-warning-bg"></span> زيارات مباشرة (20%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <div class="card-header border-bottom">
+      <h3 class="card-title">أكثر المنتجات أو الصفحات زيارة</h3>
+    </div>
+    <div class="card-body p-0">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>الصفحة أو العنصر</th>
+            <th>الزيارات</th>
+            <th>معدل الارتداد</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الرئيسية</strong></td>
+            <td>5,430</td>
+            <td>24%</td>
+          </tr>
+          <tr>
+            <td><strong>لابتوب ديل XPS 13 (منتج)</strong></td>
+            <td>2,110</td>
+            <td>35%</td>
+          </tr>
+          <tr>
+            <td><strong>من نحن</strong></td>
+            <td>956</td>
+            <td>40%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

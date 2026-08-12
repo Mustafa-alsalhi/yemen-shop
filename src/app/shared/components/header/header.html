@@ -1,0 +1,271 @@
+
+<!-- OpenSooq Style Top Navigation Bar -->
+<div class="top-nav-bar">
+  <div class="top-nav-container">
+    <div class="tn-right">
+      
+      <!-- Categories Mega Menu Dropdown -->
+      <div class="tn-dropdown dropdown-hover" (mouseleave)="resetHover()">
+        <span class="tn-label">
+          <span>كل الأقسام</span>
+          <span class="material-icons-round tn-arrow">expand_more</span>
+        </span>
+        <div class="tn-menu category-mega-menu">
+           <div class="mega-menu-grid">
+              
+              <!-- Main Categories List -->
+              <div class="main-cats">
+                 <ul class="tn-list categories-list">
+                   <li *ngFor="let cat of mainCategories" (mouseenter)="hoverCategory(cat)" [class.active]="activeCategory?.id === cat.id">
+                     <span class="cat-icon-text">
+                       <span class="material-icons-round text-muted">{{ cat.icon }}</span> 
+                       {{ cat.name }}
+                     </span>
+                     <span class="material-icons-round arrow-ltr">chevron_left</span>
+                   </li>
+                 </ul>
+              </div>
+
+              <!-- Sub Categories View -->
+              <div class="sub-cats" *ngIf="activeCategory">
+                 <div class="sub-cat-header">
+                   <span class="material-icons-round color-primary">{{ activeCategory.icon }}</span>
+                   <h4 class="sub-cat-title">{{ activeCategory.name }}</h4>
+                 </div>
+                 <ul class="sub-cat-grid">
+                    <li *ngFor="let sub of activeCategory.subcategories">
+                       <a routerLink="/category/{{ sub.id }}" class="sub-cat-link">{{ sub.name }}</a>
+                    </li>
+                 </ul>
+                 <a routerLink="/category/{{ activeCategory.id }}" class="view-all-link">عرض كل إعلانات {{ activeCategory.name }}</a>
+              </div>
+
+           </div>
+        </div>
+      </div>
+
+      <!-- Location/City Dropdown -->
+      <div class="tn-dropdown dropdown-hover">
+        <span class="tn-label">
+          <span class="material-icons-round text-danger">location_on</span> 
+          <span style="min-width: 60px;">{{ selectedCity === 'all' ? 'كل المدن' : selectedCity }}</span>
+          <span class="material-icons-round tn-arrow">expand_more</span>
+        </span>
+        <div class="tn-menu city-menu">
+           <div class="city-search-box">
+             <span class="material-icons-round">search</span>
+             <input type="text" [(ngModel)]="citySearchQuery" placeholder="ابحث عن مدينة..." class="tn-search-input">
+           </div>
+           
+           <div class="city-list-wrapper">
+             <ul class="tn-list list-selectable">
+               <li [class.selected]="selectedCity === 'all'" (click)="selectCity('all')">
+                 كل المدن (اليمن)
+               </li>
+               <li *ngFor="let city of filteredCities" [class.selected]="selectedCity === city" (click)="selectCity(city)">
+                 {{ city }}
+               </li>
+             </ul>
+           </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Quick Links (Left side) -->
+    <div class="tn-left">
+       <a routerLink="/support" class="tn-link">المساعدة</a>
+       <a routerLink="/seller" class="tn-link">دخول المتاجر</a>
+       
+       <!-- Language (Moved to Top Nav) -->
+       <button class="action-icon-small lang-icon" (click)="toggleLanguage()" title="تغيير اللغة">
+         <span class="material-icons-round" style="font-size: 1rem;">language</span>
+         <span>{{ currentLang === 'ar' ? 'English' : 'عربي' }}</span>
+       </button>
+    </div>
+  </div>
+</div>
+
+<header class="main-header" [class.dark-mode]="isDarkMode">
+  <div class="header-container">
+
+      <!-- Brand -->
+      <div class="brand" routerLink="/home" style="cursor: pointer;">
+        <div class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-1.083A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .401-1.02L2.97 1.35z"/>
+            <path d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5V12a.5.5 0 0 0-1 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V12a.5.5 0 0 0-1 0v1.5z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">{{ 'app.name' | translate }}</span>
+          <span class="brand-slogan">{{ 'app.slogan' | translate }}</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="header-search">
+        <div class="h-search-city" title="تصفح المدينة">
+          <span class="material-icons-round text-muted" style="font-size: 1.1rem;">place</span>
+          <span class="city-name-inline">{{ selectedCity === 'all' ? 'اليمن' : selectedCity }}</span>
+        </div>
+        <div class="h-search-divider"></div>
+        <div class="h-search-input">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+          <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" [placeholder]="'header.search_placeholder' | translate" />
+        </div>
+        <button class="h-search-btn" (click)="onSearch()">{{ 'header.search_btn' | translate }}</button>
+      </div>
+
+      <!-- Action Icons -->
+      <div class="header-actions">
+        <!-- Dark Mode Toggle -->
+        <button class="action-icon theme-toggle-btn" (click)="toggleTheme()" [title]="isDarkMode ? 'الوضع النهاري' : 'الوضع الليلي'" [class.is-dark]="isDarkMode">
+          <span class="material-icons-round" *ngIf="isDarkMode">light_mode</span>
+          <span class="material-icons-round" *ngIf="!isDarkMode">dark_mode</span>
+        </button>
+
+        <!-- Notifications Dropdown -->
+        <div class="h-dropdown-wrapper">
+          <button class="action-icon has-badge" title="الإشعارات" (click)="toggleDropdown('notifications')">
+            <span class="material-icons-round">notifications</span>
+            <span class="badge-dot" *ngIf="unreadNotifications > 0">{{ unreadNotifications }}</span>
+          </button>
+          
+          <div class="h-dropdown-menu notice-dropdown" [class.show]="activeDropdown === 'notifications'">
+            <div class="h-dropdown-header">
+              <h3>الإشعارات</h3>
+              <button class="btn-text" (click)="closeDropdown()">تحديد الكل كمقروء</button>
+            </div>
+            <div class="h-dropdown-body scrollbar-custom">
+              <div class="notice-item" *ngFor="let item of notifications" [class.unread]="!item.isRead">
+                <div class="notice-icon">
+                  <span class="material-icons-round">{{ item.icon }}</span>
+                </div>
+                <div class="notice-content">
+                  <h4>{{ item.title }}</h4>
+                  <p>{{ item.body }}</p>
+                  <span class="notice-time">{{ item.time }}</span>
+                </div>
+                <span class="unread-dot" *ngIf="!item.isRead"></span>
+              </div>
+            </div>
+            <div class="h-dropdown-footer">
+              <a routerLink="/seller/content-news" class="view-all">عرض كل الإشعارات</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorites Dropdown -->
+        <div class="h-dropdown-wrapper">
+          <button class="action-icon has-badge" title="المفضلة" (click)="toggleDropdown('favorites')">
+            <span class="material-icons-round">favorite_border</span>
+            <span class="badge-dot" *ngIf="favorites.length > 0">{{ favorites.length }}</span>
+          </button>
+          
+          <div class="h-dropdown-menu favorites-dropdown" [class.show]="activeDropdown === 'favorites'">
+            <div class="h-dropdown-header">
+              <h3>المفضلة</h3>
+            </div>
+            <div class="h-dropdown-body scrollbar-custom">
+              <div class="fav-item" *ngFor="let fav of favorites">
+                <img [src]="fav.img" [alt]="fav.title" class="fav-img">
+                <div class="fav-info">
+                  <h4>{{ fav.title }}</h4>
+                  <span class="fav-price">{{ fav.price }}</span>
+                </div>
+                <button class="fav-remove" title="إزالة">✕</button>
+              </div>
+            </div>
+            <div class="h-dropdown-footer">
+              <a routerLink="/seller/products" class="view-all">الذهاب إلى سلّتي / المفضلة</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <button class="action-icon has-badge" title="الرسائل" routerLink="/chat">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.568-1.405A8.163 8.163 0 0 0 8 14.804c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.437 10.437 0 0 1-1.256 3.14.5.5 0 0 0 .45.753z"/></svg>
+          <span class="badge-dot">0</span>
+        </button>
+
+        <!-- Profile Dropdown -->
+        <div class="h-dropdown-wrapper">
+          <div class="profile-pill" title="القائمة الشخصية" (click)="toggleDropdown('profile')">
+            <img [src]="userProfile.avatar" [alt]="userProfile.name" class="profile-avatar" />
+            <span class="profile-name">{{ userProfile.name }}</span>
+            <span class="material-icons-round tn-arrow" style="font-size: 1rem !important; margin-right: 2px;">expand_more</span>
+          </div>
+
+          <div class="h-dropdown-menu profile-dropdown scrollbar-custom" [class.show]="activeDropdown === 'profile'">
+            <div class="h-dropdown-body">
+              
+              <a routerLink="/home" class="profile-menu-item">
+                <span class="material-icons-round">home</span> الرئيسية
+              </a>
+              <a routerLink="/chat" class="profile-menu-item">
+                <span class="material-icons-round">chat</span> دردشاتي
+              </a>
+              <a routerLink="/seller/content-news" class="profile-menu-item">
+                <span class="material-icons-round">notifications</span> تنبيهاتي
+              </a>
+
+              <div class="profile-menu-divider"></div>
+              
+              <!-- Ads Submenu -->
+              <div class="profile-menu-group">
+                <a class="profile-menu-item submenu-header" (click)="toggleProfileSubmenu('ads', $event)">
+                  <span class="material-icons-round">campaign</span> الإعلانات
+                  <span class="material-icons-round submenu-arrow" [class.open]="isAdsMenuOpen">chevron_left</span>
+                </a>
+                <div class="submenu-content" [class.open]="isAdsMenuOpen">
+                  <a routerLink="/seller/products" class="profile-menu-item nested">إعلاناتي</a>
+                  <a routerLink="/seller/products" class="profile-menu-item nested">الإعلانات المشاهدة</a>
+                  <a routerLink="/seller/products" class="profile-menu-item nested">الإعلانات من المتابعون</a>
+                  <a routerLink="/seller/products" class="profile-menu-item nested">طلبات التوظيف</a>
+                </div>
+              </div>
+
+              <!-- Account Submenu -->
+              <div class="profile-menu-group">
+                <a class="profile-menu-item submenu-header" (click)="toggleProfileSubmenu('account', $event)">
+                  <span class="material-icons-round">person</span> الحساب
+                  <span class="material-icons-round submenu-arrow" [class.open]="isAccountMenuOpen">chevron_left</span>
+                </a>
+                <div class="submenu-content" [class.open]="isAccountMenuOpen">
+                  <a routerLink="/seller/account-settings" class="profile-menu-item nested">حسابي</a>
+                  <a routerLink="/seller/business-profile" class="profile-menu-item nested">السيرة الذاتية</a>
+                  <a routerLink="/seller/analytics" class="profile-menu-item nested">التقييم</a>
+                  <a routerLink="/seller/analytics" class="profile-menu-item nested">المحفظة</a>
+                  <a routerLink="/seller/analytics" class="profile-menu-item nested">المتابعون</a>
+                  <a routerLink="/seller/account-settings" class="profile-menu-item nested">الإعدادات</a>
+                </div>
+              </div>
+
+              <a class="profile-menu-item" (click)="toggleLanguage()">
+                <span class="material-icons-round">language</span> {{ currentLang === 'ar' ? 'English (EN)' : 'العربية (AR)' }}
+              </a>
+
+              <div class="profile-menu-divider"></div>
+              
+              <a class="profile-menu-item">
+                <span class="material-icons-round">share</span> ادعو أصدقائك
+              </a>
+              <a class="profile-menu-item">
+                <span class="material-icons-round">lightbulb</span> أضف مقترح
+              </a>
+
+              <div class="profile-menu-divider"></div>
+
+              <a class="profile-menu-item logout-btn">
+                <span class="material-icons-round">logout</span> تسجيل الخروج
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </header>

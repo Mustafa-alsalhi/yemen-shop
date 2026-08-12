@@ -1,0 +1,48 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">معرض الصور</h1>
+      <p class="page-subtitle text-muted">إدارة الصور والوسائط المتعددة الخاصة بموقعك الإلكتروني</p>
+    </div>
+  </div>
+
+  <div class="card mb-5">
+    <div class="card-body">
+      <!-- Hidden file input -->
+      <input type="file" hidden #fileInput multiple accept="image/png, image/jpeg, image/webp" (change)="onFilesSelected($event)">
+      
+      <div class="upload-zone text-center p-5 cursor-pointer hover-lift" (click)="fileInput.click()" style="border: 2px dashed var(--color-border); border-radius: var(--radius-lg); background-color: var(--color-surface-hover); transition: all 0.2s;">
+        <span class="material-icons-round text-primary mb-3" style="font-size: 4rem;">cloud_upload</span>
+        <h3 class="mb-2">ارفع صوراً جديدة للمعرض</h3>
+        <p class="text-muted fs-sm mb-0">اسحب وأفلت الصور هنا، أو اضغط لتصفح جهازك. مدعوم: PNG, JPG, WEBP</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header border-bottom">
+      <h2 class="card-title">صور المعرض ({{ images().length }})</h2>
+    </div>
+    <div class="card-body">
+      @if (images().length === 0) {
+        <div class="text-center p-5 text-muted">
+          <span class="material-icons-round mb-3" style="font-size: 3rem; opacity: 0.5;">collections</span>
+          <p>لا توجد صور في المعرض حالياً.</p>
+        </div>
+      } @else {
+        <div class="gallery-grid">
+          @for (img of images(); track img; let i = $index) {
+            <div class="gallery-item">
+              <img [src]="img" alt="صورة المعرض">
+              <div class="gallery-actions">
+                <button type="button" class="btn-icon text-danger bg-white shadow-sm" (click)="deleteImage(i)" title="حذف الصورة">
+                  <span class="material-icons-round">delete</span>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

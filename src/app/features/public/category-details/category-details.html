@@ -1,11 +1,11 @@
-<div class="category-page" [class.dark-theme]="isDarkMode" dir="rtl">
-    <app-header [isDarkMode]="isDarkMode" (themeToggle)="toggleTheme()"></app-header>
+<div class="category-page">
+    <app-header></app-header>
   
     <!-- PAGE HEADER -->
     <section class="page-header">
       <div class="container">
         <h1>{{ categoryName }}</h1>
-        <p>تصفح أحدث الإعلانات في قسم {{ categoryName }}</p>
+        <p>{{ 'cat.browse_ads' | translate }} {{ categoryName }}</p>
       </div>
     </section>
   
@@ -15,20 +15,20 @@
         <div class="filter-controls">
           <div class="search-input">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
-            <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="ابحث في هذا القسم..." />
+            <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" [placeholder]="'cat.search_placeholder' | translate" />
           </div>
   
           <div class="city-select">
             <select [(ngModel)]="selectedCity" (change)="onSearch()">
-              <option value="all">كل المدن</option>
+              <option value="all">{{ 'header.all_cities' | translate }}</option>
               <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
             </select>
           </div>
   
-          <button class="btn-search" (click)="onSearch()">بحث</button>
+          <button class="btn-search" (click)="onSearch()">{{ 'cat.search_btn' | translate }}</button>
           
           <button class="btn-clear" (click)="clearFilters()" *ngIf="searchQuery || selectedCity !== 'all'">
-            مسح
+            {{ 'cat.clear_btn' | translate }}
           </button>
         </div>
       </div>
@@ -38,7 +38,7 @@
     <section class="ads-results-section">
       <div class="container">
         <div class="results-header">
-          <h3>النتائج ({{ filteredAds.length }})</h3>
+          <h3>{{ 'cat.results' | translate }} ({{ filteredAds.length }})</h3>
         </div>
   
         <div class="ads-grid" *ngIf="filteredAds.length > 0; else noResults">
@@ -55,12 +55,12 @@
                 <h4 class="ad-title">{{ ad.title }}</h4>
                 <div class="ad-price">
                     {{ formatPrice(ad.price) }}
-                    <small *ngIf="ad.price > 0"> ر.ي</small>
+                    <small *ngIf="ad.price > 0"> {{ 'ad.currency' | translate }}</small>
                 </div>
                 <div class="ad-meta">
                     <span class="meta-publisher">{{ ad.publisherName }}</span>
                     <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-                        {{ ad.publisherType === 'establishment' ? '🏢 منشأة' : '👤 فرد' }}
+                        {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
                     </span>
                 </div>
                 <span class="ad-time">{{ ad.timeAgo }}</span>
@@ -71,9 +71,9 @@
         <ng-template #noResults>
           <div class="empty-state">
             <div class="empty-icon">📂</div>
-            <h3>لا توجد إعلانات مطابقة لخياراتك</h3>
-            <p>حاول تغيير كلمة البحث أو المدينة للوصول إلى نتائج أكثر.</p>
-            <button class="clear-btn" (click)="clearFilters()">مسح الفلاتر</button>
+            <h3>{{ 'cat.no_results' | translate }}</h3>
+            <p>{{ 'cat.no_results_desc' | translate }}</p>
+            <button class="clear-btn" (click)="clearFilters()">{{ 'cat.clear_filters' | translate }}</button>
           </div>
         </ng-template>
       </div>

@@ -1,8 +1,13 @@
 import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+<<<<<<< HEAD
 import { Router, RouterModule } from '@angular/router';
 import { LanguageService } from '../../../core/services/language.service';
+=======
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { TranslatePipe } from '../../../core/services/translation.service';
+>>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
 
 /* ──────────────────────────────────────────────────────────────────────
    Interfaces
@@ -15,19 +20,31 @@ import { Store } from '../../../core/models/store.model';
 /* ──────────────────────────────────────────────────────────────────────
    Component
    ────────────────────────────────────────────────────────────────────── */
-import { HeaderComponent } from '../../../shared/header/header';
-import { FooterComponent } from '../../../shared/footer/footer';
-import { CategoryBannerComponent } from '../../../shared/category-banner/category-banner';
-import { HeroSliderComponent } from '../../../shared/hero-slider/hero-slider';
-import { RecentAdsGridComponent } from '../../../shared/recent-ads-grid/recent-ads-grid';
-import { SpecialOffersViewerComponent } from '../../../shared/special-offers-viewer/special-offers-viewer';
+import { HeaderComponent } from '../../../shared/components/header/header';
+import { FooterComponent } from '../../../shared/components/footer/footer';
+import { CategoryBannerComponent } from '../../../shared/components/category-banner/category-banner';
+import { HeroSliderComponent } from '../../../shared/components/hero-slider/hero-slider';
+import { RecentAdsGridComponent } from '../../../shared/components/recent-ads-grid/recent-ads-grid';
+import { SpecialOffersViewerComponent } from '../../../shared/components/special-offers-viewer/special-offers-viewer';
 import { LocationService } from '../../../core/services/location.service';
+import { LanguageService } from '../../../core/services/language.service';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, FooterComponent, CategoryBannerComponent, HeroSliderComponent, RecentAdsGridComponent, SpecialOffersViewerComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    HeaderComponent,
+    FooterComponent,
+    CategoryBannerComponent,
+    HeroSliderComponent,
+    RecentAdsGridComponent,
+    SpecialOffersViewerComponent,
+    TranslatePipe
+  ],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -35,7 +52,13 @@ export class Home implements OnInit, OnDestroy {
   public langService = inject(LanguageService);
 
   /* ── Theme & Language ── */
+<<<<<<< HEAD
   isDarkMode = false;
+=======
+  get currentLang(): string {
+    return this.languageService.currentLang;
+  }
+>>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
   isLocating = false;
 
   get currentLang() {
@@ -62,7 +85,12 @@ export class Home implements OnInit, OnDestroy {
   private originalStores: Store[] = [];
   private locationSub?: Subscription;
 
-  constructor(private router: Router, private locationService: LocationService) { }
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private locationService: LocationService,
+    private languageService: LanguageService
+  ) { }
 
   ngOnInit(): void {
     this.loadMockData();
@@ -102,16 +130,16 @@ export class Home implements OnInit, OnDestroy {
   /* ══════════════════════════════════════════════════════════════════════
      HEADER ACTIONS
      ══════════════════════════════════════════════════════════════════════ */
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-  }
-
   toggleLanguage(): void {
+<<<<<<< HEAD
     this.langService.toggleLanguage();
   }
 
   t(key: string): string {
     return this.langService.translate(key);
+=======
+    this.languageService.toggleLanguage();
+>>>>>>> 8d1fee19c81acff515e62dd77fc8f4cd69073f91
   }
 
   /* ══════════════════════════════════════════════════════════════════════

@@ -1,0 +1,102 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">صندوق التعليقات</h1>
+      <p class="page-subtitle">تفاعل مع زوار موقعك ورد على استفساراتهم في مكان واحد</p>
+    </div>
+  </div>
+
+  <div class="comments-layout">
+    
+    <!-- Sidebar Filters -->
+    <div class="filters-sidebar card">
+      <div class="card-body">
+        <h3 class="filter-title">تصفية حسب الحالة</h3>
+        <ul class="filter-list">
+          <li>
+            <button class="filter-btn" [class.active]="filterStatus() === 'all'" (click)="setFilter('all')">
+              <span class="material-icons-round">inbox</span>
+              كل التعليقات
+            </button>
+          </li>
+          <li>
+            <button class="filter-btn" [class.active]="filterStatus() === 'new'" (click)="setFilter('new')">
+              <span class="material-icons-round color-warning">mark_email_unread</span>
+              غير مقروءة
+            </button>
+          </li>
+          <li>
+            <button class="filter-btn" [class.active]="filterStatus() === 'read'" (click)="setFilter('read')">
+              <span class="material-icons-round color-primary">drafts</span>
+              مقروءة
+            </button>
+          </li>
+          <li>
+            <button class="filter-btn" [class.active]="filterStatus() === 'replied'" (click)="setFilter('replied')">
+              <span class="material-icons-round color-success">reply_all</span>
+              تم الرد
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main List -->
+    <div class="comments-main card">
+      
+      <div class="search-bar border-bottom p-3">
+        <div class="search-box w-100">
+          <span class="material-icons-round prefix-icon">search</span>
+          <input type="text" placeholder="البحث في التعليقات عبر الاسم أو البريد..." class="form-control hover-bg">
+        </div>
+      </div>
+
+      <div class="comments-list p-0">
+        @for (comment of filteredComments; track comment.id) {
+          <div class="comment-item" [class.unread]="comment.status === 'new'">
+            <div class="comment-avatar">
+              {{ comment.author.charAt(0) }}
+            </div>
+            
+            <div class="comment-content">
+              <div class="comment-header">
+                <div>
+                  <h4 class="comment-author">{{ comment.author }}</h4>
+                  <span class="comment-email">{{ comment.email }}</span>
+                </div>
+                <span class="comment-date">{{ comment.date }}</span>
+              </div>
+              
+              <div class="comment-body">
+                <p>{{ comment.content }}</p>
+                <div class="comment-meta mt-2">
+                  <span class="badge bg-secondary-light color-secondary">
+                    <span class="material-icons-round text-sm">tag</span>
+                    {{ comment.target }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment-actions">
+              <button class="btn-icon text-primary" aria-label="رد"><span class="material-icons-round">reply</span></button>
+              @if (comment.status === 'new') {
+                <button class="btn-icon text-success" aria-label="تحديد كمقروء"><span class="material-icons-round">mark_email_read</span></button>
+              }
+              <button class="btn-icon text-danger" aria-label="حذف"><span class="material-icons-round">delete</span></button>
+            </div>
+          </div>
+        }
+        
+        @if (filteredComments.length === 0) {
+          <div class="empty-state">
+            <span class="material-icons-round empty-icon">forum</span>
+            <h3>لا توجد تعليقات</h3>
+            <p>لم يتم العثور على أي رسائل بناءً على الفلتر الحالي</p>
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+</div>

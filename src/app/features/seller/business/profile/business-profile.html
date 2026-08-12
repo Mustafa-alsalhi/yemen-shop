@@ -1,0 +1,204 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">بيانات المنشأة</h1>
+      <p class="page-subtitle">قم بإدارة معلومات منشأتك الأساسية وهويتها البصرية</p>
+    </div>
+    <button class="btn btn-primary" (click)="saveForm()" [disabled]="isSaving()">
+      @if (isSaving()) {
+        <span class="spinner"></span>
+        جاري الحفظ...
+      } @else {
+        <span class="material-icons-round">save</span>
+        حفظ التغييرات
+      }
+    </button>
+  </div>
+
+  <form [formGroup]="profileForm" class="profile-layout">
+    
+    <!-- Left Column: Main Form -->
+    <div class="main-column">
+      
+      <!-- Basic Info Card -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">المعلومات الأساسية</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-group mb-4">
+            <label class="form-label">اسم المنشأة <span class="text-danger">*</span></label>
+            <input type="text" formControlName="name" class="form-control" [class.is-invalid]="getControl('name')?.invalid && getControl('name')?.touched">
+          </div>
+          
+          <div class="form-group mb-4">
+            <label class="form-label">تصنيف المنشأة <span class="text-danger">*</span></label>
+            <select formControlName="category" class="form-control">
+              <option value="تجارة التجزئة">تجارة التجزئة</option>
+              <option value="الخدمات التقنية">الخدمات التقنية</option>
+              <option value="المطاعم والمقاهي">المطاعم والمقاهي</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">نبذة عن المنشأة <span class="text-danger">*</span></label>
+            <textarea formControlName="description" class="form-control" rows="4"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info Card -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">بيانات التواصل والتواجد</h2>
+        </div>
+        <div class="card-body">
+          <div class="grid-2-cols mb-4">
+            <div class="form-group">
+              <label class="form-label">رقم الهاتف <span class="text-danger">*</span></label>
+              <input type="tel" formControlName="phone" class="form-control ltr-input" dir="ltr">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">البريد الإلكتروني <span class="text-danger">*</span></label>
+              <input type="email" formControlName="email" class="form-control ltr-input" dir="ltr">
+            </div>
+          </div>
+
+          <div class="form-group mb-5">
+            <label class="form-label">العنوان الجغرافي</label>
+            <input type="text" formControlName="address" class="form-control mb-3">
+            
+            <!-- Mock Map Area -->
+            <div class="mock-map">
+              <div class="map-placeholder">
+                <span class="material-icons-round map-icon">location_on</span>
+                <p>خريطة تفاعلية (Mock)</p>
+                <button type="button" class="btn btn-text">تحديد الموقع</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Working Hours -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">أوقات العمل</h2>
+        </div>
+        <div class="card-body">
+          <div class="working-hours-list">
+            @for (day of daysOfWeek; track day.id) {
+              <div class="working-day-row">
+                <div class="day-toggle-group">
+                  <label class="toggle-switch">
+                    <input type="checkbox" [formControlName]="'isOpen_' + day.id">
+                    <span class="slider"></span>
+                  </label>
+                  <span class="day-name">{{ day.name }}</span>
+                </div>
+                
+                @if (profileForm.get('isOpen_' + day.id)?.value) {
+                  <div class="time-inputs d-flex align-items-center gap-2">
+                    <input type="time" [formControlName]="'open_' + day.id" class="form-control time-input">
+                    <span class="text-muted">إلى</span>
+                    <input type="time" [formControlName]="'close_' + day.id" class="form-control time-input">
+                  </div>
+                } @else {
+                  <span class="closed-badge">مغلق</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Sidebar settings -->
+    <div class="side-column">
+      
+      <!-- Visual Identity -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">الهوية البصرية</h2>
+        </div>
+        <div class="card-body">
+          
+          <div class="form-group mb-4">
+            <label class="form-label">شعار المنشأة</label>
+            <div class="image-uploader logo-uploader">
+              <div class="uploader-content">
+                <span class="material-icons-round">cloud_upload</span>
+                <span>اسحب الصورة أو انقر للاختيار</span>
+                <span class="upload-hint">PNG, JPG بحد أقصى 2MB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">صورة الغلاف (Cover)</label>
+            <div class="image-uploader cover-uploader">
+              <div class="uploader-content">
+                <span class="material-icons-round">add_photo_alternate</span>
+                <span>اختر صورة الغلاف</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- Social Media -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">التواصل الاجتماعي</h2>
+        </div>
+        <div class="card-body social-inputs">
+          
+          <div class="input-with-icon">
+            <span class="social-prefix bg-whatsapp">
+              <span class="material-icons-round">chat</span>
+            </span>
+            <input type="text" formControlName="whatsapp" placeholder="رقم واتساب" class="form-control ltr-input" dir="ltr">
+          </div>
+
+          <div class="input-with-icon">
+            <span class="social-prefix bg-instagram">
+              <span class="material-icons-round">photo_camera</span>
+            </span>
+            <input type="text" formControlName="instagram" placeholder="حساب انستجرام" class="form-control ltr-input" dir="ltr">
+          </div>
+
+          <div class="input-with-icon">
+            <span class="social-prefix bg-x">
+              <span class="material-icons-round">alternate_email</span>
+            </span>
+            <input type="text" formControlName="x" placeholder="حساب إكس X" class="form-control ltr-input" dir="ltr">
+          </div>
+          
+          <div class="input-with-icon">
+            <span class="social-prefix bg-facebook">
+              <span class="material-icons-round">facebook</span>
+            </span>
+            <input type="text" formControlName="facebook" placeholder="حساب فيسبوك" class="form-control ltr-input" dir="ltr">
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+
+<!-- Mock Toast Notification -->
+<div class="toast-overlay" [class.show]="showToast()">
+  <div class="toast success">
+    <span class="material-icons-round">check_circle</span>
+    <div class="toast-content">
+      <h4>تم الحفظ بنجاح</h4>
+      <p>تم تحديث بيانات المنشأة في النظام</p>
+    </div>
+  </div>
+</div>

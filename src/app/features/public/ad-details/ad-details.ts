@@ -3,9 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { HeaderComponent } from '../../../shared/header/header';
-import { FooterComponent } from '../../../shared/footer/footer';
-import { ReportAdModalComponent } from '../../../shared/report-ad-modal/report-ad-modal';
+import { HeaderComponent } from '../../../shared/components/header/header';
+import { FooterComponent } from '../../../shared/components/footer/footer';
+import { ReportAdModalComponent } from '../../../shared/components/report-ad-modal/report-ad-modal';
 
 @Component({
   selector: 'app-ad-details',
@@ -15,7 +15,7 @@ import { ReportAdModalComponent } from '../../../shared/report-ad-modal/report-a
   styleUrl: './ad-details.css'
 })
 export class AdDetails implements OnInit {
-  isDarkMode = false;
+  isStickyHeader = false;
   activeImageIndex = 0;
   showPhoneNumber = false;
   showFixedHeader = false;
@@ -317,9 +317,6 @@ export class AdDetails implements OnInit {
       });
   }
 
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-  }
 
   setActiveImage(index: number): void {
     this.activeImageIndex = index;

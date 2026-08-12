@@ -1,0 +1,82 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">صفحة "من نحن"</h1>
+      <p class="page-subtitle text-muted">إدارة محتوى القصة والرؤية والرسالة الخاصة بالمنشأة والتي تظهر للزوار</p>
+    </div>
+  </div>
+
+  <div class="card mb-4" style="max-width: 900px; margin: 0 auto;">
+    <div class="card-header border-bottom">
+      <h2 class="card-title">محتوى الصفحة</h2>
+    </div>
+    
+    <div class="card-body">
+      <form [formGroup]="aboutForm" (ngSubmit)="saveContent()">
+        
+        <div class="form-group mb-4 custom-input-group">
+          <label class="form-label">العنوان الرئيسي <span class="text-danger">*</span></label>
+          <div class="input-with-icon">
+            <span class="material-icons-round prefix-icon">title</span>
+            <input type="text" formControlName="headline" class="form-control" placeholder="أدخل العنوان الرئيسي للصفحة">
+          </div>
+        </div>
+
+        <div class="form-group mb-4 custom-input-group">
+          <label class="form-label">النص التعريفي (القصة) <span class="text-danger">*</span></label>
+          <div class="input-with-icon" style="align-items: flex-start;">
+            <span class="material-icons-round prefix-icon" style="margin-top: 10px;">menu_book</span>
+            <textarea formControlName="description" class="form-control" rows="5" placeholder="اكتب نبذة تعريفية كاملة عن المنشأة..." style="padding-top: 14px; min-height: 120px;"></textarea>
+          </div>
+        </div>
+
+        <div class="grid-2-cols mb-5">
+          <div class="form-group custom-input-group">
+            <label class="form-label text-primary">الرؤية</label>
+            <div class="input-with-icon" style="align-items: flex-start;">
+              <span class="material-icons-round prefix-icon" style="margin-top: 10px;">visibility</span>
+              <textarea formControlName="vision" class="form-control" rows="4" placeholder="رؤية المنشأة وتطلعاتها المستقبلية..." style="padding-top: 14px; min-height: 100px;"></textarea>
+            </div>
+          </div>
+          <div class="form-group custom-input-group">
+            <label class="form-label text-success">الرسالة</label>
+            <div class="input-with-icon" style="align-items: flex-start;">
+              <span class="material-icons-round prefix-icon" style="margin-top: 10px;">flag</span>
+              <textarea formControlName="mission" class="form-control" rows="4" placeholder="رسالة المنشأة وأهدافها الجوهرية..." style="padding-top: 14px; min-height: 100px;"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group mb-5">
+          <label class="form-label">صورة غلاف الصفحة (معرض الصور)</label>
+          <div class="upload-zone text-center p-4" (click)="fileInput.click()">
+            <input type="file" hidden #fileInput accept="image/png, image/jpeg, image/webp" (change)="onFileSelected($event)">
+            <span class="material-icons-round fs-3 text-muted mb-2">cloud_upload</span>
+            <p class="mb-1">اسحب وأفلت الصورة هنا، أو <span class="text-primary cursor-pointer">استعرض الملفات</span></p>
+            <p class="text-muted fs-sm mb-0">الصيغ المدعومة: JPG, PNG, WEBP (الحد الأقصى: 2MB)</p>
+          </div>
+          
+          @if (uploadedImage()) {
+            <div class="mt-3 d-flex gap-3">
+              <div class="uploaded-image-preview">
+                <img [src]="uploadedImage()" alt="صورة غلاف الصفحة">
+                <button type="button" class="btn-icon remove-img-btn" (click)="removeImage()"><span class="material-icons-round">close</span></button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="d-flex justify-content-end border-top pt-4">
+          <button type="submit" class="btn btn-primary px-5" [disabled]="aboutForm.invalid || isSaving()">
+            @if (isSaving()) {
+              <span class="spinner"></span> جاري الحفظ...
+            } @else {
+              <span class="material-icons-round">save</span> حفظ التعديلات
+            }
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

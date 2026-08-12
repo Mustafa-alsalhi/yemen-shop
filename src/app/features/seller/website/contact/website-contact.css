@@ -1,0 +1,7 @@
+/* Removed redundant form styles */
+
+
+.ltr-input {
+  direction: ltr;
+  text-align: left;
+}
