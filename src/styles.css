@@ -8,14 +8,14 @@
   --brand-dark-teal: #1E3A8A;      /* 30% Primary - Deep Navy Blue (Replaced Dark Teal) */
   --brand-water-green: #3B82F6;    /* Soft complement - Sky Blue (Replaced Water Green) */
   --brand-fiery-orange: rgb(240, 141, 61);   /* 10% Accent - Your Beautiful Orange! */
-  --brand-warn: #ef4444;           
+  --brand-warn: #ef4444;
   --brand-success: #16A34A;        /* Deep True Green (Replaced #10b981) */
 
   /* Backgrounds Light Theme */
-  --brand-off-white: #F8FAFC; 
-  --bg-page: #F8FAFC;            
-  --brand-card-white: #FFFFFF;     
-  --bg-card: #FFFFFF;            
+  --brand-off-white: #F8FAFC;
+  --bg-page: #F8FAFC;
+  --brand-card-white: #FFFFFF;
+  --bg-card: #FFFFFF;
 
   /* Text Colors Light Theme */
   --text-primary: #0F172A;
@@ -27,7 +27,7 @@
   /* Borders & Shadows */
   --border-color: #E2E8F0;
   --border-light: #E2E8F0;
-  
+
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 12px rgba(15, 118, 110, 0.05);
   --shadow-lg: 0 12px 30px rgba(15, 118, 110, 0.08);
@@ -39,10 +39,10 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-full: 9999px;
-  
+
   /* Layout */
   --container-max: 1320px;
-  
+
   /* Dashboard / Admin Mapped Tokens */
   --color-primary: var(--brand-water-green);
   --color-primary-dark: var(--brand-dark-teal);
@@ -59,14 +59,14 @@
   --color-warning: rgb(245, 158, 11);
   --color-danger: var(--brand-warn);
   --color-info: #0ea5e9;
-  
+
   /* Spacing Tokens */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
   --spacing-lg: 1.5rem;
   --spacing-xl: 2.5rem;
-  
+
   /* Sidebar Width */
   --sidebar-width: 280px;
   --sidebar-width-collapsed: 80px;
@@ -78,23 +78,23 @@
   --bg-page: #0f172a;
   --brand-card-white: #1e293b;
   --bg-card: #1e293b;
-  
+
   --text-primary: #f8fafc;
   --text-main: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
   --text-heading: #f8fafc; /* Pure White in Dark Mode */
-  
+
   --brand-dark-teal: #3b82f6; /* Lighter vivid blue for buttons in dark mode so it pops out */
   --brand-water-green: #60a5fa;
-  
+
   --border-color: #334155;
   --border-light: #334155;
-  
+
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.4);
   --shadow-card-hover: 0 15px 35px rgba(20, 184, 166, 0.1);
-  
+
   /* Dashboard / Admin Dark Tokens */
   --color-surface-hover: rgba(255, 255, 255, 0.05);
   --color-border-light: rgba(255, 255, 255, 0.07);
@@ -116,6 +116,29 @@ html, body {
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+/* Enhanced Smooth Transitions & Global Animations */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 
 /* Typography Reset */
 h1, h2, h3, h4, h5, h6 {
@@ -252,7 +275,7 @@ button {
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   GLOBAL DASHBOARD FORMS & TABLES 
+   GLOBAL DASHBOARD FORMS & TABLES
    ══════════════════════════════════════════════════════════════════════ */
 
 /* Premium Inputs */
