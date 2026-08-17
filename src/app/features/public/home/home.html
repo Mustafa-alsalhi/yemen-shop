@@ -473,17 +473,17 @@
        FOOTER COMPONENT
        ═══════════════════════════════════════════════════════════════════ -->
     <app-footer></app-footer>
-
-
-    <!-- ═══════════════════════════════════════════════════════════════════
-       FLOATING ADD AD BUTTON
-       ═══════════════════════════════════════════════════════════════════ -->
-    <button class="fab-add" (click)="navigateToAddAd()" [title]="'home.add_ad_fab' | translate">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-            <path
-                d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
-        </svg>
-        <span>{{ 'home.add_ad_fab' | translate }}</span>
-    </button>
-
 </div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+   FLOATING ADD AD BUTTON (INLINE STYLED FOR GUARANTEED FIX)
+   ═══════════════════════════════════════════════════════════════════ -->
+<button class="fab-add" (click)="navigateToAddAd()" [title]="'home.add_ad_fab' | translate"
+    [style.direction]="langService.isRtl() ? 'rtl' : 'ltr'"
+    style="position: fixed !important; bottom: 30px !important; right: 30px !important; left: auto !important; width: auto !important; min-width: 150px; z-index: 2147483647 !important; display: flex !important; align-items: center !important; gap: 8px !important; background: linear-gradient(135deg, #1E3A8A, #3B82F6) !important; color: white !important; padding: 12px 24px !important; border-radius: 99px !important; box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important; border: none !important; cursor: pointer !important;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+        <path
+            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+    </svg>
+    <span style="font-weight: bold !important; font-size: 16px !important;">{{ 'home.add_ad_fab' | translate }}</span>
+</button>

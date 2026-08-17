@@ -196,13 +196,33 @@
    CATEGORIES HORIZONTAL SCROLL
    ══════════════════════════════════════════════════════════════════════ */
 .categories-section {
-    padding: 2rem 0 0.5rem;
+    max-width: var(--container-max);
+    margin: 1rem auto;
+    padding: 1.25rem 1.5rem !important;
+    background: var(--color-surface, var(--brand-card-white));
+    border-radius: var(--radius-sm); /* A very tiny minimal radius or just 0, I'll use 0 for perfectly square */
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--color-border-light);
+}
+
+.dark-mode .categories-section,
+:host-context(.dark-mode) .categories-section {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .section-container {
     max-width: 1320px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    /* padding removed to prevent double-spacing since the parent section acts as the padded card now */
+}
+
+/* Remove double padding from any inner containers precisely inside these sections */
+.categories-section .container,
+.categories-section .custom-container,
+.featured-section .container,
+.horizontal-ads-section .section-container {
+    padding: 0 !important;
 }
 
 .section-title {
@@ -225,19 +245,24 @@
 .category-grid-card {
     display: block;
     text-decoration: none;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl); /* Match premium card rounding */
     overflow: hidden;
     cursor: pointer;
-    background: var(--brand-card-white);
-    box-shadow: var(--shadow-sm);
-    transition: all 0.3s ease;
-    border: 1px solid var(--border-light);
+    background: var(--color-surface, var(--brand-card-white));
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); /* Premium shadow */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s;
+    border: 1px solid var(--color-border-light);
 }
 
 .category-grid-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    border-color: var(--brand-water-green);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.dark-mode .category-grid-card,
+:host-context(.dark-mode) .category-grid-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .category-image-wrap {
@@ -333,12 +358,20 @@
    ══════════════════════════════════════════════════════════════════════ */
 .featured-section,
 .horizontal-ads-section {
-    padding: 3.5rem 0 2rem;
-    background-color: var(--brand-card-white, #ffffff);
-    margin: 1.5rem 0;
-    border-top: 1px solid var(--border-light);
-    border-bottom: 1px solid var(--border-light);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+    max-width: var(--container-max);
+    margin: 1rem auto;
+    padding: 1.25rem 1.5rem !important;
+    background: var(--color-surface, var(--brand-card-white));
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--color-border-light);
+}
+
+.dark-mode .featured-section,
+.dark-mode .horizontal-ads-section,
+:host-context(.dark-mode) .featured-section,
+:host-context(.dark-mode) .horizontal-ads-section {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* ══════════════════════════════════════════════════════════════════════

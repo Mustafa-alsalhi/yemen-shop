@@ -1,16 +1,22 @@
 .category-banner-section {
-    padding: 3rem 0;
-    background-color: var(--brand-card-white, #ffffff);
-    margin: 1.5rem 0;
-    border-top: 1px solid var(--border-light, #e2e8f0);
-    border-bottom: 1px solid var(--border-light, #e2e8f0);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+    max-width: var(--container-max, 1320px);
+    margin: 1rem auto;
+    padding: 1.25rem 1.5rem !important;
+    background: var(--color-surface, var(--brand-card-white, #ffffff));
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--color-border-light, #e2e8f0);
+}
+
+.dark-mode .category-banner-section,
+:host-context(.dark-mode) .category-banner-section {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .banner-container {
     max-width: 1320px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 !important; /* Removes double padding since parent is the card */
 }
 
 .banner-header {

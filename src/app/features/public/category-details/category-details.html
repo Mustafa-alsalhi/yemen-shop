@@ -1,83 +1,211 @@
+<app-header></app-header>
+
 <div class="category-page">
-    <app-header></app-header>
-  
-    <!-- PAGE HEADER -->
-    <section class="page-header">
-      <div class="container">
-        <h1>{{ categoryName }}</h1>
-        <p>{{ 'cat.browse_ads' | translate }} {{ categoryName }}</p>
-      </div>
-    </section>
-  
-    <!-- FILTERS BAR -->
-    <section class="filters-bar">
-      <div class="container">
-        <div class="filter-controls">
-          <div class="search-input">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
-            <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" [placeholder]="'cat.search_placeholder' | translate" />
-          </div>
-  
-          <div class="city-select">
-            <select [(ngModel)]="selectedCity" (change)="onSearch()">
-              <option value="all">{{ 'header.all_cities' | translate }}</option>
-              <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
-            </select>
-          </div>
-  
-          <button class="btn-search" (click)="onSearch()">{{ 'cat.search_btn' | translate }}</button>
-          
-          <button class="btn-clear" (click)="clearFilters()" *ngIf="searchQuery || selectedCity !== 'all'">
-            {{ 'cat.clear_btn' | translate }}
+  <div class="container custom-wrapper">
+    <!-- Breadcrumbs Component -->
+    <nav class="breadcrumbs">
+      <a routerLink="/">الرئيسية</a>
+      <span class="separator">/</span>
+      <a routerLink="/category/all">الأقسام</a>
+      <span class="separator">/</span>
+      
+      <!-- Show Main Category -->
+      <a [routerLink]="categoryId.length > 1 ? '/category/' + categoryId.charAt(0) : null" 
+         [class.current]="!subCategoryName">
+        {{ categoryName }}
+      </a>
+      
+      <!-- Show Sub Category if it exists -->
+      <ng-container *ngIf="subCategoryName">
+        <span class="separator">/</span>
+        <span class="current">{{ subCategoryName }}</span>
+      </ng-container>
+    </nav>
+
+    <!-- Mobile Filter Trigger Base (Only lg-down) -->
+    <div class="mobile-filter-bar">
+      <button class="btn-filter-mobile" (click)="toggleMobileFilter()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+          <path
+            d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z" />
+        </svg>
+        تصفية النتائج
+      </button>
+    </div>
+
+    <div class="page-layout">
+
+      <!-- Right Sidebar (Filters Engine) -->
+      <aside class="sidebar-filters" [class.mobile-open]="isMobileFilterOpen">
+
+        <!-- Mobile Bottom Sheet Header -->
+        <div class="mobile-filter-header">
+          <h3>تصفية البحث</h3>
+          <button class="close-modal-custom" (click)="toggleMobileFilter()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+            </svg>
           </button>
         </div>
-      </div>
-    </section>
-  
-    <!-- ADS RESULTS -->
-    <section class="ads-results-section">
-      <div class="container">
-        <div class="results-header">
-          <h3>{{ 'cat.results' | translate }} ({{ filteredAds.length }})</h3>
+
+        <form [formGroup]="filterForm" class="filter-card border-card">
+          <h3 class="filter-header-title">فلاتر البحث</h3>
+
+          <!-- Location Static Filter -->
+          <div class="filter-group">
+            <label class="filter-label">المدينة</label>
+            <select formControlName="city" class="custom-input custom-select">
+              <option value="">جميع المدن</option>
+              <option value="الرياض">الرياض</option>
+              <option value="جدة">جدة</option>
+              <option value="الدمام">الدمام</option>
+              <option value="مكة">مكة</option>
+            </select>
+          </div>
+
+          <!-- Price Range Static Filter -->
+          <div class="filter-group">
+            <label class="filter-label">النطاق السعري (ر.س)</label>
+            <div class="price-row">
+              <input type="number" formControlName="minPrice" placeholder="من" class="custom-input" />
+              <span>-</span>
+              <input type="number" formControlName="maxPrice" placeholder="إلى" class="custom-input" />
+            </div>
+          </div>
+
+          <hr class="filter-divider" *ngIf="dynamicFilterFields.length > 0" />
+
+          <!-- Dynamic Filters Engine -->
+          <div formGroupName="dynamicProps" *ngIf="dynamicFilterFields.length > 0">
+            <div class="filter-group" *ngFor="let field of dynamicFilterFields">
+              <label class="filter-label">{{ field.label }}</label>
+
+              <ng-container [ngSwitch]="field.type">
+                <!-- Select Control -->
+                <select *ngSwitchCase="'select'" [formControlName]="field.key" class="custom-input custom-select">
+                  <option value="">الكل</option>
+                  <option *ngFor="let opt of field.options" [value]="opt">{{ opt }}</option>
+                </select>
+                <!-- Number Control -->
+                <input *ngSwitchCase="'number'" type="number" [formControlName]="field.key"
+                  [placeholder]="field.placeholder" class="custom-input" />
+                <!-- Radio Control Group -->
+                <div *ngSwitchCase="'radio'" class="radio-group-flex">
+                  <label class="radio-label" *ngFor="let opt of field.options">
+                    <input type="radio" [formControlName]="field.key" [value]="opt" />
+                    <span class="custom-radio"></span> {{ opt }}
+                  </label>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+
+          <!-- Apply & Reset Actions -->
+          <div class="filter-actions">
+            <!-- CTA Button explicitly Fiery Orange -->
+            <button type="button" class="btn-apply-filters call-to-action" (click)="applyFilters()">تطبيق
+              الفلاتر</button>
+            <button type="button" class="btn-reset-filters" (click)="resetFilters()">إعادة ضبط</button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Overlay for Mobile Modal -->
+      <div class="modal-backdrop" *ngIf="isMobileFilterOpen" (click)="toggleMobileFilter()"></div>
+
+      <!-- Main Results Display Area -->
+      <main class="results-area">
+
+        <!-- Results Top Bar -->
+        <div class="results-topbar border-card">
+          <div class="results-count">
+            نتائج البحث: <strong>{{ displayedAds.length }}</strong> إعلان مطابق
+          </div>
+          <div class="sort-controls">
+            <label>ترتيب حسب:</label>
+            <select class="custom-input sort-select" (change)="onSortChange($event)" [value]="sortOption">
+              <option value="newest">الأحدث وصولاً</option>
+              <option value="lowestPrice">الأقل سعراً</option>
+              <option value="highestPrice">الأعلى سعراً</option>
+            </select>
+          </div>
         </div>
-  
-        <div class="ads-grid" *ngIf="filteredAds.length > 0; else noResults">
-          <div *ngFor="let ad of filteredAds" class="ad-card" (click)="openAdDetails(ad)">
-            <div class="card-img-wrap">
-                <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
-                <span class="city-tag">{{ ad.city }}</span>
-                <span class="category-tag">{{ getCategoryName(ad.category) }}</span>
-                <button class="fav-btn" [class.is-fav]="ad.isFavorite" (click)="toggleFavorite(ad, $event)">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>
-                </button>
+
+        <!-- Populated Ads Grid 3x3 -->
+        <div class="ads-grid" *ngIf="paginatedAds.length > 0; else emptyState">
+          <div class="ad-card" *ngFor="let ad of paginatedAds">
+            <div class="img-wrapper">
+              <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
+              <span class="city-tag">{{ ad.city }}</span>
+              <div class="views-tag">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
+                  <path
+                    d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                </svg>
+                {{ ad.viewsCount }}
+              </div>
+              <button class="fav-btn" [class.is-fav]="ad.isFavorite" (click)="toggleFavorite(ad, $event)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path
+                    d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
+                </svg>
+              </button>
             </div>
             <div class="card-body">
-                <h4 class="ad-title">{{ ad.title }}</h4>
-                <div class="ad-price">
-                    {{ formatPrice(ad.price) }}
-                    <small *ngIf="ad.price > 0"> {{ 'ad.currency' | translate }}</small>
-                </div>
-                <div class="ad-meta">
-                    <span class="meta-publisher">{{ ad.publisherName }}</span>
-                    <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-                        {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
-                    </span>
-                </div>
-                <span class="ad-time">{{ ad.timeAgo }}</span>
+              <h4 class="ad-title">{{ ad.title }}</h4>
+              <div class="ad-price">
+                {{ ad.price | number }} <small>ر.س</small>
+                <span class="negotiable-tag" *ngIf="ad.negotiable">قابل للتفاوض</span>
+              </div>
+              <div class="ad-meta">
+                <span class="meta-publisher">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                    viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                    <path d="M0 14s1-4 8-4 8 4 8 4H0z" />
+                  </svg>
+                  {{ ad.publisherName }}
+                </span>
+                <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
+                  {{ ad.publisherType === 'establishment' ? 'مؤسسة' : 'فرد' }}
+                </span>
+              </div>
+              <span class="ad-time">{{ ad.timeAgo }}</span>
             </div>
           </div>
         </div>
-  
-        <ng-template #noResults>
-          <div class="empty-state">
-            <div class="empty-icon">📂</div>
-            <h3>{{ 'cat.no_results' | translate }}</h3>
-            <p>{{ 'cat.no_results_desc' | translate }}</p>
-            <button class="clear-btn" (click)="clearFilters()">{{ 'cat.clear_filters' | translate }}</button>
+
+        <!-- Minimal Pagination Blocks -->
+        <div class="pagination-controls" *ngIf="totalPages > 1">
+          <button class="page-btn" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">السابق</button>
+          <span class="page-info">صفحة <strong>{{ currentPage }}</strong> من <strong>{{ totalPages }}</strong></span>
+          <button class="page-btn" (click)="changePage(currentPage + 1)"
+            [disabled]="currentPage === totalPages">التالي</button>
+        </div>
+
+        <!-- 404 Empty State (No Ad matches) -->
+        <ng-template #emptyState>
+          <div class="empty-state border-card">
+            <div class="empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" viewBox="0 0 16 16">
+                <path
+                  d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" />
+                <path
+                  d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+              </svg>
+            </div>
+            <h3>لا توجد أي نتائج مطابقة</h3>
+            <p>حاول تعديل الفلاتر الجانبية أو مسحها لعرض نطاق أوسع للمنتجات</p>
+            <button class="btn-reset-filters mt-3" (click)="resetFilters()"
+              style="width: auto; padding: 10px 40px; margin-top: 15px;">إنعاش جميع الفلاتر</button>
           </div>
         </ng-template>
-      </div>
-    </section>
-  
-    <app-footer></app-footer>
+
+      </main>
+    </div>
   </div>
+</div>
+
+<app-footer></app-footer>

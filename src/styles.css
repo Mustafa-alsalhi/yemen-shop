@@ -5,10 +5,8 @@
    ══════════════════════════════════════════════════════════════════════ */
 :root {
   /* Brand Palette (60-30-10 Rule) */
-  --brand-dark-teal: #1E3A8A;
-  /* 30% Primary - Deep Navy Blue (Replaced Dark Teal) */
-  --brand-water-green: #3B82F6;
-  /* Soft complement - Sky Blue (Replaced Water Green) */
+  --brand-dark-teal: #1E3A8A; /* 30% Primary - Deep Navy Blue (Light Mode Brand) */
+  --brand-water-green: #3B82F6; /* Soft complement - Sky Blue (Light Mode Brand) */
   --brand-fiery-orange: rgb(240, 141, 61);
   /* 10% Accent - Your Beautiful Orange! */
   --brand-warn: #ef4444;
@@ -90,12 +88,9 @@
   --text-main: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --text-heading: #f8fafc;
-  /* Pure White in Dark Mode */
+  --brand-dark-teal: #3b82f6; /* Restored beautiful blue for prominent accents */
+  --brand-water-green: #60a5fa; /* Restored light blue for accents */
 
-  --brand-dark-teal: #3b82f6;
-  /* Lighter vivid blue for buttons in dark mode so it pops out */
-  --brand-water-green: #60a5fa;
 
   --border-color: #334155;
   --border-light: #334155;
@@ -141,12 +136,10 @@ body {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -162,7 +155,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--brand-dark-teal);
+  color: var(--text-heading);
   line-height: 1.3;
   margin-bottom: 0.5rem;
 }
@@ -394,4 +387,94 @@ button {
 
 .table tbody tr:last-child td {
   border-bottom: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   GLOBAL FLOATING ACTION BUTTON (FAB) FOR ADD AD
+   ══════════════════════════════════════════════════════════════════════ */
+.fab-add {
+  position: fixed !important;
+  bottom: 30px !important;
+  inset-inline-end: 30px !important;
+  background: linear-gradient(135deg, var(--brand-dark-teal), var(--brand-water-green)) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 0.9rem 1.6rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  font-family: 'Tajawal', sans-serif !important;
+  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.3) !important;
+  cursor: pointer !important;
+  z-index: 2147483647 !important;
+  /* Maximum z-index */
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease !important;
+  width: auto !important;
+  /* Prevent spanning the length of the page */
+  max-width: max-content !important;
+}
+
+.fab-add:hover {
+  transform: translateY(-5px) scale(1.05) !important;
+  box-shadow: 0 15px 35px rgba(25, 87, 175, 0.4) !important;
+}
+
+.fab-add svg {
+  transition: transform 0.3s ease !important;
+}
+
+.fab-add:hover svg {
+  transform: rotate(90deg) !important;
+}
+
+@media (max-width: 768px) {
+  .fab-add {
+    bottom: 20px !important;
+    inset-inline-end: 20px !important;
+    padding: 1rem !important;
+  }
+
+  .fab-add span {
+    display: none !important;
+  }
+}
+
+/* Explicit Language Fallbacks (Fail-Safes) */
+[dir="rtl"] .fab-add {
+  left: 30px !important;
+  right: auto !important;
+}
+
+[dir="ltr"] .fab-add {
+  right: 30px !important;
+  left: auto !important;
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .fab-add {
+    left: 20px !important;
+  }
+
+  [dir="ltr"] .fab-add {
+    right: 20px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   DARK MODE TEXT OVERRIDES (PROFESSIONAL AESTHETIC)
+   ══════════════════════════════════════════════════════════════════════ */
+.dark-mode .section-title,
+.dark-theme .section-title,
+.dark-mode h1, .dark-theme h1,
+.dark-mode h2, .dark-theme h2,
+.dark-mode h3, .dark-theme h3,
+.dark-mode h4, .dark-theme h4,
+.dark-mode h5, .dark-theme h5,
+.dark-mode h6, .dark-theme h6,
+.dark-mode .title, .dark-theme .title,
+.dark-mode .card-title, .dark-theme .card-title {
+    color: #f8fafc !important; /* Force pristine white exclusively for textual headings */
 }
