@@ -93,7 +93,7 @@ export class AddAd implements OnInit {
         this.previewImages.push({ url: e.target.result, name: file.name });
         this.adForm.get('images')?.setValue(this.previewImages.map(img => img.url));
         this.adForm.get('images')?.updateValueAndValidity();
-        
+
         loadedCount++;
         if (loadedCount === filesArray.length || this.previewImages.length >= 5) {
           await this.validateCategoryWithImages();
@@ -119,7 +119,6 @@ export class AddAd implements OnInit {
     }
 
     if (!this.model) {
-      // Model not loaded yet, reset error and let user proceed
       this.imageMismatchError = null;
       this.suggestedCategoryId = null;
       return;
@@ -141,8 +140,6 @@ export class AddAd implements OnInit {
           }
         });
       }
-
-      console.log('Detected objects in uploaded images:', Array.from(detectedClasses));
 
       if (detectedClasses.size > 0) {
         this.checkCategoryMismatch(selectedCategory, Array.from(detectedClasses));
@@ -269,23 +266,6 @@ export class AddAd implements OnInit {
       this.adForm.markAllAsTouched();
       return;
     }
-
-    const newAd = {
-      id: Date.now(),
-      title: this.adForm.value.title,
-      price: this.adForm.value.price,
-      city: this.adForm.value.city,
-      category: this.adForm.value.category,
-      images: this.previewImages.map(img => img.url),
-      activeImageIndex: 0,
-      publisherName: 'مستخدم جديد',
-      userType: 'personal',
-      viewsCount: 0,
-      isFollowing: false,
-      isFavorite: false,
-      timeAgo: 'الآن',
-      description: this.adForm.value.description,
-    };
 
     alert('🎉 تم نشر إعلانك بنجاح على منصة اليمن شوب!');
     this.adForm.reset();

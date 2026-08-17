@@ -119,7 +119,7 @@
             <div class="featured-grid">
                 <div *ngFor="let ad of featuredAds" class="ad-card featured-card" (click)="openAdDetails(ad)">
                     <!-- Featured Badge -->
-                    <div class="vip-ribbon">{{ 'home.vip_packages' | translate }}</div>
+                    <div class="vip-ribbon">{{ 'ad.featured' | translate }}</div>
 
                     <!-- Card Image -->
                     <div class="card-img-wrap">
@@ -149,7 +149,7 @@
                         <h4 class="ad-title">{{ ad.title }}</h4>
                         <div class="ad-price">
                             {{ formatPrice(ad.price) }}
-                            <small *ngIf="ad.price > 0"> {{ currentLang === 'ar' ? 'ر.ي' : 'YR' }}</small>
+                            <small *ngIf="ad.price > 0"> {{ 'ad.currency' | translate }}</small>
                             <span class="negotiable-tag" *ngIf="ad.negotiable">{{ 'ad.negotiable' | translate }}</span>
                         </div>
                         <div class="ad-meta">
@@ -162,7 +162,8 @@
                                 {{ ad.publisherName }}
                             </span>
                             <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
+                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') |
+                                translate }}
                             </span>
                         </div>
                         <span class="ad-time">{{ ad.timeAgo }}</span>
@@ -227,7 +228,8 @@
                                 {{ ad.publisherName }}
                             </span>
                             <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
+                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') |
+                                translate }}
                             </span>
                         </div>
                         <span class="ad-time">{{ ad.timeAgo }}</span>
@@ -252,9 +254,7 @@
                     </svg>
                     {{ 'home.recent_ads' | translate }}
                 </h3>
-                <a routerLink="/categories" class="view-all-btn">
-                    {{ 'home.view_all' | translate }} ❮
-                </a>
+                <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
             <div class="horizontal-scroll-track">
                 <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card" (click)="openAdDetails(ad)">
@@ -283,7 +283,7 @@
                         <h4 class="ad-title">{{ ad.title }}</h4>
                         <div class="ad-price">
                             {{ formatPrice(ad.price) }}
-                            <small *ngIf="ad.price > 0"> {{ currentLang === 'ar' ? 'ر.ي' : 'YR' }}</small>
+                            <small *ngIf="ad.price > 0"> {{ 'ad.currency' | translate }}</small>
                             <span class="negotiable-tag" *ngIf="ad.negotiable">{{ 'ad.negotiable' | translate }}</span>
                         </div>
                         <div class="ad-meta">
@@ -296,7 +296,8 @@
                                 {{ ad.publisherName }}
                             </span>
                             <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
-                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') | translate }}
+                                {{ (ad.publisherType === 'establishment' ? 'ad.entity_corp' : 'ad.entity_individual') |
+                                translate }}
                             </span>
                         </div>
                         <span class="ad-time">{{ ad.timeAgo }}</span>
@@ -321,16 +322,22 @@
                     </svg>
                     {{ 'home.vehicles' | translate }}
                 </h3>
-                <a routerLink="/category/all" [queryParams]="{category: 'vehicles'}" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
+                <a routerLink="/category/all" [queryParams]="{category: 'vehicles'}" class="view-all-btn">{{
+                    'home.view_all' | translate }}</a>
             </div>
 
             <!-- 🔥 Subcategory Pills (Vehicles) -->
             <div class="section-subcategories">
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'sales'}" class="sub-pill">{{ 'home.cars_sale' | translate }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'rent'}" class="sub-pill">{{ 'home.cars_rent' | translate }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'motorcycles'}" class="sub-pill">{{ 'home.motorcycles' | translate }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'parts'}" class="sub-pill">{{ 'home.parts' | translate }}</a>
-                <a routerLink="/category/vehicles" [queryParams]="{sub: 'trucks'}" class="sub-pill">{{ 'home.trucks' | translate }}</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'sales'}" class="sub-pill">{{ 'home.cars_sale' |
+                    translate }}</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'rent'}" class="sub-pill">{{ 'home.cars_rent' |
+                    translate }}</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'motorcycles'}" class="sub-pill">{{
+                    'home.motorcycles' | translate }}</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'parts'}" class="sub-pill">{{ 'home.parts' |
+                    translate }}</a>
+                <a routerLink="/category/vehicles" [queryParams]="{sub: 'trucks'}" class="sub-pill">{{ 'home.trucks' |
+                    translate }}</a>
             </div>
 
             <div class="horizontal-scroll-track">
@@ -393,16 +400,22 @@
                     </svg>
                     {{ 'home.electronics' | translate }}
                 </h3>
-                <a routerLink="/category/all" [queryParams]="{category: 'electronics'}" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
+                <a routerLink="/category/all" [queryParams]="{category: 'electronics'}" class="view-all-btn">{{
+                    'home.view_all' | translate }}</a>
             </div>
 
             <!-- 🔥 Subcategory Pills (Electronics) -->
             <div class="section-subcategories">
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'mobile'}" class="sub-pill">{{ 'home.smart_phones' | translate }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'tablet'}" class="sub-pill">{{ 'home.tablets' | translate }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'laptop'}" class="sub-pill">{{ 'home.laptops' | translate }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'accessories'}" class="sub-pill">{{ 'home.accessories' | translate }}</a>
-                <a routerLink="/category/electronics" [queryParams]="{sub: 'smartwatches'}" class="sub-pill">{{ 'home.smart_watches' | translate }}</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'mobile'}" class="sub-pill">{{
+                    'home.smart_phones' | translate }}</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'tablet'}" class="sub-pill">{{ 'home.tablets'
+                    | translate }}</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'laptop'}" class="sub-pill">{{ 'home.laptops'
+                    | translate }}</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'accessories'}" class="sub-pill">{{
+                    'home.accessories' | translate }}</a>
+                <a routerLink="/category/electronics" [queryParams]="{sub: 'smartwatches'}" class="sub-pill">{{
+                    'home.smart_watches' | translate }}</a>
             </div>
 
             <div class="horizontal-scroll-track">

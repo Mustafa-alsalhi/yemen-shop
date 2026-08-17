@@ -88,7 +88,6 @@ export const routes: Routes = [
   { path: 'chat', loadComponent: () => import('./features/public/chat/chat').then(c => c.Chat) },
   { path: 'favorites', loadComponent: () => import('./features/public/favorites/favorites').then(c => c.Favorites) },
   { path: 'notifications', loadComponent: () => import('./features/public/notifications/notifications').then(c => c.Notifications) },
-  
   // User Profile Routes (Public Dashboard)
   {
     path: 'profile',
