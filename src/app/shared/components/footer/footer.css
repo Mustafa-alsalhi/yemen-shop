@@ -1,14 +1,156 @@
 :host {
   display: block;
+  margin-top: 3rem; /* Add the margin here top push footer away from content */
 }
 
 .main-footer {
   background: #0F172A; 
   color: #CBD5E1;
-  margin-top: 3rem; 
+  margin-top: 0; 
   padding-top: 4rem;
   font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
   border-top: 4px solid var(--brand-dark-teal);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   APP DOWNLOAD BANNER (ABOVE FOOTER)
+   ══════════════════════════════════════════════════════════════════════ */
+.app-download-banner {
+  background-color: var(--brand-dark-teal); /* Use brand deep blue for a premium look */
+  color: #fff;
+  padding: 1.5rem 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.adb-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.adb-text h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  color: #fff;
+}
+
+.adb-text p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.adb-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.adb-stores {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.store-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.store-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.store-btn svg {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.store-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.store-info span {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.store-info strong {
+  font-size: 0.9rem;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.adb-qr {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.qr-box {
+  background: #fff;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-box svg {
+  width: 42px;
+  height: 42px;
+}
+
+.adb-qr span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive Banner */
+@media (max-width: 991px) {
+  .adb-container {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+  .adb-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .adb-qr {
+    border-inline-start: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-inline-start: 0;
+    padding-top: 1rem;
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .footer-container {

@@ -14,49 +14,6 @@
         <!-- Banner Slider (Standalone Component) -->
         <app-hero-slider></app-hero-slider>
 
-        <!-- ═══════════════════════════════════════════════════════════════════
-       STATS BAR SECTION
-       ═══════════════════════════════════════════════════════════════════ -->
-        <section class="stats-bar-section">
-            <div class="stats-container">
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">campaign</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>15,000+</h4>
-                        <p>إعلان نشط يومياً</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">storefront</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>850+</h4>
-                        <p>متجر ومعرض معتمد</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">verified_user</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>50,000+</h4>
-                        <p>مستخدم يثق بنا</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">bolt</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>شحن فوري</h4>
-                        <p>لكافة المحافظات</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- ═══════════════════════════════════════════════════════════════════
        NEARBY ADS BUTTON
@@ -91,11 +48,13 @@
                 <span class="banner-badge">مساحة إعلانية ممولة</span>
                 <div class="banner-content">
                     <div class="banner-logo">
-                        <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=100&fit=crop" alt="Ad Logo" />
+                        <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=100&fit=crop"
+                            alt="Ad Logo" />
                     </div>
                     <div class="banner-text">
                         <h4>يمن موبايل - باقات مزايا فورجي (4G) 🚀</h4>
-                        <p>اشترك الآن في أسرع إنترنت فورجي في اليمن واستمتع بباقات مرنة تناسب جميع احتياجاتك مع تغطية شاملة.</p>
+                        <p>اشترك الآن في أسرع إنترنت فورجي في اليمن واستمتع بباقات مرنة تناسب جميع احتياجاتك مع تغطية
+                            شاملة.</p>
                     </div>
                     <a href="https://yemenmobile.com.ye" target="_blank" class="banner-cta-btn">تفعيل الخدمة</a>
                 </div>
@@ -322,7 +281,8 @@
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
             <div class="horizontal-scroll-track">
-                <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card" [routerLink]="['/ad-details', ad.id]">
+                <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card"
+                    [routerLink]="['/ad-details', ad.id]">
                     <div class="card-img-wrap">
                         <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
                         <span class="city-tag">{{ ad.city }}</span>
@@ -532,6 +492,50 @@
        RECENT ADS GRID (Standalone Component)
        ═══════════════════════════════════════════════════════════════════ -->
     <app-recent-ads-grid></app-recent-ads-grid>
+    <!-- ═══════════════════════════════════════════════════════════════════
+       STATS BAR SECTION
+       ═══════════════════════════════════════════════════════════════════ -->
+    <section class="stats-bar-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">campaign</span>
+                </div>
+                <div class="stat-info">
+                    <h4>15,000+</h4>
+                    <p>إعلان نشط يومياً</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">storefront</span>
+                </div>
+                <div class="stat-info">
+                    <h4>850+</h4>
+                    <p>متجر ومعرض معتمد</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">verified_user</span>
+                </div>
+                <div class="stat-info">
+                    <h4>50,000+</h4>
+                    <p>مستخدم يثق بنا</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">bolt</span>
+                </div>
+                <div class="stat-info">
+                    <h4>شحن فوري</h4>
+                    <p>لكافة المحافظات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
 
 
     <!-- ═══════════════════════════════════════════════════════════════════

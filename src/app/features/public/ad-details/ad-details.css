@@ -2,6 +2,14 @@
 
 :host {
   display: block;
+  overflow: visible !important;
+}
+
+/* Force global header to NOT be fixed on this specific page */
+:host ::ng-deep app-header {
+  position: relative !important;
+  z-index: 1100 !important;
+  display: block !important;
 }
 
 /* Page Layout */
@@ -11,6 +19,8 @@
   color: var(--text-main);
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1; /* Keep under the header */
 }
 
 .page-container {

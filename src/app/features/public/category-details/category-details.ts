@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
@@ -46,8 +46,24 @@ export class CategoryDetails implements OnInit, OnDestroy {
 
   constructor(
     private route: ActivatedRoute,
-    private fb: FormBuilder
-  ) { }
+    private fb: FormBuilder,
+    private eRef: ElementRef
+  ) {}
+
+  activeDropdown: string | null = null;
+  isAllFiltersModalOpen: boolean = false;
+
+  toggleDropdown(dropdownName: string, event: Event) {
+    event.stopPropagation();
+    this.activeDropdown = this.activeDropdown === dropdownName ? null : dropdownName;
+  }
+
+  @HostListener('document:click', ['$event'])
+  clickout(event: Event) {
+    if (this.activeDropdown && !this.eRef.nativeElement.contains(event.target)) {
+      this.activeDropdown = null;
+    }
+  }
 
   ngOnInit(): void {
     this.initForm();
@@ -69,6 +85,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
 
   initForm() {
     this.filterForm = this.fb.group({
+      keyword: [''],
       city: [''],
       neighborhood: [''],
       minPrice: [null],
@@ -222,6 +239,10 @@ export class CategoryDetails implements OnInit, OnDestroy {
     let filtered = [...this.allAds];
 
     // Static Filters
+    if (filters.keyword) {
+      const kw = filters.keyword.toLowerCase();
+      filtered = filtered.filter(ad => ad.title.toLowerCase().includes(kw) || (ad.publisherName && ad.publisherName.toLowerCase().includes(kw)));
+    }
     if (filters.city) {
       filtered = filtered.filter(ad => ad.city.includes(filters.city));
     }
