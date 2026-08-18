@@ -21,131 +21,55 @@
     </div>
 
     <div class="sidebar-scroll">
-      <div class="nav-section-title" *ngIf="!isSidebarCollapsed">الرئيسية والمتابعة</div>
-      <nav class="sidebar-nav">
-        <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M2 3.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5zm2-2a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2 4a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5zm2 2a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">الرئيسية (Dashboard)</span>
-        </a>
+      <!-- Dynamic Menu Sections -->
+      <div class="menu-section" *ngFor="let section of menuSections">
+        <div class="nav-section-title" *ngIf="!isSidebarCollapsed">{{ section.title }}</div>
 
-        <div class="nav-section-title" *ngIf="!isSidebarCollapsed">الحسابات والمالية</div>
+        <nav class="sidebar-nav">
+          <ng-container *ngFor="let item of section.items">
 
-        <a routerLink="/admin/transactions" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.922-.923-2.074-1.892H4zm2.232-6.804c0-.784.553-1.4 1.403-1.523v3.13c-.88-.236-1.403-.787-1.403-1.607zm4.195 4.908c0 .894-.652 1.5-1.5 1.63v-3.23c1.07.288 1.5.88 1.5 1.601z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة الحوالات والسندات</span>
-        </a>
+            <!-- Simple Item (No Children) -->
+            <a *ngIf="!item.children"
+               [routerLink]="item.route"
+               routerLinkActive="active"
+               class="nav-item">
+              <span class="material-icons-round nav-icon">{{ item.icon }}</span>
+              <span class="nav-text" *ngIf="!isSidebarCollapsed">{{ item.label }}</span>
+              <span class="nav-badge" *ngIf="item.badge && !isSidebarCollapsed">{{ item.badge }}</span>
+            </a>
 
-        <div class="nav-section-title" *ngIf="!isSidebarCollapsed">الدعم والتواصل</div>
+            <!-- Expandable Item (Has Children) -->
+            <div *ngIf="item.children" class="nav-group">
+              <button class="nav-item nav-parent"
+                      [class.expanded]="isMenuExpanded(item.label)"
+                      (click)="toggleMenu(item.label)">
+                <span class="material-icons-round nav-icon">{{ item.icon }}</span>
+                <span class="nav-text" *ngIf="!isSidebarCollapsed">{{ item.label }}</span>
+                <span class="material-icons-round expand-arrow" *ngIf="!isSidebarCollapsed"
+                      [class.rotated]="isMenuExpanded(item.label)">expand_more</span>
+              </button>
 
-        <a routerLink="/admin/messages" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">صندوق الوارد</span>
-        </a>
+              <!-- Submenu -->
+              <div class="submenu-wrapper" [class.open]="isMenuExpanded(item.label)" *ngIf="!isSidebarCollapsed">
+                <a *ngFor="let child of item.children"
+                   [routerLink]="child.route"
+                   routerLinkActive="active"
+                   class="submenu-item">
+                  <span class="submenu-dot"></span>
+                  <span>{{ child.label }}</span>
+                </a>
+              </div>
+            </div>
 
-        <div class="nav-section-title" *ngIf="!isSidebarCollapsed">الإعلانات والتسويق</div>
-
-        <a routerLink="/admin/create-ad" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إضافة إعلان جديد</span>
-        </a>
-
-        <a routerLink="/admin/banners" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة البنرات (Banners)</span>
-        </a>
-
-        <a routerLink="/admin/special-offers" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A2.968 2.968 0 0 1 3 2.506V2.5zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43a.522.522 0 0 0 .023.07zM9 3h2.932a.56.56 0 0 0 .023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0V3zm6 4v7a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7h14zM8 7v8h6a.5.5 0 0 0 .5-.5V7H8zM2 7v7.5a.5.5 0 0 0 .5.5H7V7H2z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة العروض الخاصة</span>
-        </a>
-
-        <div class="nav-section-title" *ngIf="!isSidebarCollapsed">المنشآت التجارية</div>
-        
-        <a routerLink="/admin/create-business" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M10.428 1.151a.5.5 0 0 0-.765.016L6 5.51 3.328 3.125a.5.5 0 0 0-.66.012l-2 2a.5.5 0 0 0-.15.42C1 10.51 3.491 13 6 13c2.51 0 5-2.49 5.483-7.443a.5.5 0 0 0-.13-.42l-2.023-2.008A2.222 2.222 0 0 0 10.428 1.15zM2.85 4.67 4.5 3.18l2.235 2a.5.5 0 0 0 .546.108 8.017 8.017 0 0 1 2.378-.601l1.522-1.748 1.121 1.112A13.064 13.064 0 0 1 9.873 9.49 13.06 13.06 0 0 1 4.569 4.312l-1.72.358zm12.35 6.643a.5.5 0 0 1-.397.59l-.986.19a3.001 3.001 0 1 1-.532-1.92l.939-1.077a.5.5 0 0 1 .753.66l-.68 1.144L15.023 11a.5.5 0 0 1 .176.313z"/><path d="M14 14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h1v1H3v9h10v-5h1v5h-1z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">تأسيس منشأة تجارية</span>
-        </a>
-
-        <div class="nav-section-title" *ngIf="!isSidebarCollapsed">إدارة النظام الأساسية</div>
-
-        <a routerLink="/admin/currencies" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 9.511c.076.954.83 1.697 2.182 1.785V12h.6v-1.709c1.4-.098 2.218-.846 2.218-1.932 0-.987-.626-1.496-1.745-1.76l-.473-.112V5.57c.6.14.976.474 1.05.908l1.043-.228c-.144-.897-.936-1.545-2.093-1.64V3h-.6v1.733c-1.37.106-2.18.812-2.18 1.83 0 .963.636 1.442 1.69 1.707l.551.134v2.793c-.6-.14-.997-.487-1.071-.914l-1.043.228zM8.52 7.039v-2.61c.85.12 1.341.527 1.341 1.157 0 .54-.42.92-1.341 1.453zm-1.04 4.54v-2.607c-.89.12-1.408.536-1.408 1.168 0 .58.46.99 1.408 1.438z"/><path d="M14 3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12zM2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة العملات</span>
-        </a>
-
-        <a routerLink="/admin/lookups" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5v-11zM2.5 2a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5h-11z"/><path d="M4.5 5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm0 3a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm0 3a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">البيانات الأساسية</span>
-        </a>
-
-        <a routerLink="/admin/policies" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 1.5v-1l3 3h-3zm-4.5 4a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">الصفحات والسياسات</span>
-        </a>
-
-        <a routerLink="/admin/faqs" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">الأسئلة الشائعة</span>
-        </a>
-
-        <a routerLink="/admin/users" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة المستخدمين</span>
-        </a>
-
-        <a routerLink="/admin/categories" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة التصنيفات</span>
-        </a>
-
-        <a routerLink="/admin/stores" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-1.083A2.375 2.375 0 0 1 0 5.625V5.37c0-.38.144-.746.402-1.02L2.97 1.35zm3.01 4.733a1.375 1.375 0 0 0 2.04 0l.48-.553.48.553a1.375 1.375 0 0 0 2.04 0l.48-.553.48.553a1.375 1.375 0 0 0 2.36-.908V5.37l-2.608-3.044H3.731L1.123 5.37v.255a1.375 1.375 0 0 0 2.36.908l.48-.553.48.553z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة المنشآت</span>
-        </a>
-
-        <a routerLink="/admin/packages" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/><path d="M12.354 8.354a.5.5 0 0 0-.708-.708L7.5 11.793l-1.646-1.647a.5.5 0 1 0-.708.708l2 2a.5.5 0 0 0 .708 0l4.5-4.5z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">الباقات والاشتراكات</span>
-        </a>
-
-        <a routerLink="/admin/ads" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M12.5 15a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5zM10 8a.5.5 0 0 1-.5.5H3.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L3.707 7.5H9.5a.5.5 0 0 1 .5.5z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">الإعلانات والخدمات</span>
-          <span class="nav-badge" *ngIf="!isSidebarCollapsed">جديد</span>
-        </a>
-
-        <a routerLink="/admin/reports" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة البلاغات</span>
-        </a>
-
-        <a routerLink="/admin/report-reasons" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 9.567c.75-.48 2.05-.63 3.486-.334.825.171 1.636.567 2.51 1.092.836.503 1.678.9 2.532 1.079.917.191 1.942.067 2.923-.466.974-.528 1.93-1.42 1.93-2.457 0-.306-.015-.658-.083-1.04C14.07 9.539 12.984 10 12 10c-1.393 0-2.652-.397-3.607-1-.622-.394-1.252-.87-1.89-1.261C5.698 7.24 4.887 6.844 4.062 6.673c-1.442-.3-2.748-.15-3.513.334A6.02 6.02 0 0 0 1 9.567zm12.593-2.316a5.55 5.55 0 0 0 .393-.197c1.373-.771 2.014-2.146 2.014-3.554 0-1.037-.477-2.022-1.272-2.82A4.982 4.982 0 0 0 11.026.06c-1.12-.352-2.38-.28-3.535.154-.515.228-1.02.493-1.503.774-.298-.445-.633-.873-.973-1.277L4.793.06a.5.5 0 0 0-.707.708l3.666 3.666-.363.363L.364 8.71l-.101-.137a.5.5 0 0 0-.792.616l14 14a.5.5 0 1 0 .708-.708l-6.85-6.85 1.76-1.76a4.57 4.57 0 0 0 4.504-7.519zm-3.376 4.34a7.99 7.99 0 0 1-1.365-1.116L12.5 6.793 11 8.293zM10.157 5.253a.5.5 0 0 1-.707-.707l1-1a.5.5 0 0 1 .707.707l-1 1z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">أسباب التبليغ</span>
-        </a>
-
-        <a routerLink="/admin/ratings" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة التقييمات</span>
-        </a>
-
-        <div class="nav-section-title" *ngIf="!isSidebarCollapsed">السجلات المتقدمة</div>
-
-        <a routerLink="/admin/broadcast" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">إدارة الإشعارات</span>
-        </a>
-
-        <a routerLink="/admin/logs" routerLinkActive="active" class="nav-item">
-          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-1.148-1.148a.5.5 0 0 1 .708-.707l.747.748 1.144-1.91a.5.5 0 1 1 .858.514zM8.186 1.513a.5.5 0 0 1 .628.005l5.5 4.5A.5.5 0 0 1 14 6.4v3.52a4.5 4.5 0 0 0-2-.99V6.763l-4-3.272-4 3.272v6.474l3.5 2.863V15.9l-3.814-3.12A.5.5 0 0 1 2 12.4V6.4a.5.5 0 0 1 .186-.382l5.5-4.5z"/></svg>
-          <span class="nav-text" *ngIf="!isSidebarCollapsed">سجل النشاطات</span>
-        </a>
-
-      </nav>
+          </ng-container>
+        </nav>
+      </div>
     </div>
+
+    <!-- Sidebar Footer -->
     <div class="sidebar-footer">
       <a routerLink="/admin/settings" routerLinkActive="active" class="nav-item">
-        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"/></svg>
+        <span class="material-icons-round nav-icon">settings</span>
         <span class="nav-text" *ngIf="!isSidebarCollapsed">إعدادات النظام</span>
       </a>
     </div>
@@ -162,13 +86,57 @@
           </svg>
         </button>
 
-        <div class="search-bar d-none d-md-flex">
-          <span class="search-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
-            </svg>
-          </span>
-          <input type="text" placeholder="ابحث في لوحة التحكم..." />
+        <a routerLink="/" class="btn-return-website d-none d-md-flex">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+            <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+          </svg>
+          العودة للموقع
+        </a>
+
+        <div class="search-container d-none d-md-block relative" [class.active]="isSearchActive">
+          <div class="search-bar" (click)="openSearch()">
+            <span class="search-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+              </svg>
+            </span>
+            <input type="text" id="global-search-input" placeholder="ابحث في لوحة التحكم..." [value]="searchQuery" (input)="onSearchInput($event)" (focus)="openSearch()" autocomplete="off" />
+            <button class="clear-search-btn" *ngIf="searchQuery" (click)="closeSearch()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+            </button>
+          </div>
+
+          <!-- Search Dropdown Palette -->
+          <div class="search-dropdown fade-in" *ngIf="isSearchActive">
+            <div class="search-empty" *ngIf="!searchQuery">
+              <span class="material-icons-round empty-icon">manage_search</span>
+              <p>ابدأ الكتابة للبحث عن المستخدمين، الإعلانات، الإعدادات...</p>
+            </div>
+            
+            <div class="search-results-list" *ngIf="searchQuery">
+              <div class="result-group">
+                <span class="group-title">الإعلانات المطابقة</span>
+                <a routerLink="/admin/ads" class="result-item" (click)="closeSearch()">
+                  <div class="r-icon ads"><span class="material-icons-round">campaign</span></div>
+                  <div class="r-details">
+                    <span class="r-title">إعلانات السيارات ({{ searchQuery }})</span>
+                    <span class="r-path">الإعلانات التسويقية > جميع الإعلانات</span>
+                  </div>
+                </a>
+              </div>
+              <div class="result-group">
+                <span class="group-title">المستخدمين والمنشآت</span>
+                <a routerLink="/admin/users" class="result-item" (click)="closeSearch()">
+                  <div class="r-icon user"><span class="material-icons-round">person</span></div>
+                  <div class="r-details">
+                    <span class="r-title">بحث عن مستخدم " {{ searchQuery }} "</span>
+                    <span class="r-path">المستخدمين والتقييم > جميع المستخدمين</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
