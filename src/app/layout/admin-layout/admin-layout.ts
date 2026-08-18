@@ -27,6 +27,8 @@ export class AdminLayout {
   isMobileSidebarOpen = false;
   isProfileDropdownOpen = false;
   isNotificationsOpen = false;
+  isSearchActive = false;
+  searchQuery = '';
   expandedMenus: { [key: string]: boolean } = {};
 
   userName = 'أحمد المدير';
@@ -174,6 +176,36 @@ export class AdminLayout {
     if (this.isNotificationsOpen) this.isProfileDropdownOpen = false;
   }
 
+  @HostListener('window:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    // Ctrl + K or Cmd + K to open search
+    if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
+      event.preventDefault();
+      this.openSearch();
+    }
+    // Escape to close search
+    if (event.key === 'Escape' && this.isSearchActive) {
+      this.closeSearch();
+    }
+  }
+
+  openSearch() {
+    this.isSearchActive = true;
+    setTimeout(() => {
+      const searchInput = document.getElementById('global-search-input');
+      if (searchInput) searchInput.focus();
+    }, 50);
+  }
+
+  closeSearch() {
+    this.isSearchActive = false;
+    this.searchQuery = '';
+  }
+
+  onSearchInput(event: Event) {
+    this.searchQuery = (event.target as HTMLInputElement).value;
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
@@ -182,6 +214,12 @@ export class AdminLayout {
     }
     if (!target.closest('.notifications-wrapper')) {
       this.isNotificationsOpen = false;
+    }
+    if (!target.closest('.search-container') && !target.closest('.toggle-search-btn')) {
+       // Close search drop later if needed. But we might keep it active until Escape or explicit close.
+       if (this.isSearchActive && !this.searchQuery) {
+         this.closeSearch();
+       }
     }
   }
 

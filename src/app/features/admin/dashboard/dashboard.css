@@ -50,9 +50,10 @@
 /* KPI Cards */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
+  width: 100%;
 }
 
 .stat-card {
@@ -76,6 +77,43 @@
 .financial-card .stat-value {
   font-family: monospace, system-ui;
   letter-spacing: -0.5px;
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+/* Compact rules for Laptops */
+@media (min-width: 992px) {
+  .financial-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  
+  .financial-card {
+    padding: 1.25rem;
+    gap: 1rem;
+    border-radius: 16px;
+  }
+
+  .financial-card .stat-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .financial-card .stat-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .financial-card .stat-value {
+    font-size: 1.4rem;
+  }
+
+  .financial-card .stat-label {
+    font-size: 0.85rem;
+  }
 }
 
 .btn-primary-bold:hover {
@@ -106,7 +144,7 @@
 
 .stat-value {
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.7rem;
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
   font-weight: 800;
   color: #0f172a;
   line-height: 1.2;
@@ -118,6 +156,9 @@
   color: #64748b;
   font-weight: 600;
   margin-bottom: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Global Card Styling */
