@@ -8,13 +8,13 @@
       <span class="separator">/</span>
       <a routerLink="/category/all">الأقسام</a>
       <span class="separator">/</span>
-      
+
       <!-- Show Main Category -->
-      <a [routerLink]="categoryId.length > 1 ? '/category/' + categoryId.charAt(0) : null" 
-         [class.current]="!subCategoryName">
+      <a [routerLink]="categoryId.length > 1 ? '/category/' + categoryId.charAt(0) : null"
+        [class.current]="!subCategoryName">
         {{ categoryName }}
       </a>
-      
+
       <!-- Show Sub Category if it exists -->
       <ng-container *ngIf="subCategoryName">
         <span class="separator">/</span>

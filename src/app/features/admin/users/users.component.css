@@ -91,8 +91,8 @@
 
 .search-box:focus-within {
   background: #fff;
-  border-color: #14b8a6;
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+  border-color: #0F427E;
+  box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1);
 }
 
 .search-icon {
@@ -273,7 +273,7 @@
   transition: all 0.2s;
 }
 
-.btn-edit { color: #14b8a6; }
+.btn-edit { color: #0F427E; }
 .btn-edit:hover { background: #f0fdfa; }
 
 .btn-toggle { color: #f59e0b; }

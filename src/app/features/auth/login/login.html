@@ -1,160 +1,137 @@
-<div class="auth-page-container">
-  <div class="auth-card">
-    
-    <!-- Left Side Banner (Matching reference image with 3D floating spheres) -->
-    <div class="auth-banner">
-      <!-- 3D Gradient Spheres -->
-      <div class="sphere sphere-1"></div>
-      <div class="sphere sphere-2"></div>
-      <div class="sphere sphere-3"></div>
-
-      <div class="banner-content">
-        <div class="banner-brand">
-          <span class="brand-name">yemen shop</span>
-          <span class="brand-badge">سابقاً 🛍️</span>
-        </div>
-        <h1 class="welcome-title">WELCOME</h1>
-        <h2 class="headline-name">منصتك الأولى للتسوق والتجارة</h2>
-        <p class="banner-description">
-          مرحباً بك في يمن شوب! سجل دخولك الآن لإدارة حسابك، تصفح المنتجات والإعلانات، والتواصل المباشر مع التجار والمشترين.
-        </p>
+<div class="modern-auth-container">
+  <!-- Brand Side (Left/Right depending on RTL) -->
+  <div class="auth-brand-side">
+    <div class="brand-overlay"></div>
+    <div class="brand-content">
+      <div class="logo-wrapper">
+        <span class="logo-icon">🛍️</span>
+        <h1 class="logo-text">يمن شوب</h1>
+      </div>
+      <h2 class="brand-headline">بوابتك الذكية للتجارة</h2>
+      <p class="brand-description">
+        مرحباً بك في يمن شوب، المنصة الأولى التي تجمع المشترين والبائعين في بيئة آمنة، سريعة، وموثوقة لتبادل المنتجات والخدمات.
+      </p>
+      
+      <!-- Premium Glass Cards Decoration -->
+      <div class="glass-card-deco deco-1">
+        <div class="deco-icon">🔒</div>
+        <div class="deco-text">تسجيل دخول آمن ومشفّر</div>
+      </div>
+      <div class="glass-card-deco deco-2">
+        <div class="deco-icon">⚡</div>
+        <div class="deco-text">وصول سريع لآلاف الإعلانات</div>
       </div>
     </div>
+  </div>
 
-    <!-- Right Side Form (Clean white form section) -->
-    <div class="auth-form-side">
-      
-      <!-- Modal Close Button -->
-      <button type="button" class="modal-close-btn" routerLink="/home" title="إغلاق">✕</button>
-
-      <!-- Form Header -->
+  <!-- Form Side -->
+  <div class="auth-form-side">
+    <div class="form-wrapper">
       <div class="form-header">
-        <h2 class="form-title">Sign in</h2>
-        <p class="form-subtitle">أدخل بيانات حسابك لتسجيل الدخول</p>
+        <h2 class="welcome-back">مرحباً بعودتك 👋</h2>
+        <p class="subtitle">سجل دخولك للمتابعة إلى حسابك</p>
       </div>
 
-      <!-- Quick Admin Testing Bar -->
-      <div class="admin-quick-bar">
-        <span class="quick-title">⚡ حسابات الأدمن:</span>
-        <div class="quick-btns">
-          <button type="button" class="btn-quick-admin" (click)="fillAdminAccount(1)">أدمن 1</button>
-          <button type="button" class="btn-quick-admin" (click)="fillAdminAccount(2)">أدمن 2</button>
-          <button type="button" class="btn-quick-admin" (click)="fillAdminAccount(3)">أدمن 3</button>
+      <!-- Quick Tester Access -->
+      <div class="tester-quick-access">
+        <span class="tester-label">حسابات تجريبية:</span>
+        <div class="tester-badges">
+          <button type="button" class="tester-badge" (click)="fillAdminAccount(1)">أدمن 1</button>
+          <button type="button" class="tester-badge" (click)="fillAdminAccount(2)">أدمن 2</button>
         </div>
       </div>
 
-      <!-- Account Role Selector -->
-      <div class="role-selector">
-        <button 
-          type="button" 
-          class="role-tab" 
-          [class.active]="selectedRole === 'user'" 
-          (click)="selectRole('user')">
-          <span class="icon">👤</span>
-          <span>مستخدم عادي</span>
+      <!-- Account Type Toggle -->
+      <div class="account-type-toggle">
+        <button type="button" class="toggle-btn" [class.active]="selectedRole === 'user'" (click)="selectRole('user')">
+          <i class="icon">👤</i> فرد / مستخدم
         </button>
-        <button 
-          type="button" 
-          class="role-tab" 
-          [class.active]="selectedRole === 'business'" 
-          (click)="selectRole('business')">
-          <span class="icon">🏢</span>
-          <span>منشأة تجارية</span>
+        <button type="button" class="toggle-btn" [class.active]="selectedRole === 'business'" (click)="selectRole('business')">
+          <i class="icon">🏢</i> منشأة تجارية
         </button>
       </div>
 
       <!-- Error Alert -->
-      <div *ngIf="errorMessage" class="error-alert">
-        <span>⚠️ {{ errorMessage }}</span>
+      <div class="alert-box error" *ngIf="errorMessage">
+        <i class="alert-icon">⚠️</i>
+        <span class="alert-text">{{ errorMessage }}</span>
       </div>
 
-      <!-- Form -->
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="premium-form">
         
-        <!-- Email Input -->
-        <div class="form-field">
-          <div class="input-wrapper" [class.is-invalid]="isFieldInvalid('email')">
-            <span class="field-icon">👤</span>
-            <input 
-              type="email" 
-              id="email" 
-              formControlName="email" 
-              placeholder="اسم المستخدم أو البريد الإلكتروني"
-            />
+        <!-- Email -->
+        <div class="input-group" [class.has-error]="isFieldInvalid('email')">
+          <label for="email">البريد الإلكتروني</label>
+          <div class="input-with-icon">
+            <span class="icon">✉️</span>
+            <input type="email" id="email" formControlName="email" placeholder="example@domain.com" autocomplete="email">
           </div>
-          <div *ngIf="isFieldInvalid('email')" class="field-error">
-            <span *ngIf="loginForm.get('email')?.errors?.['required']">البريد الإلكتروني مطلوب.</span>
-            <span *ngIf="loginForm.get('email')?.errors?.['email']">يرجى إدخال بريد إلكتروني صحيح.</span>
-          </div>
+          <span class="error-msg" *ngIf="isFieldInvalid('email')">
+            <ng-container *ngIf="loginForm.get('email')?.errors?.['required']">مطلوب إدخال البريد الإلكتروني.</ng-container>
+            <ng-container *ngIf="loginForm.get('email')?.errors?.['email']">البريد غير صالح.</ng-container>
+          </span>
         </div>
 
-        <!-- Password Input -->
-        <div class="form-field">
-          <div class="input-wrapper" [class.is-invalid]="isFieldInvalid('password')">
-            <span class="field-icon">🔒</span>
-            <input 
-              [type]="showPassword ? 'text' : 'password'" 
-              id="password" 
-              formControlName="password" 
-              placeholder="كلمة المرور"
-            />
-            <button 
-              type="button" 
-              class="show-pwd-btn" 
-              (click)="togglePasswordVisibility()">
-              {{ showPassword ? 'HIDE' : 'SHOW' }}
+        <!-- Password -->
+        <div class="input-group" [class.has-error]="isFieldInvalid('password')">
+          <label for="password">كلمة المرور</label>
+          <div class="input-with-icon">
+            <span class="icon">🔒</span>
+            <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="pwd-toggle" (click)="togglePasswordVisibility()">
+              {{ showPassword ? 'إخفاء' : 'عرض' }}
             </button>
           </div>
-          <div *ngIf="isFieldInvalid('password')" class="field-error">
-            <span *ngIf="loginForm.get('password')?.errors?.['required']">كلمة المرور مطلوبة.</span>
-            <span *ngIf="loginForm.get('password')?.errors?.['minlength']">كلمة المرور لا تقل عن 6 أحرف.</span>
-          </div>
+          <span class="error-msg" *ngIf="isFieldInvalid('password')">
+            <ng-container *ngIf="loginForm.get('password')?.errors?.['required']">كلمة المرور مطلوبة.</ng-container>
+            <ng-container *ngIf="loginForm.get('password')?.errors?.['minlength']">يجب ألا تقل عن 6 أحرف.</ng-container>
+          </span>
         </div>
 
-        <!-- Options: Remember Me & Forgot Password -->
-        <div class="form-options">
-          <label class="remember-label">
-            <input type="checkbox" formControlName="rememberMe" />
+        <!-- Options -->
+        <div class="form-actions-row">
+          <label class="custom-checkbox">
+            <input type="checkbox" formControlName="rememberMe">
             <span class="checkmark"></span>
-            <span>تذكرني</span>
+            <span class="label-text">تذكرني</span>
           </label>
-          <a routerLink="/forgot-password" class="forgot-pwd-link">نسيت كلمة المرور؟</a>
+          <a routerLink="/forgot-password" class="forgot-link">نسيت كلمة المرور؟</a>
         </div>
 
-        <!-- Main Submit Button -->
-        <button type="submit" class="btn-primary-submit" [disabled]="isLoading">
-          <span *ngIf="!isLoading">Sing in</span>
-          <span *ngIf="isLoading">جاري التحقق... ⏳</span>
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" [disabled]="isLoading">
+          <span *ngIf="!isLoading">تسجيل الدخول</span>
+          <div *ngIf="isLoading" class="loader-spinner"></div>
         </button>
 
-        <!-- Divider -->
-        <div class="form-divider">
-          <span>or</span>
+        <!-- Magic Link -->
+        <button type="button" class="magic-link-btn" (click)="sendMagicLink()" [disabled]="isLoading">
+          ✨ إرسال رابط تسجيل دخول سحري
+        </button>
+
+        <div class="divider">
+          <span>أو الدخول بواسطة</span>
         </div>
 
-        <!-- Social / Alternative Sign In Button -->
-        <button type="button" class="btn-social-outline" (click)="onGoogleSignIn()" [disabled]="isLoading">
-          <svg class="google-icon" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.15C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.61H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.39l3.99-3.15z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.61l3.99 3.15c.95-2.85 3.6-4.96 6.72-4.96z"/>
-          </svg>
-          <span>Sing in with other</span>
-        </button>
+        <!-- Social Login Grid -->
+        <div class="social-login-grid">
+          <button type="button" class="social-btn google-btn" (click)="onGoogleSignIn()" [disabled]="isLoading">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="social-logo">
+            <span>جوجل</span>
+          </button>
+          
+          <button type="button" class="social-btn apple-btn" (click)="onAppleSignIn()" [disabled]="isLoading">
+            <img src="https://www.svgrepo.com/show/511330/apple-173.svg" alt="Apple" class="social-logo apple-logo">
+            <span>Apple</span>
+          </button>
+        </div>
 
       </form>
 
-      <!-- Footer Link -->
-      <div class="form-footer">
-        <span>ليس لديك حساب؟ </span>
-        <a routerLink="/register" class="signup-link">إنشاء حساب</a>
-      </div>
+      <p class="register-prompt">
+        ليس لديك حساب؟ <a routerLink="/register">سجل الآن مجاناً</a>
+      </p>
 
     </div>
-
-    <!-- Decorative Bottom Corner Sphere (matching image) -->
-    <div class="corner-sphere"></div>
-
   </div>
 </div>

@@ -44,7 +44,7 @@
   border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.6rem 1rem;
   flex: 1; min-width: 250px; transition: all 0.2s;
 }
-.search-box:focus-within { background: #fff; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+.search-box:focus-within { background: #fff; border-color: #0F427E; box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1); }
 .search-icon { color: #94a3b8; margin-left: 0.75rem; }
 .search-box input { border: none; background: transparent; width: 100%; outline: none; font-family: inherit; font-size: 0.95rem; color: #1e293b; }
 
@@ -54,7 +54,7 @@
   background-color: #f8fafc; font-family: inherit; font-size: 0.9rem; color: #334155;
   outline: none; cursor: pointer; transition: 0.2s; min-width: 150px;
 }
-.filter-select:focus { border-color: #14b8a6; background: #fff; }
+.filter-select:focus { border-color: #0F427E; background: #fff; }
 
 /* Table */
 .table-responsive { width: 100%; overflow-x: auto; }
@@ -164,7 +164,7 @@
 .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
 .form-group label { font-size: 0.95rem; font-weight: 800; color: #0f172a; }
 .form-control { padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid #cbd5e1; outline: none; font-family: inherit; font-size: 0.95rem; color: #1e293b; transition: 0.2s; resize: vertical; }
-.form-control:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+.form-control:focus { border-color: #0F427E; box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1); }
 .error-text { color: #ef4444; font-size: 0.85rem; font-weight: 600; margin-top: 0.25rem; }
 
 .modal-actions { display: flex; justify-content: flex-end; gap: 1rem; flex-wrap: wrap; }

@@ -41,7 +41,7 @@
   border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.6rem 1rem;
   flex: 1; min-width: 250px; transition: all 0.2s;
 }
-.search-box:focus-within { background: #fff; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+.search-box:focus-within { background: #fff; border-color: #0F427E; box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1); }
 .search-icon { color: #94a3b8; margin-left: 0.75rem; }
 .search-box input { border: none; background: transparent; width: 100%; outline: none; font-family: inherit; font-size: 0.95rem; color: #1e293b; }
 
@@ -51,7 +51,7 @@
   background-color: #f8fafc; font-family: inherit; font-size: 0.9rem; color: #334155;
   outline: none; cursor: pointer; transition: 0.2s; min-width: 150px;
 }
-.filter-select:focus { border-color: #14b8a6; background: #fff; }
+.filter-select:focus { border-color: #0F427E; background: #fff; }
 
 /* Table */
 .table-responsive { width: 100%; overflow-x: auto; }
@@ -92,7 +92,7 @@
   border: 1px solid transparent; cursor: pointer; display: flex; align-items: center;
   justify-content: center; transition: all 0.2s;
 }
-.btn-view { color: #14b8a6; background: #f0fdfa; } .btn-view:hover { background: #ccfbf1; border-color: #99f6e4; }
+.btn-view { color: #0F427E; background: #f0fdfa; } .btn-view:hover { background: #ccfbf1; border-color: #99f6e4; }
 .btn-approve { color: #10b981; background: #ecfdf5; } .btn-approve:hover { background: #d1fae5; border-color: #a7f3d0; }
 .btn-suspend { color: #ef4444; background: #fef2f2; } .btn-suspend:hover { background: #fee2e2; border-color: #fecaca; }
 
@@ -192,7 +192,7 @@
   padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid #cbd5e1; outline: none;
   font-family: inherit; font-size: 0.95rem; color: #1e293b; transition: 0.2s; resize: vertical;
 }
-.form-control:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+.form-control:focus { border-color: #0F427E; box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1); }
 .error-text { color: #ef4444; font-size: 0.8rem; font-weight: 600; margin-top: 0.25rem; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
 .btn-primary-bold {

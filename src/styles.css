@@ -5,8 +5,10 @@
    ══════════════════════════════════════════════════════════════════════ */
 :root {
   /* Brand Palette (60-30-10 Rule) */
-  --brand-dark-teal: #1E3A8A; /* 30% Primary - Deep Navy Blue (Light Mode Brand) */
-  --brand-water-green: #3B82F6; /* Soft complement - Sky Blue (Light Mode Brand) */
+  --brand-dark-teal: #1E3A8A;
+  /* 30% Primary - Deep Navy Blue (Light Mode Brand) */
+  --brand-water-green: #3B82F6;
+  /* Soft complement - Sky Blue (Light Mode Brand) */
   --brand-fiery-orange: rgb(240, 141, 61);
   /* 10% Accent - Your Beautiful Orange! */
   --brand-warn: #ef4444;
@@ -14,8 +16,8 @@
   /* Deep True Green (Replaced #10b981) */
 
   /* Backgrounds Light Theme */
-  --brand-off-white: #F8FAFC;
-  --bg-page: #F8FAFC;
+  --brand-off-white: #F0F4F8;
+  --bg-page: #F0F4F8;
   --brand-card-white: #FFFFFF;
   --bg-card: #FFFFFF;
 
@@ -28,13 +30,13 @@
   /* Dark Navy in Light Mode */
 
   /* Borders & Shadows */
-  --border-color: #E2E8F0;
-  --border-light: #E2E8F0;
+  --border-color: #D1DBE5;
+  --border-light: #D1DBE5;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 118, 110, 0.05);
-  --shadow-lg: 0 12px 30px rgba(15, 118, 110, 0.08);
-  --shadow-card-hover: 0 15px 35px rgba(20, 184, 166, 0.15);
+  --shadow-md: 0 4px 12px rgba(3, 44, 79, 0.05);
+  --shadow-lg: 0 12px 30px rgba(3, 44, 79, 0.08);
+  --shadow-card-hover: 0 15px 35px rgba(15, 66, 126, 0.15);
 
   /* Radius */
   --radius-sm: 8px;
@@ -49,15 +51,15 @@
   /* Dashboard / Admin Mapped Tokens */
   --color-primary: var(--brand-water-green);
   --color-primary-dark: var(--brand-dark-teal);
-  --color-primary-light: rgba(59, 130, 246, 0.1);
+  --color-primary-light: rgba(15, 66, 126, 0.1);
   --color-surface: var(--brand-card-white);
-  --color-surface-hover: rgba(59, 130, 246, 0.04);
+  --color-surface-hover: rgba(15, 66, 126, 0.04);
   --color-background: var(--brand-off-white);
   --color-text: var(--text-primary);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: #ffffff;
   --color-border: var(--border-light);
-  --color-border-light: rgba(226, 232, 240, 0.6);
+  --color-border-light: rgba(209, 219, 229, 0.6);
   --color-success: var(--brand-success);
   --color-warning: rgb(245, 158, 11);
   --color-danger: var(--brand-warn);
@@ -88,20 +90,44 @@
   --text-main: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --brand-dark-teal: #3b82f6; /* Restored beautiful blue for prominent accents */
-  --brand-water-green: #60a5fa; /* Restored light blue for accents */
+  --brand-dark-teal: #3b82f6;
+  /* Restored beautiful blue for prominent accents */
+  --brand-water-green: #60a5fa;
+  /* Restored light blue for accents */
 
 
-  --border-color: #334155;
-  --border-light: #334155;
+  --border-color: #032c4f;
+  /* Deep slate blue border (#032c4f) */
+  --border-light: #032c4f;
 
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.4);
-  --shadow-card-hover: 0 15px 35px rgba(20, 184, 166, 0.1);
+  --shadow-card-hover: 0 15px 35px rgba(56, 189, 248, 0.12);
 
   /* Dashboard / Admin Dark Tokens */
   --color-surface-hover: rgba(255, 255, 255, 0.05);
   --color-border-light: rgba(255, 255, 255, 0.07);
+}
+
+/* Retain high accessibility and contrast for primary buttons and actions in dark mode */
+.dark-theme .btn-primary,
+.dark-mode .btn-primary,
+[class*="dark-mode"] .btn-primary,
+.dark-theme .fab-add,
+.dark-mode .fab-add,
+[class*="dark-mode"] .fab-add {
+  background: linear-gradient(135deg, #0F427E 0%, #032C4F 100%) !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .btn-primary:hover,
+.dark-mode .btn-primary:hover,
+[class*="dark-mode"] .btn-primary:hover,
+.dark-theme .fab-add:hover,
+.dark-mode .fab-add:hover,
+[class*="dark-mode"] .fab-add:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0F427E 100%) !important;
+  color: #ffffff !important;
 }
 
 /* Global Reset & Base */
@@ -130,7 +156,7 @@ body {
 *::after {
   transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.2s;
+  transition-duration: 0.25s;
 }
 
 @keyframes fadeIn {
@@ -144,7 +170,45 @@ body {
 }
 
 body {
-  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Micro-Interactions: Click Feedback */
+button,
+.btn,
+.action-icon,
+.social-icon,
+.ad-card,
+.category-card {
+  user-select: none;
+}
+
+button:active,
+.btn:active,
+.action-icon:active {
+  transform: scale(0.96) !important;
+}
+
+/* Skeleton Loaders for Ultra-Modern Loading States */
+.skeleton {
+  background: linear-gradient(90deg, var(--border-light) 25%, rgba(255, 255, 255, 0.4) 50%, var(--border-light) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 
@@ -468,13 +532,22 @@ button {
    ══════════════════════════════════════════════════════════════════════ */
 .dark-mode .section-title,
 .dark-theme .section-title,
-.dark-mode h1, .dark-theme h1,
-.dark-mode h2, .dark-theme h2,
-.dark-mode h3, .dark-theme h3,
-.dark-mode h4, .dark-theme h4,
-.dark-mode h5, .dark-theme h5,
-.dark-mode h6, .dark-theme h6,
-.dark-mode .title, .dark-theme .title,
-.dark-mode .card-title, .dark-theme .card-title {
-    color: #f8fafc !important; /* Force pristine white exclusively for textual headings */
+.dark-mode h1,
+.dark-theme h1,
+.dark-mode h2,
+.dark-theme h2,
+.dark-mode h3,
+.dark-theme h3,
+.dark-mode h4,
+.dark-theme h4,
+.dark-mode h5,
+.dark-theme h5,
+.dark-mode h6,
+.dark-theme h6,
+.dark-mode .title,
+.dark-theme .title,
+.dark-mode .card-title,
+.dark-theme .card-title {
+  color: #f8fafc !important;
+  /* Force pristine white exclusively for textual headings */
 }

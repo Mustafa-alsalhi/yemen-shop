@@ -35,13 +35,13 @@
 }
 
 .view-all-btn:hover {
-  color: #0F766E;
+  color: #032C4F;
   text-decoration: underline;
 }
 
 .section-title {
   /* Requested rule: Dark Teal for section title */
-  color: #0F766E;
+  color: #032C4F;
   font-size: 1.3rem;
   font-weight: 800;
   display: flex;

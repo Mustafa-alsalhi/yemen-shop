@@ -161,14 +161,14 @@
 .view-all {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #14b8a6;
+  color: #0F427E;
   text-decoration: none;
   transition: 0.2s;
 }
 
 .view-all:hover {
   text-decoration: underline;
-  color: #0f766e;
+  color: #032C4F;
 }
 
 /* Charts Layout Grid */
@@ -289,7 +289,7 @@
 
 .activity-entity {
   font-weight: 700;
-  color: #0f766e;
+  color: #032C4F;
   background: #ccfbf1;
   padding: 0 0.3rem;
   border-radius: 4px;

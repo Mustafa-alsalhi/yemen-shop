@@ -6,6 +6,7 @@ export interface Ad {
   negotiable: boolean;
   city: string;
   category: string;
+  subCategory?: string;
   publisherName: string;
   publisherType: 'individual' | 'establishment';
   image: string;

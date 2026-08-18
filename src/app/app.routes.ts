@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AdminLayout } from './layout/admin-layout/admin-layout';
+import { PublicLayout } from './layout/public-layout/public-layout';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 
@@ -82,7 +83,7 @@ export const routes: Routes = [
   },
   // Public/Consumer Routes
   { path: 'home', loadComponent: () => import('./features/public/home/home').then(c => c.Home) },
-  { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd) },
+  { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd), canActivate: [authGuard] },
   { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
   { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
   { path: 'chat', loadComponent: () => import('./features/public/chat/chat').then(c => c.Chat) },
@@ -104,7 +105,7 @@ export const routes: Routes = [
       { path: 'jobs', loadComponent: () => import('./features/public/profile/jobs/jobs').then(c => c.Jobs) },
       { path: 'following-ads', loadComponent: () => import('./features/public/profile/following-ads/following-ads').then(c => c.FollowingAds) },
       { path: 'viewed', loadComponent: () => import('./features/public/profile/viewed/viewed').then(c => c.ViewedAds) },
-      
+
       { path: '', redirectTo: 'my-ads', pathMatch: 'full' }
     ]
   },

@@ -11,12 +11,11 @@ import { FooterComponent } from '../../../shared/components/footer/footer';
   selector: 'app-category-details',
   standalone: true,
   imports: [
-    CommonModule, 
-    RouterModule, 
-    ReactiveFormsModule, 
-    HeaderComponent, 
-    FooterComponent, 
-    TranslatePipe
+    CommonModule,
+    RouterModule,
+    ReactiveFormsModule,
+    HeaderComponent,
+    FooterComponent
   ],
   templateUrl: './category-details.html',
   styleUrls: ['./category-details.css']
@@ -25,21 +24,21 @@ export class CategoryDetails implements OnInit, OnDestroy {
   categoryId: string = '';
   categoryName: string = 'قسم الإعلانات';
   subCategoryName: string | null = null;
-  
+
   filterForm!: FormGroup;
-  
+
   isMobileFilterOpen = false;
-  
+
   // Mock Data
   allAds: any[] = [];
   displayedAds: any[] = [];
-  
+
   sortOption: string = 'newest';
-  
+
   // Pagination
   currentPage = 1;
   itemsPerPage = 9;
-  
+
   // Dynamic fields
   dynamicFilterFields: any[] = [];
 
@@ -48,11 +47,11 @@ export class CategoryDetails implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private fb: FormBuilder
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initForm();
-    
+
     // Catch Category ID dynamically
     this.route.paramMap.pipe(takeUntil(this.destroy$)).subscribe(params => {
       this.categoryId = params.get('id') || 'all';
@@ -67,7 +66,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.applyFilters();
     });
   }
-  
+
   initForm() {
     this.filterForm = this.fb.group({
       city: [''],
@@ -88,14 +87,14 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.categoryName = 'السيارات والمركبات';
       const names: any = { '1': null, '11': 'سيارات للبيع', '12': 'سيارات للإيجار', '13': 'دراجات نارية', '14': 'قطع غيار واكسسوارات' };
       this.subCategoryName = names[this.categoryId];
-      
+
       this.dynamicFilterFields = [
         { key: 'make', label: 'الشركة المصنعة', type: 'select', options: ['تويوتا', 'هيونداي', 'نيسان', 'فورد', 'شيفروليه'] },
         { key: 'year', label: 'سنة الصنع', type: 'number', placeholder: 'مثال: 2020' },
         { key: 'transmission', label: 'نوع القير', type: 'radio', options: ['اوتوماتيك', 'عادي'] }
       ];
       this.allAds = this.generateVehiclesMock();
-    } 
+    }
     // --- 2. Real Estate ---
     else if (this.categoryId.startsWith('2')) {
       this.categoryName = 'العقارات';
@@ -103,11 +102,11 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.subCategoryName = names[this.categoryId];
 
       this.dynamicFilterFields = [
-         { key: 'propertyType', label: 'نوع العقار', type: 'select', options: ['شقة', 'فيلا', 'أرض', 'محل تجاري'] },
-         { key: 'rooms', label: 'عدد الغرف', type: 'number', placeholder: 'مثال: 3' }
+        { key: 'propertyType', label: 'نوع العقار', type: 'select', options: ['شقة', 'فيلا', 'أرض', 'محل تجاري'] },
+        { key: 'rooms', label: 'عدد الغرف', type: 'number', placeholder: 'مثال: 3' }
       ];
       this.allAds = this.generateRealEstateMock();
-    } 
+    }
     // --- 3. Mobiles & Tablets ---
     else if (this.categoryId.startsWith('3')) {
       this.categoryName = 'موبايلات وتابلت';
@@ -115,9 +114,9 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.subCategoryName = names[this.categoryId];
 
       this.dynamicFilterFields = [
-         { key: 'brand', label: 'العلامة التجارية', type: 'select', options: ['Apple', 'Samsung', 'Xiaomi', 'Huawei'] },
-         { key: 'storage', label: 'مساحة التخزين', type: 'select', options: ['64GB', '128GB', '256GB', '512GB'] },
-         { key: 'condition', label: 'الحالة', type: 'radio', options: ['جديد', 'مستعمل'] }
+        { key: 'brand', label: 'العلامة التجارية', type: 'select', options: ['Apple', 'Samsung', 'Xiaomi', 'Huawei'] },
+        { key: 'storage', label: 'مساحة التخزين', type: 'select', options: ['64GB', '128GB', '256GB', '512GB'] },
+        { key: 'condition', label: 'الحالة', type: 'radio', options: ['جديد', 'مستعمل'] }
       ];
       this.allAds = this.generateMobilesMock();
     }
@@ -126,10 +125,10 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.categoryName = 'الالكترونيات والأجهزة';
       const names: any = { '4': null, '41': 'لابتوب وكمبيوتر', '42': 'شاشات وبروجكتور', '43': 'أجهزة منزلية', '44': 'أجهزة ألعاب' };
       this.subCategoryName = names[this.categoryId];
-      
+
       this.dynamicFilterFields = [
-         { key: 'type', label: 'نوع الجهاز', type: 'select', options: ['لابتوب', 'شاشة تلفزيون', 'مكيف', 'ثلاجة', 'بلايستيشن'] },
-         { key: 'condition', label: 'الحالة', type: 'radio', options: ['جديد', 'مستعمل'] }
+        { key: 'type', label: 'نوع الجهاز', type: 'select', options: ['لابتوب', 'شاشة تلفزيون', 'مكيف', 'ثلاجة', 'بلايستيشن'] },
+        { key: 'condition', label: 'الحالة', type: 'radio', options: ['جديد', 'مستعمل'] }
       ];
       this.allAds = this.generateElectronicsMock();
     }
@@ -138,10 +137,10 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.categoryName = 'وظائف وأعمال';
       const names: any = { '5': null, '51': 'وظائف شاغرة', '52': 'باحثين عن عمل', '53': 'معدات مهنية', '54': 'خدمات أعمال' };
       this.subCategoryName = names[this.categoryId];
-      
+
       this.dynamicFilterFields = [
-         { key: 'jobType', label: 'نوع الدوام', type: 'radio', options: ['دوام كامل', 'دوام جزئي', 'عمل حر'] },
-         { key: 'education', label: 'المستوى التعليمي', type: 'select', options: ['ثانوي', 'بكالوريوس', 'ماجستير'] }
+        { key: 'jobType', label: 'نوع الدوام', type: 'radio', options: ['دوام كامل', 'دوام جزئي', 'عمل حر'] },
+        { key: 'education', label: 'المستوى التعليمي', type: 'select', options: ['ثانوي', 'بكالوريوس', 'ماجستير'] }
       ];
       this.allAds = this.generateJobsMock();
     }
@@ -150,7 +149,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.categoryName = 'جميع الإعلانات';
       this.subCategoryName = null;
       this.allAds = [
-        ...this.generateVehiclesMock(), 
+        ...this.generateVehiclesMock(),
         ...this.generateRealEstateMock(),
         ...this.generateMobilesMock(),
         ...this.generateElectronicsMock(),
@@ -165,7 +164,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
       dynamicGroup.addControl(field.key, this.fb.control(''));
     });
     this.filterForm.setControl('dynamicProps', dynamicGroup);
-    
+
     this.applyFilters();
   }
 
@@ -212,7 +211,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
       { id: 18, title: 'مطلوب بائع معرض دوام مسائي', price: 0, city: 'جدة', image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&q=80&w=600', createdAt: new Date(Date.now() - 259200000), viewsCount: 120, timeAgo: 'منذ يومين', publisherName: 'معرض الأناقة', publisherType: 'establishment', isFavorite: false, negotiable: false, dynamicProps: { jobType: 'دوام جزئي', education: 'ثانوي' } }
     ];
   }
-  
+
   toggleFavorite(ad: any, event: Event) {
     event.stopPropagation();
     ad.isFavorite = !ad.isFavorite;
@@ -238,8 +237,8 @@ export class CategoryDetails implements OnInit, OnDestroy {
     if (dProps) {
       Object.keys(dProps).forEach(key => {
         if (dProps[key]) {
-          filtered = filtered.filter(ad => 
-            ad.dynamicProps && 
+          filtered = filtered.filter(ad =>
+            ad.dynamicProps &&
             String(ad.dynamicProps[key]).toLowerCase() === String(dProps[key]).toLowerCase()
           );
         }
@@ -257,7 +256,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
 
     this.displayedAds = filtered;
     this.currentPage = 1;
-    
+
     // Close mobile modal on apply
     this.isMobileFilterOpen = false;
   }
@@ -267,7 +266,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
     this.sortOption = 'newest';
     this.applyFilters();
   }
-  
+
   onSortChange(event: Event) {
     this.sortOption = (event.target as HTMLSelectElement).value;
     this.applyFilters();
@@ -288,7 +287,7 @@ export class CategoryDetails implements OnInit, OnDestroy {
   }
 
   changePage(page: number) {
-    if(page >= 1 && page <= this.totalPages) {
+    if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
       window.scrollTo({ top: 300, behavior: 'smooth' }); // Scroll to grid top
     }

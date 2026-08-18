@@ -104,17 +104,30 @@
       </div>
 
       <!-- Search Bar -->
-      <div class="header-search">
-        <div class="h-search-city" title="تصفح المدينة">
-          <span class="material-icons-round text-muted" style="font-size: 1.1rem;">place</span>
-          <span class="city-name-inline">{{ selectedCity === 'all' ? 'اليمن' : selectedCity }}</span>
+      <div class="header-search-wrapper">
+        <div class="header-search">
+          <div class="h-search-city" title="تصفح المدينة">
+            <span class="material-icons-round text-muted" style="font-size: 1.1rem;">place</span>
+            <span class="city-name-inline">{{ selectedCity === 'all' ? 'اليمن' : selectedCity }}</span>
+          </div>
+          <div class="h-search-divider"></div>
+          <div class="h-search-input">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+            <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" [placeholder]="'header.search_placeholder' | translate" />
+          </div>
+          <button class="h-search-btn" (click)="onSearch()">{{ 'header.search_btn' | translate }}</button>
         </div>
-        <div class="h-search-divider"></div>
-        <div class="h-search-input">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
-          <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" [placeholder]="'header.search_placeholder' | translate" />
+
+        <!-- Live Instant Search Dropdown -->
+        <div class="live-search-dropdown" *ngIf="liveSearchResults.length > 0">
+          <a *ngFor="let ad of liveSearchResults" [routerLink]="['/ad-details', ad.id]" (click)="searchQuery = ''" class="live-search-item">
+            <img [src]="ad.image" [alt]="ad.title" class="live-search-img" />
+            <div class="live-search-info">
+              <h5>{{ ad.title }}</h5>
+              <span class="live-search-price">{{ ad.price | number }} ر.ي • {{ ad.city }}</span>
+            </div>
+          </a>
         </div>
-        <button class="h-search-btn" (click)="onSearch()">{{ 'header.search_btn' | translate }}</button>
       </div>
 
       <!-- Action Icons -->
@@ -174,7 +187,7 @@
                   <h4>{{ fav.title }}</h4>
                   <span class="fav-price">{{ fav.price }}</span>
                 </div>
-                <button class="fav-remove" title="إزالة">✕</button>
+                <button class="fav-remove" title="إزالة" (click)="toggleFavorite(fav.id, $event)">✕</button>
               </div>
             </div>
             <div class="h-dropdown-footer">
@@ -189,11 +202,11 @@
           <span class="badge-dot">0</span>
         </button>
 
-        <!-- Profile Dropdown -->
-        <div class="h-dropdown-wrapper">
+        <!-- Profile / Auth Section -->
+        <div class="h-dropdown-wrapper" *ngIf="isAuthenticated">
           <div class="profile-pill" title="القائمة الشخصية" (click)="toggleDropdown('profile')">
-            <img [src]="userProfile.avatar" [alt]="userProfile.name" class="profile-avatar" />
-            <span class="profile-name">{{ userProfile.name }}</span>
+            <img [src]="currentUser?.avatarUrl || 'https://ui-avatars.com/api/?name=' + (currentUser?.name || 'User') + '&background=0F766E&color=fff&size=80'" [alt]="currentUser?.name" class="profile-avatar" />
+            <span class="profile-name">{{ currentUser?.name }}</span>
             <span class="material-icons-round tn-arrow" style="font-size: 1rem !important; margin-right: 2px;">expand_more</span>
           </div>
 
@@ -276,6 +289,12 @@
 
             </div>
           </div>
+        </div>
+
+        <!-- Auth Buttons if not logged in -->
+        <div class="auth-buttons-header" *ngIf="!isAuthenticated" style="display: flex; gap: 0.5rem; align-items: center;">
+          <a routerLink="/login" class="btn btn-primary" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 8px;">تسجيل الدخول</a>
+          <a routerLink="/register" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 8px; border: 1px solid var(--border-light); background: transparent; color: var(--text-primary);">حساب جديد</a>
         </div>
 
       </div>

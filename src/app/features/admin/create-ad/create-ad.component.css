@@ -2,8 +2,8 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
   
-  --brand-primary: #0f766e; /* Dark Teal */
-  --brand-secondary: #14b8a6; /* Water Green */
+  --brand-primary: #032C4F; /* Dark Teal */
+  --brand-secondary: #0F427E; /* Water Green */
   --brand-highlight: #f97316; /* Fiery Orange */
   
   --bg-main: #f8fafc;
@@ -99,14 +99,14 @@
 .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
 .form-group label { font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem; }
 .required { color: #dc2626; font-weight: 800; }
-.badge-dynamic { background: #f1f5f9; color: var(--brand-secondary); font-size: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 6px; border: 1px solid rgba(20,184,166,0.2); }
+.badge-dynamic { background: #f1f5f9; color: var(--brand-secondary); font-size: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 6px; border: 1px solid rgba(15, 66, 126,0.2); }
 
 .form-control {
   padding: 0.9rem 1.1rem; border-radius: 12px; border: 1.5px solid var(--border-light);
   outline: none; font-family: inherit; font-size: 0.95rem; color: var(--text-main);
   background: var(--bg-main); transition: 0.2s; width: 100%; box-sizing: border-box;
 }
-.form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15); }
+.form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.15); }
 .textarea-lg { min-height: 140px; resize: vertical; line-height: 1.6; }
 
 .error-text { color: #ef4444; font-size: 0.85rem; font-weight: 700; margin-top: 0.2rem; display: block; }

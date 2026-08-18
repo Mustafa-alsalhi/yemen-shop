@@ -14,6 +14,7 @@ export interface AdCardItem {
   publisherType: 'individual' | 'establishment';
   isFeatured: boolean;
   isFavorite: boolean;
+  isSponsored?: boolean;
 }
 
 @Component({
