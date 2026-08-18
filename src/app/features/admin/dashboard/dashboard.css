@@ -105,10 +105,12 @@
 }
 
 .stat-value {
+  font-family: system-ui, -apple-system, sans-serif;
   font-size: 1.7rem;
   font-weight: 800;
   color: #0f172a;
   line-height: 1.2;
+  letter-spacing: -0.5px;
 }
 
 .stat-label {
