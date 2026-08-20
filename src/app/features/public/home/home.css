@@ -540,11 +540,34 @@
     font-weight: 600;
 }
 
-/* Featured Grid */
+/* ══════════════════════════════════════════════════════════════════════
+   FEATURED GRID (EXACT COLUMNS AS REQUESTED)
+   ══════════════════════════════════════════════════════════════════════ */
 .featured-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.2rem;
+    /* Default for very small mobile */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+}
+
+@media (min-width: 481px) {
+    .featured-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .featured-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.2rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .featured-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -558,6 +581,8 @@
     cursor: pointer;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
+    height: 100%;
+    min-width: 0;
 }
 
 .ad-card:hover {
@@ -782,6 +807,12 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 1.2rem;
+}
+
+@media (min-width: 1025px) {
+    .ads-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
 }
 
 
@@ -1156,7 +1187,6 @@
         gap: 1rem;
     }
 
-    .featured-grid,
     .ads-grid {
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
         gap: 1rem;
@@ -1248,10 +1278,10 @@
         bottom: 8px;
     }
 
-    /* Featured / Ads Grid */
-    .featured-grid,
+    /* Ads Grid */
     .ads-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
     }
 
     /* Card Image */
@@ -1420,14 +1450,14 @@
         right: 4px;
     }
 
-    /* Ads grid — single column on very narrow screens */
-    .featured-grid,
+    /* Ads grid — two columns on narrow screens */
     .ads-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
     }
 
     .card-img-wrap {
-        height: 200px; /* Taller in single column for better visual */
+        height: 140px; 
     }
 
     /* Stats — stack 2 columns still but smaller */

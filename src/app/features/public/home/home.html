@@ -55,10 +55,6 @@
                         </svg>
                         {{ 'home.popular_stores' | translate }}
                     </h3>
-                    <span class="featured-badge-header"
-                        style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9; border-color: rgba(14, 165, 233, 0.2);">
-                        {{ 'home.trusted_stores' | translate }}
-                    </span>
                 </div>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
@@ -114,7 +110,6 @@
                         </svg>
                         {{ 'home.featured_ads' | translate }}
                     </h3>
-                    <span class="featured-badge-header">{{ 'home.vip_packages' | translate }}</span>
                 </div>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
@@ -190,12 +185,8 @@
                 </h3>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
-            <div class="horizontal-scroll-track" 
-                 #trendingTrack
-                 (mouseenter)="stopAutoScroll()" 
-                 (mouseleave)="startAutoScroll()"
-                 (touchstart)="stopAutoScroll()"
-                 (touchend)="startAutoScroll()">
+            <div class="horizontal-scroll-track" #trendingTrack (mouseenter)="stopAutoScroll()"
+                (mouseleave)="startAutoScroll()" (touchstart)="stopAutoScroll()" (touchend)="startAutoScroll()">
                 <div *ngFor="let ad of trendingAds" class="ad-card mini-card" [routerLink]="['/ad-details', ad.id]">
                     <div class="card-img-wrap">
                         <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
@@ -263,12 +254,8 @@
                 </h3>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
-            <div class="horizontal-scroll-track"
-                 #mostViewedTrack
-                 (mouseenter)="stopAutoScroll()" 
-                 (mouseleave)="startAutoScroll()"
-                 (touchstart)="stopAutoScroll()"
-                 (touchend)="startAutoScroll()">
+            <div class="horizontal-scroll-track" #mostViewedTrack (mouseenter)="stopAutoScroll()"
+                (mouseleave)="startAutoScroll()" (touchstart)="stopAutoScroll()" (touchend)="startAutoScroll()">
                 <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card"
                     [routerLink]="['/ad-details', ad.id]">
                     <div class="card-img-wrap">
