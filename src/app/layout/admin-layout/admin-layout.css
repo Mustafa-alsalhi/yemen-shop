@@ -11,20 +11,6 @@
   background-color: #f3f6f9; /* Premium very soft cool gray */
   --sidebar-width: 290px;
   --sidebar-collapsed-width: 85px;
-<<<<<<< HEAD
-  --sidebar-bg: #0f766e;
-  --sidebar-text: #ccfbf1;
-  --sidebar-active-bg: #14b8a6;
-  --topbar-height: 80px;
-  
-/* Premium Palette */
-  --primary: #0f766e;       /* Teal 700 */
-  --primary-hover: #115e59; /* Teal 800 */
-  --primary-light: #ccfbf1; /* Teal 50 */
-  --accent: #14b8a6;        /* Teal 500 */
-  --action-orange: #f97316; /* Orange 500 */
-  --action-orange-hover: #ea580c; /* Orange 600 */
-=======
   --sidebar-bg: #032C4F;
   --sidebar-text: #cbd5e1;
   --sidebar-active-bg: #0F427E;
@@ -37,7 +23,6 @@
   --accent: #38bdf8;
   --action-orange: #38bdf8;
   --action-orange-hover: #0ea5e9;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   
   --transition-speed: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -104,11 +89,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-<<<<<<< HEAD
-  box-shadow: 0 8px 15px -3px rgba(20, 184, 166, 0.4);
-=======
   box-shadow: 0 8px 15px -3px rgba(15, 66, 126, 0.4);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .brand-text {
@@ -161,11 +142,7 @@
   padding: 0 1.75rem;
   font-size: 0.75rem;
   font-weight: 800;
-<<<<<<< HEAD
-  color: #5eead4; /* Teal 300 */
-=======
   color: #38bdf8; /* Sky Blue 300 */
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   margin-bottom: 0.85rem;
   margin-top: 1.75rem;
   letter-spacing: 0.5px;
@@ -189,11 +166,7 @@
   gap: 1rem;
   padding: 0.85rem 1.2rem;
   border-radius: 12px;
-<<<<<<< HEAD
-  color: var(--sidebar-text);
-=======
   color: #ffffff;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
@@ -201,14 +174,11 @@
   white-space: nowrap;
   position: relative;
   border: 1px solid transparent;
-<<<<<<< HEAD
-=======
   width: 100%;
   background: transparent;
   cursor: pointer;
   font-family: inherit;
   text-align: right;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .sidebar.collapsed .nav-item {
@@ -231,11 +201,7 @@
 .nav-item.active {
   background: var(--sidebar-active-bg);
   color: #ffffff;
-<<<<<<< HEAD
-  box-shadow: 0 4px 6px -1px rgba(20, 184, 166, 0.3);
-=======
   box-shadow: 0 4px 6px -1px rgba(15, 66, 126, 0.3);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .nav-item.active .nav-icon {
@@ -258,8 +224,6 @@
   display: none;
 }
 
-<<<<<<< HEAD
-=======
 /* ═══════ Menu Section Spacing ═══════ */
 .menu-section {
   margin-bottom: 0.25rem;
@@ -374,7 +338,6 @@
   display: none;
 }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 /* Main Display Area */
 .main-wrapper {
   margin-right: var(--sidebar-width);
@@ -433,9 +396,6 @@
   border-color: transparent;
 }
 
-<<<<<<< HEAD
-/* Search Bar */
-=======
 /* Return to Website Button */
 .btn-return-website {
   display: flex;
@@ -481,26 +441,11 @@
 }
 
 /* Base Search Bar */
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .search-bar {
   display: flex;
   align-items: center;
   background: #ffffff;
   border-radius: 12px;
-<<<<<<< HEAD
-  padding: 0.6rem 1.25rem;
-  width: 320px;
-  transition: all 0.3s;
-  border: 1px solid rgba(0,0,0,0.06);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.015);
-}
-.search-bar:focus-within {
-  background: #fff;
-  border-color: var(--primary);
-  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.1);
-  transform: translateY(-1px);
-}
-=======
   padding: 0.6rem 1rem;
   width: 100%;
   transition: all 0.3s;
@@ -517,18 +462,14 @@
   border-bottom-right-radius: 0;
 }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .search-icon {
   color: #94a3b8;
   margin-left: 0.75rem;
 }
-<<<<<<< HEAD
-=======
 .search-container.active .search-icon {
   color: var(--primary);
 }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .search-bar input {
   border: none;
   background: transparent;
@@ -539,8 +480,6 @@
   color: #1e293b;
 }
 
-<<<<<<< HEAD
-=======
 .search-bar input::placeholder {
   color: #94a3b8;
 }
@@ -676,7 +615,6 @@
 .search-dropdown::-webkit-scrollbar { width: 6px; }
 .search-dropdown::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 /* Notifications Button */
 .relative {
   position: relative;
@@ -932,10 +870,7 @@
 .d-none { display: none !important; }
 @media (min-width: 768px) {
   .d-md-flex { display: flex !important; }
-<<<<<<< HEAD
-=======
   .d-md-block { display: block !important; }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 @media (min-width: 992px) {
   .d-lg-none { display: none !important; }

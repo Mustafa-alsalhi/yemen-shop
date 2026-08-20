@@ -109,8 +109,6 @@
 }
 
 /* Form Styling */
-<<<<<<< HEAD
-=======
 /* --- Stepper Progress Bar --- */
 .stepper-progress {
   display: flex;
@@ -200,7 +198,6 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .modal-form {
     padding: 1rem 2.5rem 2.5rem 2.5rem;
     display: flex;
@@ -475,11 +472,6 @@
 /* Actions Footer - Floating seamlessly inside form without top border bar */
 .modal-actions {
     display: flex;
-<<<<<<< HEAD
-    justify-content: flex-end;
-    gap: 0.9rem;
-    margin-top: 0.8rem;
-=======
     justify-content: space-between;
     align-items: center;
     margin-top: 0.8rem;
@@ -512,7 +504,6 @@
 .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 28px rgba(30, 58, 138, 0.45);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .btn-cancel {
@@ -555,9 +546,6 @@
     opacity: 0.5;
     cursor: not-allowed;
     box-shadow: none;
-<<<<<<< HEAD
-}
-=======
 }
 
 /* AI Model Status & Loader */
@@ -671,4 +659,3 @@
     from { opacity: 0; transform: translateY(-5px); }
     to { opacity: 1; transform: translateY(0); }
 }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7

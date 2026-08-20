@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-=======
 import { Component, EventEmitter, Input, Output, HostListener, inject } from '@angular/core';
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -10,21 +6,14 @@ import { LocationService } from '../../../core/services/location.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { TranslatePipe } from '../../../core/services/translation.service';
-<<<<<<< HEAD
-=======
 import { AuthService } from '../../../core/services/auth.service';
 import { MockDatabaseService } from '../../../core/services/mock-database.service';
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
 interface TopCategory {
   id: string;
   name: string;
   icon: string;
-<<<<<<< HEAD
-  subcategories: {id: string, name: string}[];
-=======
   subcategories: { id: string, name: string }[];
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 @Component({
@@ -32,11 +21,6 @@ interface TopCategory {
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './header.html',
-<<<<<<< HEAD
-  styleUrl: './header.css'
-})
-export class HeaderComponent {
-=======
   styleUrl: './header.css',
   host: {
     '[class.scrolled]': 'isScrolled'
@@ -75,33 +59,21 @@ export class HeaderComponent {
   }
 
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   /* ── Theme & Language ── */
   get currentLang(): string {
     return this.languageService.currentLang;
   }
-<<<<<<< HEAD
-  
-=======
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   get isDarkMode(): boolean {
     return this.themeService.isDarkMode;
   }
 
   /* ── User Profile ── */
   userProfile = {
-<<<<<<< HEAD
-    name: 'مستخدم 1',
-    email: 'user@yemenshop.com',
-    phone: '770000000',
-    city: 'صنعاء',
-=======
     name: ' مصطفى الصالحي',
     email: 'user@yemenshop.com',
     phone: '776780551',
     city: 'تعز',
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
     avatar: 'https://ui-avatars.com/api/?name=User&background=0F766E&color=fff&size=80'
   };
   isProfileEditOpen = false;
@@ -121,18 +93,6 @@ export class HeaderComponent {
   get filteredCities(): string[] {
     return this.cities.filter(c => c.includes(this.citySearchQuery));
   }
-<<<<<<< HEAD
-  
-  favoriteCount = 0;
-
-  activeCategory: TopCategory | null = null;
-  mainCategories: TopCategory[] = [
-    { id: '1', name: 'سيارات ومركبات', icon: 'directions_car', subcategories: [ {id: '11', name: 'سيارات للبيع'}, {id: '12', name: 'سيارات للإيجار'}, {id: '13', name: 'دراجات نارية'}, {id: '14', name: 'قطع غيار واكسسوارات'} ] },
-    { id: '2', name: 'عقارات', icon: 'real_estate_agent', subcategories: [ {id: '21', name: 'شقق للإيجار'}, {id: '22', name: 'شقق للبيع'}, {id: '23', name: 'أراضي ومزارع'}, {id: '24', name: 'محلات ومكاتب'} ] },
-    { id: '3', name: 'موبايلات وتابلت', icon: 'smartphone', subcategories: [ {id: '31', name: 'آبل - آيفون'}, {id: '32', name: 'سامسونج'}, {id: '33', name: 'شاومي/هواوي'}, {id: '34', name: 'ساعات ذكية'} ] },
-    { id: '4', name: 'الكترونيات وأجهزة', icon: 'computer', subcategories: [ {id: '41', name: 'لابتوب وكمبيوتر'}, {id: '42', name: 'شاشات وبروجكتور'}, {id: '43', name: 'أجهزة منزلية'}, {id: '44', name: 'أجهزة ألعاب'} ] },
-    { id: '5', name: 'وظائف وأعمال', icon: 'work', subcategories: [ {id: '51', name: 'وظائف شاغرة'}, {id: '52', name: 'باحثين عن عمل'}, {id: '53', name: 'معدات مهنية'}, {id: '54', name: 'خدمات أعمال'} ] }
-=======
   activeDropdown: 'notifications' | 'favorites' | 'profile' | null = null;
 
   notifications = [
@@ -187,7 +147,6 @@ export class HeaderComponent {
     { id: 'mobiles', name: 'موبايلات وتابلت', icon: 'smartphone', subcategories: [{ id: '31', name: 'آبل - آيفون' }, { id: '32', name: 'سامسونج' }, { id: '33', name: 'شاومي/هواوي' }, { id: '34', name: 'ساعات ذكية' }] },
     { id: 'electronics', name: 'الكترونيات وأجهزة', icon: 'computer', subcategories: [{ id: '41', name: 'لابتوب وكمبيوتر' }, { id: '42', name: 'شاشات وبروجكتور' }, { id: '43', name: 'أجهزة منزلية' }, { id: '44', name: 'أجهزة ألعاب' }] },
     { id: 'jobs', name: 'وظائف وأعمال', icon: 'work', subcategories: [{ id: '51', name: 'وظائف شاغرة' }, { id: '52', name: 'باحثين عن عمل' }, { id: '53', name: 'معدات مهنية' }, { id: '54', name: 'خدمات أعمال' }] }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   ];
 
   hoverCategory(cat: TopCategory) {
@@ -204,16 +163,6 @@ export class HeaderComponent {
     // close dropdown practically handled by css hover in this demo
   }
 
-<<<<<<< HEAD
-  constructor(
-    private router: Router,
-    private locationService: LocationService,
-    private themeService: ThemeService,
-    private languageService: LanguageService
-  ) {}
-
-=======
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   onSearch(): void {
     if (this.selectedCity !== 'all') {
       this.locationService.setCity(this.selectedCity);
@@ -231,15 +180,6 @@ export class HeaderComponent {
     this.languageService.toggleLanguage();
   }
 
-<<<<<<< HEAD
-  /* ── Profile Actions ── */
-  openProfileEdit(): void {
-    this.isProfileEditOpen = true;
-  }
-  
-  closeProfileEdit(): void {
-    this.isProfileEditOpen = false;
-=======
   /* ──────── Profile Settings / Submenus ─────── */
   isAdsMenuOpen = false;
   isAccountMenuOpen = false;
@@ -260,7 +200,6 @@ export class HeaderComponent {
     } else if (menu === 'account') {
       this.isAccountMenuOpen = !this.isAccountMenuOpen;
     }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   }
 
   onAvatarSelected(event: Event): void {
@@ -286,9 +225,6 @@ export class HeaderComponent {
 
 
   navigateToAddAd(): void {
-<<<<<<< HEAD
-    this.router.navigate(['/add-ad']);
-=======
     if (!this.isAuthenticated) {
       this.router.navigate(['/login'], { queryParams: { returnUrl: '/add-ad' } });
     } else {
@@ -299,6 +235,5 @@ export class HeaderComponent {
   logout(): void {
     this.closeDropdown();
     this.authService.logout();
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   }
 }

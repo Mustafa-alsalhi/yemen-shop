@@ -2,13 +2,8 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
   
-<<<<<<< HEAD
-  --brand-primary: #0f766e;
-  --brand-secondary: #14b8a6;
-=======
   --brand-primary: #032C4F;
   --brand-secondary: #0F427E;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   --brand-highlight: #f97316;
   --bg-main: #f8fafc;
   --bg-card: #ffffff;
@@ -102,11 +97,7 @@
 }
 .form-control:focus {
   border-color: var(--brand-secondary); background: #ffffff;
-<<<<<<< HEAD
-  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
-=======
   box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.1);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 .error-text { color: #ef4444; font-size: 0.8rem; font-weight: 600; margin-top: 0.1rem; }
 

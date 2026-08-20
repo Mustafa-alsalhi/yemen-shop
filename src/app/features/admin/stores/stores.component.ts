@@ -1,17 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, FormsModule, Validators } from '@angular/forms';
-<<<<<<< HEAD
-
-export interface Store {
-  id: number;
-=======
 import { AuthService } from '../../../core/services/auth.service';
 
 
 export interface Store {
   id: number | string;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   logo: string;
   name: string;
   ownerName: string;
@@ -27,10 +21,7 @@ export interface Store {
     rating: number;
   };
   createdAt: string;
-<<<<<<< HEAD
-=======
   userId?: string;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 @Component({
@@ -62,11 +53,7 @@ export class StoresComponent implements OnInit {
   citiesList = ['صنعاء', 'عدن', 'تعز', 'المكلا', 'إب', 'الحديدة'];
   categoriesList = ['مطاعم ومقاهي', 'إلكترونيات', 'صحة وطب', 'سيارات ومركبات', 'ملابس وأزياء'];
 
-<<<<<<< HEAD
-  constructor(private fb: FormBuilder) {}
-=======
   constructor(private fb: FormBuilder, private authService: AuthService) {}
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
   ngOnInit(): void {
     this.actionForm = this.fb.group({

@@ -40,7 +40,6 @@
   text-overflow: ellipsis;
 }
 
-<<<<<<< HEAD
 .header-home-btn {
   display: flex;
   align-items: center;
@@ -59,9 +58,6 @@
   background-color: var(--color-primary);
   color: white;
 }
-
-=======
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .sidebar-nav {
   flex: 1;
   overflow-y: auto;

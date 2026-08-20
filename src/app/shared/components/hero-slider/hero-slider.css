@@ -1,16 +1,5 @@
 .hero-slider-section {
   width: 100%;
-<<<<<<< HEAD
-  background-color: #F8FAFC; /* Required Background Fallback */
-  position: relative;
-  overflow: hidden;
-  direction: ltr; /* Ensure math for slider is consistent, we handle RTL visually */
-}
-
-/* Force container to RTL if needed, but flex-direction row in LTR means index 0 is left. 
-   To support RTL natively without breaking transform math, this is standard approach */
-.slider-container {
-=======
   padding: 1.5rem 1.5rem 0.5rem 1.5rem;
   background-color: transparent;
   position: relative;
@@ -20,31 +9,18 @@
 
 .slider-container {
   width: 100%;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   max-width: 1320px;
   margin: 0 auto;
   position: relative;
   overflow: hidden;
-<<<<<<< HEAD
-  height: 250px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-=======
   height: 380px;
   border-radius: 24px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 @media (min-width: 768px) {
   .slider-container {
-<<<<<<< HEAD
-    height: 400px;
-    border-radius: 16px;
-    margin-top: 1rem;
-=======
     height: 420px;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   }
 }
 
@@ -76,11 +52,7 @@
   top: 50%;
   transform: translateY(-50%);
   background: rgba(255, 255, 255, 0.7);
-<<<<<<< HEAD
-  color: #14B8A6; /* Water Green */
-=======
   color: #0F427E; /* Water Green */
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   border: none;
   width: 40px;
   height: 40px;
@@ -96,11 +68,7 @@
 }
 
 .nav-btn:hover {
-<<<<<<< HEAD
-  background: #14B8A6;
-=======
   background: #0F427E;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   color: #ffffff;
 }
 

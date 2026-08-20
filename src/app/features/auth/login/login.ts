@@ -1,16 +1,9 @@
-<<<<<<< HEAD
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-=======
 import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { UserRole } from '../../../core/models/user.model';
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
 @Component({
   selector: 'app-login',
@@ -19,22 +12,6 @@ import { UserRole } from '../../../core/models/user.model';
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-<<<<<<< HEAD
-export class Login implements OnInit {
-  loginForm!: FormGroup;
-  showPassword: boolean = false;
-
-  constructor(private fb: FormBuilder) {}
-
-  ngOnInit(): void {
-    this.loginForm = this.fb.group({
-      identity: ['', Validators.required],
-      password: ['', Validators.required],
-      rememberMe: [false],
-    });
-  }
-
-=======
 export class Login implements OnInit, OnDestroy {
   loginForm!: FormGroup;
   showPassword = false;
@@ -151,21 +128,11 @@ export class Login implements OnInit, OnDestroy {
     this.showPassword = !this.showPassword;
   }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   isFieldInvalid(fieldName: string): boolean {
     const field = this.loginForm.get(fieldName);
     return !!(field && field.invalid && (field.dirty || field.touched));
   }
 
-<<<<<<< HEAD
-  onSubmit(): void {
-    if (this.loginForm.valid) {
-      console.log('بيانات تسجيل الدخول:', this.loginForm.value);
-      alert('تم تسجيل الدخول بنجاح!');
-    } else {
-      this.loginForm.markAllAsTouched();
-    }
-=======
   fillAdminAccount(adminNumber: number): void {
     if (this.isLockedOut) return;
     this.selectRole('admin' as any);
@@ -264,6 +231,5 @@ export class Login implements OnInit, OnDestroy {
       this.isLoading = false;
       alert(`✨ تم إرسال رابط تسجيل الدخول السحري بنجاح إلى:\n${emailControl.value}\n\nيرجى تفقد صندوق الوارد الخاص بك للوصول المباشر بدون كلمة مرور!`);
     }, 1500);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   }
 }

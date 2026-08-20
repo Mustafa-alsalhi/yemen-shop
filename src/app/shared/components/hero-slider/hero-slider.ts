@@ -32,11 +32,7 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
     },
     {
       id: 3,
-<<<<<<< HEAD
-      imageUrl: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80',
-=======
       imageUrl: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1200&q=80',
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
       linkUrl: '/category/all',
       altText: 'اكتشف أقوى العروض'
     }

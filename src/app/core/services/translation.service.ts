@@ -9,10 +9,7 @@ const ARABIC_DICT: Record<string, string> = {
   'header.all_cities': 'كل المدن',
   'header.add_ad': 'أضف إعلانك',
   'home.recent_ads': 'أحدث الإعلانات',
-<<<<<<< HEAD
-=======
   'home.most_viewed_ads': 'أكثر الإعلانات مشاهدة',
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   'home.special_offers': 'العروض المميزة',
   'home.explore_categories': 'تصفح الأقسام',
   'home.view_all': 'عرض الكل ❮',
@@ -87,10 +84,7 @@ const ENGLISH_DICT: Record<string, string> = {
   'header.all_cities': 'All Cities',
   'header.add_ad': 'Add Your Ad',
   'home.recent_ads': 'Recent Ads',
-<<<<<<< HEAD
-=======
   'home.most_viewed_ads': 'Most Viewed Ads',
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   'home.special_offers': 'Special Offers',
   'home.explore_categories': 'Explore Categories',
   'home.view_all': 'View All ❯',

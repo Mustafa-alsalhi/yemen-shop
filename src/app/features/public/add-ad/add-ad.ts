@@ -4,11 +4,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { HeaderComponent } from '../../../shared/components/header/header';
 import { FooterComponent } from '../../../shared/components/footer/footer';
-<<<<<<< HEAD
-=======
 import * as tf from '@tensorflow/tfjs';
 import * as cocoSsd from '@tensorflow-models/coco-ssd';
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
 @Component({
   selector: 'app-add-ad',
@@ -21,8 +18,6 @@ export class AddAd implements OnInit {
   adForm!: FormGroup;
   previewImages: { url: string; name: string }[] = [];
   imageMismatchError: string | null = null;
-<<<<<<< HEAD
-=======
   suggestedCategoryId: string | null = null;
 
   // Stepper State
@@ -34,7 +29,6 @@ export class AddAd implements OnInit {
   isAnalyzing = false;
   modelLoadingError = false;
   private model: cocoSsd.ObjectDetection | null = null;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
   cities: string[] = [
     'صنعاء', 'عدن', 'تعز', 'الحديدة', 'إب',
@@ -60,8 +54,6 @@ export class AddAd implements OnInit {
       description: ['', [Validators.required, Validators.minLength(10)]],
       images: [[], Validators.required],
     });
-<<<<<<< HEAD
-=======
 
     // Load TensorFlow model in the background
     this.loadTensorFlowModel();
@@ -85,7 +77,6 @@ export class AddAd implements OnInit {
     } finally {
       this.isModelLoading = false;
     }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   }
 
   selectCategory(catId: string): void {
@@ -96,15 +87,6 @@ export class AddAd implements OnInit {
     const input = event.target as HTMLInputElement;
     if (!input.files) return;
 
-<<<<<<< HEAD
-    Array.from(input.files).forEach((file) => {
-      if (this.previewImages.length >= 5) return;
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.previewImages.push({ url: e.target.result, name: file.name });
-        this.adForm.get('images')?.setValue(this.previewImages.map(img => img.url));
-        this.adForm.get('images')?.updateValueAndValidity();
-=======
     const filesArray = Array.from(input.files);
     let loadedCount = 0;
 
@@ -120,7 +102,6 @@ export class AddAd implements OnInit {
         if (loadedCount === filesArray.length || this.previewImages.length >= 5) {
           await this.validateCategoryWithImages();
         }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
       };
       reader.readAsDataURL(file);
     });
@@ -131,11 +112,6 @@ export class AddAd implements OnInit {
     this.previewImages.splice(index, 1);
     this.adForm.get('images')?.setValue(this.previewImages.map(img => img.url));
     this.adForm.get('images')?.updateValueAndValidity();
-<<<<<<< HEAD
-    if (this.previewImages.length === 0) {
-      this.imageMismatchError = null;
-    }
-=======
     this.validateCategoryWithImages();
   }
 
@@ -278,7 +254,6 @@ export class AddAd implements OnInit {
   getSuggestedCategoryName(): string {
     if (!this.suggestedCategoryId) return '';
     return this.categories.find(c => c.id === this.suggestedCategoryId)?.name || '';
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   }
 
   isFieldInvalid(fieldName: string): boolean {
@@ -290,8 +265,6 @@ export class AddAd implements OnInit {
     this.router.navigate(['/home']);
   }
 
-<<<<<<< HEAD
-=======
   // Stepper Logic
   nextStep(): void {
     // Validate Step 1
@@ -336,46 +309,18 @@ export class AddAd implements OnInit {
     }
   }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   onSubmit(): void {
     if (!this.adForm.valid) {
       this.adForm.markAllAsTouched();
       return;
     }
 
-<<<<<<< HEAD
-    const newAd = {
-      id: Date.now(),
-      title: this.adForm.value.title,
-      price: this.adForm.value.price,
-      city: this.adForm.value.city,
-      category: this.adForm.value.category,
-      images: this.previewImages.map(img => img.url),
-      activeImageIndex: 0,
-      publisherName: 'مستخدم جديد',
-      userType: 'personal',
-      viewsCount: 0,
-      isFollowing: false,
-      isFavorite: false,
-      timeAgo: 'الآن',
-      description: this.adForm.value.description,
-    };
-
-    // Submit API call should go here.
-=======
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
     alert('🎉 تم نشر إعلانك بنجاح على منصة اليمن شوب!');
     this.adForm.reset();
     this.previewImages = [];
     this.imageMismatchError = null;
-<<<<<<< HEAD
-    this.router.navigate(['/home']);
-  }
-}
-=======
     this.suggestedCategoryId = null;
     this.currentStep = 1;
     this.router.navigate(['/home']);
   }
 }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7

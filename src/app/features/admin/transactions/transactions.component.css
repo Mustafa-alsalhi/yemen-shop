@@ -2,13 +2,8 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
   
-<<<<<<< HEAD
-  --brand-primary: #0f766e; /* Dark Teal - Headers/Texts */
-  --brand-secondary: #14b8a6; /* Water Green - Completed/Focus */
-=======
   --brand-primary: #032C4F; /* Dark Teal - Headers/Texts */
   --brand-secondary: #0F427E; /* Water Green - Completed/Focus */
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   --brand-highlight: #f97316; /* Fiery Orange - Approve */
   
   --bg-main: #f8fafc;
@@ -93,11 +88,7 @@
   display: flex; align-items: center; background: #ffffff; border: 1px solid var(--border-light);
   border-radius: 12px; padding: 0.6rem 0.8rem; transition: 0.2s; min-width: 260px;
 }
-<<<<<<< HEAD
-.search-box:focus-within { border-color: var(--brand-secondary); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
-=======
 .search-box:focus-within { border-color: var(--brand-secondary); box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1); }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .search-icon { color: #94a3b8; margin-left: 0.5rem; }
 .search-box input { border: none; background: transparent; width: 100%; outline: none; font-family: inherit; font-size: 0.9rem; color: var(--text-main); }
 

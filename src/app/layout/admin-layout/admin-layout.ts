@@ -2,8 +2,6 @@ import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 
-<<<<<<< HEAD
-=======
 interface AdminMenuItem {
   label: string;
   icon: string;
@@ -17,7 +15,6 @@ interface AdminMenuSection {
   items: AdminMenuItem[];
 }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
@@ -30,21 +27,14 @@ export class AdminLayout {
   isMobileSidebarOpen = false;
   isProfileDropdownOpen = false;
   isNotificationsOpen = false;
-<<<<<<< HEAD
-  
-  // Example dummy data
-=======
   isSearchActive = false;
   searchQuery = '';
   expandedMenus: { [key: string]: boolean } = {};
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   userName = 'أحمد المدير';
   userRole = 'مدير النظام الأصلي';
   notificationsCount = 3;
 
-<<<<<<< HEAD
-=======
   menuSections: AdminMenuSection[] = [
     {
       title: 'الرئيسية والمتابعة',
@@ -139,7 +129,6 @@ export class AdminLayout {
     }
   ];
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   constructor(private router: Router) {
     this.checkScreenSize();
   }
@@ -169,8 +158,6 @@ export class AdminLayout {
     this.isMobileSidebarOpen = false;
   }
 
-<<<<<<< HEAD
-=======
   toggleMenu(label: string) {
     this.expandedMenus[label] = !this.expandedMenus[label];
   }
@@ -179,7 +166,6 @@ export class AdminLayout {
     return !!this.expandedMenus[label];
   }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   toggleProfileDropdown() {
     this.isProfileDropdownOpen = !this.isProfileDropdownOpen;
     if (this.isProfileDropdownOpen) this.isNotificationsOpen = false;
@@ -190,9 +176,6 @@ export class AdminLayout {
     if (this.isNotificationsOpen) this.isProfileDropdownOpen = false;
   }
 
-<<<<<<< HEAD
-  // Close dropdowns when clicking outside
-=======
   @HostListener('window:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     // Ctrl + K or Cmd + K to open search
@@ -223,7 +206,6 @@ export class AdminLayout {
     this.searchQuery = (event.target as HTMLInputElement).value;
   }
 
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
@@ -233,12 +215,6 @@ export class AdminLayout {
     if (!target.closest('.notifications-wrapper')) {
       this.isNotificationsOpen = false;
     }
-<<<<<<< HEAD
-  }
-
-  logout() {
-    // Clean up tokens and redirect
-=======
     if (!target.closest('.search-container') && !target.closest('.toggle-search-btn')) {
        // Close search drop later if needed. But we might keep it active until Escape or explicit close.
        if (this.isSearchActive && !this.searchQuery) {
@@ -248,7 +224,6 @@ export class AdminLayout {
   }
 
   logout() {
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
     this.router.navigate(['/login']);
   }
 }

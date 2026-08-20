@@ -2,13 +2,8 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
   
-<<<<<<< HEAD
-  --brand-primary: #0f766e; /* Teal */
-  --brand-secondary: #14b8a6; /* Water Green */
-=======
   --brand-primary: #032C4F; /* Teal */
   --brand-secondary: #0F427E; /* Water Green */
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   --brand-highlight: #f97316; /* Fiery Orange */
   
   --bg-main: #f8fafc;
@@ -78,11 +73,7 @@
   background: #ffffff; border: 1px solid var(--border-light);
   border-radius: 12px; padding: 0.6rem 1rem; flex: 1; min-width: 250px; transition: all 0.2s;
 }
-<<<<<<< HEAD
-.search-box:focus-within { border-color: var(--brand-secondary); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
-=======
 .search-box:focus-within { border-color: var(--brand-secondary); box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1); }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .search-icon { color: #94a3b8; margin-left: 0.75rem; }
 .search-box input { border: none; background: transparent; width: 100%; outline: none; font-family: inherit; font-size: 0.95rem; color: var(--text-main); }
 
@@ -132,11 +123,7 @@
 .default-badge { 
   background: #f0fdfa; color: var(--brand-secondary); font-size: 0.75rem; 
   font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 12px; display: inline-block; width: max-content; 
-<<<<<<< HEAD
-  border: 1px solid rgba(20, 184, 166, 0.3);
-=======
   border: 1px solid rgba(15, 66, 126, 0.3);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 /* Actions */
@@ -190,11 +177,7 @@ input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
   outline: none; font-family: inherit; font-size: 0.95rem; color: var(--text-main);
   background: var(--bg-main); transition: 0.2s;
 }
-<<<<<<< HEAD
-.form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15); }
-=======
 .form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.15); }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .error-text { color: #ef4444; font-size: 0.8rem; font-weight: 700; margin-top: 0.1rem; }
 
 /* Custom Checkbox Design */

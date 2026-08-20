@@ -50,16 +50,10 @@
 /* KPI Cards */
 .stats-grid {
   display: grid;
-<<<<<<< HEAD
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-=======
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
   width: 100%;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .stat-card {
@@ -69,32 +63,19 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
-<<<<<<< HEAD
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(0, 0, 0, 0.03);
-  box-shadow: 0 4px 15px -3px rgba(249, 115, 22, 0.4);
-=======
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
   border: 1px solid rgba(0, 0, 0, 0.05);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stat-card:hover {
-<<<<<<< HEAD
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.05);
-=======
   transform: translateY(-4px);
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .financial-card .stat-value {
   font-family: monospace, system-ui;
   letter-spacing: -0.5px;
-<<<<<<< HEAD
-=======
   font-size: clamp(1.1rem, 2.5vw, 1.7rem);
   white-space: normal;
   display: flex;
@@ -132,7 +113,6 @@
   .financial-card .stat-label {
     font-size: 0.85rem;
   }
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .btn-primary-bold:hover {
@@ -162,19 +142,12 @@
 }
 
 .stat-value {
-<<<<<<< HEAD
-  font-size: 1.7rem;
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1.2;
-=======
   font-family: system-ui, -apple-system, sans-serif;
   font-size: clamp(1.3rem, 3.5vw, 1.7rem);
   font-weight: 800;
   color: #0f172a;
   line-height: 1.2;
   letter-spacing: -0.5px;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .stat-label {
@@ -182,12 +155,9 @@
   color: #64748b;
   font-weight: 600;
   margin-bottom: 0.2rem;
-<<<<<<< HEAD
-=======
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 /* Global Card Styling */
@@ -233,22 +203,14 @@
 .view-all {
   font-size: 0.85rem;
   font-weight: 700;
-<<<<<<< HEAD
-  color: #14b8a6;
-=======
   color: #0F427E;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   text-decoration: none;
   transition: 0.2s;
 }
 
 .view-all:hover {
   text-decoration: underline;
-<<<<<<< HEAD
-  color: #0f766e;
-=======
   color: #032C4F;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 /* Charts Layout Grid */
@@ -369,11 +331,7 @@
 
 .activity-entity {
   font-weight: 700;
-<<<<<<< HEAD
-  color: #0f766e;
-=======
   color: #032C4F;
->>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   background: #ccfbf1;
   padding: 0 0.3rem;
   border-radius: 4px;
