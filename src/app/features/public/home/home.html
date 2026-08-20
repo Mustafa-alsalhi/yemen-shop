@@ -87,7 +87,7 @@
                             </svg>
                             {{ store.followers | number }} {{ 'home.followers' | translate }}
                         </div>
-                        <button class="visit-store-btn">{{ 'home.visit_store' | translate }}</button>
+                        <button class="visit-store-btn" [routerLink]="['/store', store.id]">{{ 'home.visit_store' | translate }}</button>
                     </div>
                 </div>
             </div>
