@@ -1,0 +1,145 @@
+<app-header></app-header>
+
+<main class="chat-page-container">
+  <div class="chat-wrapper">
+    
+    <!-- Sidebar / Contacts List -->
+    <aside class="chat-sidebar">
+      <div class="sidebar-header">
+        <h2 class="chat-title">الرسائل</h2>
+        <div class="chat-search">
+          <span class="material-icons-round">search</span>
+          <input type="text" [(ngModel)]="searchQuery" placeholder="بحث عن محادثة...">
+        </div>
+      </div>
+
+      <div class="contacts-list scrollbar-custom">
+        <div 
+          *ngFor="let contact of filteredContacts" 
+          class="contact-item" 
+          [class.active]="selectedContact?.id === contact.id"
+          (click)="selectContact(contact)"
+        >
+          <div class="avatar-wrapper">
+            <img [src]="contact.avatar" [alt]="contact.name" class="contact-avatar">
+            <span class="online-indicator" *ngIf="contact.online"></span>
+          </div>
+          
+          <div class="contact-info">
+            <div class="contact-header">
+              <span class="contact-name">{{ contact.name }}</span>
+              <span class="contact-time">{{ contact.lastMessageTime | date:'shortTime' }}</span>
+            </div>
+            <div class="contact-footer">
+              <span class="contact-last-msg">{{ contact.lastMessage }}</span>
+              <span class="unread-badge" *ngIf="contact.unreadCount > 0">{{ contact.unreadCount }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-contacts" *ngIf="filteredContacts.length === 0">
+          <span class="material-icons-round text-muted mb-2">search_off</span>
+          <p>لا توجد نتائج للبحث</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <section class="chat-workspace">
+      
+      <!-- Active Chat Header -->
+      <header class="workspace-header" *ngIf="selectedContact">
+        <div class="active-contact-info">
+          <img [src]="selectedContact.avatar" [alt]="selectedContact.name" class="active-avatar">
+          <div class="active-details">
+            <h3 class="active-name">{{ selectedContact.name }}</h3>
+            <span class="active-status">
+              <span class="status-dot" [class.online]="selectedContact.online"></span>
+              {{ selectedContact.online ? 'متصل الآن' : 'غير متصل' }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="workspace-actions">
+          <button class="icon-btn btn-outline" title="اتصال">
+            <span class="material-icons-round">call</span>
+          </button>
+          <button class="icon-btn btn-outline" title="تفاصيل المتجر" *ngIf="selectedContact.storeName">
+            <span class="material-icons-round">storefront</span>
+          </button>
+          <button class="icon-btn btn-outline" title="خيارات إضافية">
+            <span class="material-icons-round">more_vert</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Area -->
+      <div class="messages-area scrollbar-custom" #scrollMe *ngIf="selectedContact">
+        <div class="date-divider">
+          <span>اليوم</span>
+        </div>
+        
+        <div 
+          *ngFor="let msg of messages" 
+          class="message-wrapper" 
+          [class.sent]="msg.senderId === currentUserId"
+          [class.received]="msg.senderId !== currentUserId"
+        >
+          <!-- Show avatar ONLY for received messages directly beside message -->
+          <img *ngIf="msg.senderId !== currentUserId" [src]="selectedContact.avatar" class="msg-avatar">
+          
+          <div class="message-content">
+            <div class="message-bubble">
+              <p>{{ msg.text }}</p>
+            </div>
+            <div class="message-meta">
+              <span class="msg-time">{{ msg.timestamp | date:'shortTime' }}</span>
+              <span class="msg-status material-icons-round" *ngIf="msg.senderId === currentUserId">
+                {{ msg.status === 'read' ? 'done_all' : 'check' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Chat Selected State -->
+      <div class="no-chat-selected" *ngIf="!selectedContact">
+        <span class="material-icons-round huge-icon">forum</span>
+        <h3>اختر محادثة للبدء</h3>
+        <p>تواصل مع البائعين والمشترين بسهولة واحترافية.</p>
+      </div>
+
+      <!-- Message Input -->
+      <footer class="workspace-footer" *ngIf="selectedContact">
+        <button class="attach-btn" title="إرفاق ملف أو صورة">
+          <span class="material-icons-round">attach_file</span>
+        </button>
+        
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            [(ngModel)]="newMessage" 
+            (keyup.enter)="sendMessage()" 
+            placeholder="اكتب رسالتك هنا..."
+            autocomplete="off"
+          >
+          <button class="emoji-btn">
+            <span class="material-icons-round">sentiment_satisfied_alt</span>
+          </button>
+        </div>
+        
+        <button 
+          class="send-btn" 
+          [disabled]="!newMessage.trim()" 
+          (click)="sendMessage()"
+          [class.active]="newMessage.trim()"
+        >
+          <span class="material-icons-round">send</span>
+        </button>
+      </footer>
+
+    </section>
+  </div>
+</main>
+
+<app-footer></app-footer>

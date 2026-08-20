@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 <div class="ad-card" (click)="onCardClick()">
   <div class="card-image-wrap">
     <img [src]="ad.image" [alt]="ad.title" loading="lazy" class="ad-image">
     <span class="featured-badge" *ngIf="ad.isFeatured">{{ 'ad.featured' | translate }}</span>
+=======
+<div class="ad-card" [class.sponsored-card]="ad.isSponsored" (click)="onCardClick()">
+  <div class="card-image-wrap">
+    <img [src]="ad.image" [alt]="ad.title" loading="lazy" class="ad-image">
+    <span class="featured-badge" *ngIf="ad.isFeatured">{{ 'ad.featured' | translate }}</span>
+    <span class="sponsored-badge" *ngIf="ad.isSponsored">إعلان ممول</span>
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   </div>
   <div class="card-body">
     <h4 class="ad-title">{{ ad.title }}</h4>

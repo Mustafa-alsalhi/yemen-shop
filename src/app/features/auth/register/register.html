@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div class="register-wrapper" dir="rtl">
   <!-- Background Decorative Shapes -->
   <div class="bg-shape shape-1"></div>
@@ -96,11 +97,105 @@
           </div>
           <div class="error-text" *ngIf="isFieldInvalid('phone')">
             رقم الهاتف مطلوب
+=======
+<div class="modern-auth-container">
+  
+  <!-- Form Side -->
+  <div class="auth-form-side">
+    <div class="form-wrapper">
+      
+      <div class="form-header">
+        <h2 class="welcome-back">إنشاء حساب جديد 👋</h2>
+        <p class="subtitle">انضم لمنصة يمن شوب، وابدأ رحلتك معنا</p>
+      </div>
+
+      <!-- Error Alert -->
+      <div *ngIf="errorMessage" class="alert-box error">
+        <span>⚠️</span> {{ errorMessage }}
+      </div>
+
+      <!-- Account Type Toggle -->
+      <div class="account-type-toggle">
+        <button type="button" class="toggle-btn" [class.active]="selectedRole === 'user'" (click)="selectRole('user')">
+          👤 فرد / مستخدم
+        </button>
+        <button type="button" class="toggle-btn" [class.active]="selectedRole === 'business'" (click)="selectRole('business')">
+          🏢 منشأة تجارية
+        </button>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="premium-form">
+        
+        <!-- Full Name -->
+        <div class="input-group">
+          <label for="fullName">{{ selectedRole === 'business' ? 'اسم صاحب المنشأة / الممثل' : 'الاسم الكامل' }}</label>
+          <div class="input-with-icon">
+            <input type="text" id="fullName" formControlName="fullName" placeholder="أدخل الاسم الكامل" />
+            <span class="icon">👤</span>
+          </div>
+          <div *ngIf="isFieldInvalid('fullName')" class="error-msg">
+            <span *ngIf="registerForm.get('fullName')?.errors?.['required']">الاسم مطلوب.</span>
+            <span *ngIf="registerForm.get('fullName')?.errors?.['minlength']">الاسم يجب أن لا يقل عن 3 أحرف.</span>
+          </div>
+        </div>
+
+        <!-- Business Specific Fields -->
+        <ng-container *ngIf="selectedRole === 'business'">
+          <div class="info-box">
+            <span>ℹ️ تخضع حسابات المنشآت لمراجعة وتأكيد الإدارة قبل التفعيل الكامل.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="businessName">اسم المنشأة التجاري</label>
+            <div class="input-with-icon">
+              <input type="text" id="businessName" formControlName="businessName" placeholder="مثال: شركة سبأ للتقنية" />
+              <span class="icon">🏛️</span>
+            </div>
+            <div *ngIf="isFieldInvalid('businessName')" class="error-msg">
+              <span>اسم المنشأة التجاري مطلوب.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="commercialRegister">السجل التجاري</label>
+              <div class="input-with-icon no-icon">
+                <input type="text" id="commercialRegister" formControlName="commercialRegister" placeholder="CR-12345" />
+              </div>
+              <div *ngIf="isFieldInvalid('commercialRegister')" class="error-msg">
+                <span>السجل مطلوب.</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="licenseNumber">رقم الترخيص</label>
+              <div class="input-with-icon no-icon">
+                <input type="text" id="licenseNumber" formControlName="licenseNumber" placeholder="LIC-9988" />
+              </div>
+              <div *ngIf="isFieldInvalid('licenseNumber')" class="error-msg">
+                <span>الترخيص مطلوب.</span>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Email -->
+        <div class="input-group">
+          <label for="email">البريد الإلكتروني</label>
+          <div class="input-with-icon">
+            <input type="email" id="email" formControlName="email" placeholder="example@domain.com" />
+            <span class="icon">✉️</span>
+          </div>
+          <div *ngIf="isFieldInvalid('email')" class="error-msg">
+            <span *ngIf="registerForm.get('email')?.errors?.['required']">البريد الإلكتروني مطلوب.</span>
+            <span *ngIf="registerForm.get('email')?.errors?.['email']">بريد إلكتروني غير صالح.</span>
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
           </div>
         </div>
 
         <!-- Password -->
         <div class="input-group">
+<<<<<<< HEAD
           <label for="password">كلمة المرور <span class="required">*</span></label>
           <div class="input-wrapper">
             <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
@@ -111,11 +206,25 @@
           </div>
           <div class="error-text" *ngIf="isFieldInvalid('password')">
             كلمة المرور يجب ألا تقل عن 8 خانات
+=======
+          <label for="password">كلمة المرور</label>
+          <div class="input-with-icon">
+            <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password" placeholder="أدخل كلمة المرور" />
+            <button type="button" class="pwd-toggle" (click)="togglePasswordVisibility('password')">
+              {{ showPassword ? 'إخفاء' : 'عرض' }}
+            </button>
+            <span class="icon">🔒</span>
+          </div>
+          <div *ngIf="isFieldInvalid('password')" class="error-msg">
+            <span *ngIf="registerForm.get('password')?.errors?.['required']">كلمة المرور مطلوبة.</span>
+            <span *ngIf="registerForm.get('password')?.errors?.['minlength']">كلمة المرور لا تقل عن 6 أحرف.</span>
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
           </div>
         </div>
 
         <!-- Confirm Password -->
         <div class="input-group">
+<<<<<<< HEAD
           <label for="confirmPassword">تأكيد كلمة المرور <span class="required">*</span></label>
           <div class="input-wrapper">
             <input [type]="showPassword ? 'text' : 'password'" id="confirmPassword" formControlName="confirmPassword"
@@ -223,4 +332,83 @@
 
     </form>
   </div>
+=======
+          <label for="confirmPassword">تأكيد كلمة المرور</label>
+          <div class="input-with-icon">
+            <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword" formControlName="confirmPassword" placeholder="إعادة كلمة المرور" />
+            <button type="button" class="pwd-toggle" (click)="togglePasswordVisibility('confirm')">
+              {{ showConfirmPassword ? 'إخفاء' : 'عرض' }}
+            </button>
+            <span class="icon">🔒</span>
+          </div>
+          <div *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" class="error-msg">
+            <span>كلمات المرور غير متطابقة.</span>
+          </div>
+        </div>
+
+        <!-- Terms Checkbox -->
+        <label class="custom-checkbox">
+          <input type="checkbox" formControlName="acceptTerms" />
+          <span>أوافق على الشروط والأحكام وسياسة الخصوصية</span>
+        </label>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" [disabled]="isLoading || registerForm.invalid">
+          <span *ngIf="!isLoading">إنشاء الحساب</span>
+          <div *ngIf="isLoading" class="loader-spinner"></div>
+        </button>
+
+        <div class="divider">
+          <span>أو التسجيل بواسطة</span>
+        </div>
+
+        <!-- Social Login Grid -->
+        <div class="social-login-grid">
+          <button type="button" class="social-btn google-btn" (click)="onGoogleSignIn()" [disabled]="isLoading">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="social-logo">
+            <span>جوجل</span>
+          </button>
+          
+          <button type="button" class="social-btn apple-btn" [disabled]="isLoading">
+            <img src="https://www.svgrepo.com/show/511330/apple-173.svg" alt="Apple" class="social-logo apple-logo">
+            <span>Apple</span>
+          </button>
+        </div>
+
+      </form>
+
+      <div class="register-prompt">
+        لديك حساب بالفعل؟ 
+        <a routerLink="/login">تسجيل الدخول</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand Side -->
+  <div class="auth-brand-side">
+    <div class="brand-overlay"></div>
+    <div class="brand-content">
+      <div class="logo-wrapper">
+        <div class="logo-icon">🛍️</div>
+        <h1 class="logo-text">يمن شوب</h1>
+      </div>
+      
+      <h2 class="brand-headline">ابدأ بيع وشراء منتجاتك بسهولة وأمان</h2>
+      <p class="brand-description">
+        سجل حسابك الآن لتنضم إلى الآلاف من البائعين والمشترين في المنصة الأسرع نمواً للتجارة الإلكترونية الموثوقة.
+      </p>
+
+      <div class="glass-card-deco deco-1">
+        <div class="deco-icon">🚀</div>
+        <div class="deco-text">تجارة سريعة وآمنة</div>
+      </div>
+      
+      <div class="glass-card-deco deco-2">
+        <div class="deco-icon">🛡️</div>
+        <div class="deco-text">حماية متقدمة للبيانات</div>
+      </div>
+    </div>
+  </div>
+
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 </div>

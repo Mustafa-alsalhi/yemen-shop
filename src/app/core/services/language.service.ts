@@ -8,7 +8,11 @@ import { BehaviorSubject } from 'rxjs';
 export class LanguageService {
   private lang = 'ar';
   private currentLangSubject = new BehaviorSubject<string>('ar');
+<<<<<<< HEAD
   
+=======
+
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   currentLang$ = this.currentLangSubject.asObservable();
 
   constructor(
@@ -33,10 +37,17 @@ export class LanguageService {
   setLanguage(lang: string): void {
     this.lang = lang;
     this.currentLangSubject.next(lang);
+<<<<<<< HEAD
     
     // Save to LocalStorage
     localStorage.setItem('app-lang', lang);
     
+=======
+
+    // Save to LocalStorage
+    localStorage.setItem('app-lang', lang);
+
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
     // Set Direction globally on the HTML / Body
     this.document.documentElement.lang = lang;
     this.document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -46,4 +57,11 @@ export class LanguageService {
   get currentLang(): string {
     return this.lang;
   }
+<<<<<<< HEAD
+=======
+
+  isRtl(): boolean {
+    return this.lang === 'ar';
+  }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }

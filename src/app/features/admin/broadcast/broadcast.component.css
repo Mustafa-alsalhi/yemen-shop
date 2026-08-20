@@ -2,8 +2,13 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
   
+<<<<<<< HEAD
   --brand-primary: #0f766e; /* Dark Teal */
   --brand-secondary: #14b8a6; /* Water Green */
+=======
+  --brand-primary: #032C4F; /* Dark Teal */
+  --brand-secondary: #0F427E; /* Water Green */
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   --brand-highlight: #f97316; /* Fiery Orange */
   
   --bg-main: #f8fafc;
@@ -82,7 +87,11 @@
 }
 .form-control:focus {
   border-color: var(--brand-secondary); background: #ffffff;
+<<<<<<< HEAD
   box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+=======
+  box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.1);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 .error-text { color: #ef4444; font-size: 0.8rem; font-weight: 700; margin-top: 0.2rem; }
 
@@ -141,7 +150,11 @@
 .toast-snackbar {
   position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 9999;
   background: var(--brand-secondary); color: #fff; padding: 1rem 1.5rem;
+<<<<<<< HEAD
   border-radius: 12px; font-weight: 700; box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.4);
+=======
+  border-radius: 12px; font-weight: 700; box-shadow: 0 10px 25px -5px rgba(15, 66, 126, 0.4);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   display: flex; align-items: center; gap: 0.75rem; font-family: 'Tajawal', sans-serif;
 }
 .toast-icon {

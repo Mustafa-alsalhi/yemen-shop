@@ -1,11 +1,30 @@
 .promo-section {
+<<<<<<< HEAD
   padding: 1.5rem 0 2rem;
+=======
+  max-width: var(--container-max, 1320px);
+  margin: 1rem auto;
+  padding: 1.25rem 1.5rem !important;
+  background: var(--color-surface, var(--brand-card-white, #ffffff));
+  border-radius: 0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--color-border-light, #e2e8f0);
+}
+
+.dark-mode .promo-section,
+:host-context(.dark-mode) .promo-section {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .container {
   max-width: 1320px;
   margin: 0 auto;
+<<<<<<< HEAD
   padding: 0 1.5rem;
+=======
+  padding: 0 !important; /* Prevents double padding */
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .section-header {
@@ -24,13 +43,21 @@
 }
 
 .view-all-btn:hover {
+<<<<<<< HEAD
   color: #0F766E;
+=======
+  color: #032C4F;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   text-decoration: underline;
 }
 
 .section-title {
   /* Requested rule: Dark Teal for section title */
+<<<<<<< HEAD
   color: #0F766E;
+=======
+  color: #032C4F;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   font-size: 1.3rem;
   font-weight: 800;
   display: flex;
@@ -44,6 +71,7 @@
 }
 
 .banners-grid {
+<<<<<<< HEAD
   display: grid;
   /* 1-2 on Mobile (depends on screen width), 3-4 on Desktop */
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -58,6 +86,27 @@
 
 /* Base link setup */
 .banner-link {
+=======
+  display: flex;
+  overflow-x: auto;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.banners-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Base link setup (converted to horizontal scroll card) */
+.banner-link {
+  flex: 0 0 calc((100% - 3rem) / 3); /* Fits roughly 3 banners on Desktop precisely */
+  min-width: 350px;
+  scroll-snap-align: start;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   display: block;
   text-decoration: none;
   border-radius: 16px; /* modern border-radius */
@@ -67,6 +116,17 @@
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
+<<<<<<< HEAD
+=======
+@media (max-width: 768px) {
+  .banner-link {
+    flex: 0 0 280px;
+    min-width: 280px;
+    max-width: 280px;
+  }
+}
+
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 /* Image wrapper guarantees shape */
 .banner-image-wrapper {
   overflow: hidden;

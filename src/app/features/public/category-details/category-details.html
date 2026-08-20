@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div class="category-page">
     <app-header></app-header>
   
@@ -81,3 +82,302 @@
   
     <app-footer></app-footer>
   </div>
+=======
+<app-header></app-header>
+
+<div class="category-page" [class.has-fixed-filter]="isFilterFixed">
+  <!-- EDGE-TO-EDGE STICKY HEADER -->
+  <div class="sticky-filter-wrapper" [class.fixed-filter-active]="isFilterFixed">
+    <div class="container custom-wrapper">
+      <!-- Breadcrumbs Component -->
+      <nav class="breadcrumbs">
+      <a routerLink="/">الرئيسية</a>
+      <span class="separator">/</span>
+      <a routerLink="/category/all">الأقسام</a>
+      <span class="separator">/</span>
+
+      <!-- Show Main Category -->
+      <a [routerLink]="categoryId.length > 1 ? '/category/' + categoryId.charAt(0) : null"
+        [class.current]="!subCategoryName">
+        {{ categoryName }}
+      </a>
+
+      <!-- Show Sub Category if it exists -->
+      <ng-container *ngIf="subCategoryName">
+        <span class="separator">/</span>
+        <span class="current">{{ subCategoryName }}</span>
+      </ng-container>
+    </nav>
+
+    <div class="page-layout-vertical">
+
+      <!-- THE NEW ELEGANT TOP SEARCH BAR -->
+      <form class="top-search-bar border-card" [formGroup]="filterForm">
+        
+        <!-- Keyword Search Row -->
+        <div class="search-input-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+          </svg>
+          <input type="text" formControlName="keyword" placeholder="ابحث عن سيارة، عقار، أو إعلان (مثال: تويوتا، الرياض...)" class="global-search-input" />
+        </div>
+
+        <!-- Filter Dropdowns Row -->
+        <div class="filter-dropdowns-row">
+          
+          <!-- City Dropdown -->
+          <div class="dropdown-filter" [class.active]="activeDropdown === 'city'">
+            <button type="button" class="dropdown-trigger" [class.has-value]="filterForm.get('city')?.value" (click)="toggleDropdown('city', $event)">
+              <span class="btn-text">{{ filterForm.get('city')?.value || 'المدينة' }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
+            </button>
+            <div class="dropdown-menu" (click)="$event.stopPropagation()">
+              <div class="clean-list-group">
+                <label class="clean-list-item">
+                  <input type="radio" formControlName="city" value="" (change)="activeDropdown = null" />
+                  <span>جميع المدن</span>
+                </label>
+                <label class="clean-list-item">
+                  <input type="radio" formControlName="city" value="الرياض" (change)="activeDropdown = null" />
+                  <span>الرياض</span>
+                </label>
+                <label class="clean-list-item">
+                  <input type="radio" formControlName="city" value="جدة" (change)="activeDropdown = null" />
+                  <span>جدة</span>
+                </label>
+                <label class="clean-list-item">
+                  <input type="radio" formControlName="city" value="الدمام" (change)="activeDropdown = null" />
+                  <span>الدمام</span>
+                </label>
+                <label class="clean-list-item">
+                  <input type="radio" formControlName="city" value="مكة" (change)="activeDropdown = null" />
+                  <span>مكة</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Dropdown -->
+          <div class="dropdown-filter" [class.active]="activeDropdown === 'price'">
+            <button type="button" class="dropdown-trigger" [class.has-value]="filterForm.get('minPrice')?.value || filterForm.get('maxPrice')?.value" (click)="toggleDropdown('price', $event)">
+              <span class="btn-text">{{ (filterForm.get('minPrice')?.value || filterForm.get('maxPrice')?.value) ? 'السعر محدد' : 'السعر' }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
+            </button>
+            <div class="dropdown-menu price-menu" (click)="$event.stopPropagation()">
+              <div class="price-inputs">
+                <input type="number" formControlName="minPrice" placeholder="من" class="menu-input" />
+                <span>-</span>
+                <input type="number" formControlName="maxPrice" placeholder="إلى" class="menu-input" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Filters Engine -->
+          <ng-container formGroupName="dynamicProps" *ngIf="dynamicFilterFields.length > 0">
+            <div class="dropdown-filter" *ngFor="let field of dynamicFilterFields" [class.active]="activeDropdown === field.key">
+              <button type="button" class="dropdown-trigger" [class.has-value]="filterForm.get('dynamicProps.' + field.key)?.value" (click)="toggleDropdown(field.key, $event)">
+                <span class="btn-text">{{ filterForm.get('dynamicProps.' + field.key)?.value || field.label }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
+              </button>
+              
+              <div class="dropdown-menu" (click)="$event.stopPropagation()">
+                <ng-container [ngSwitch]="field.type">
+                  <!-- Select Control -->
+                  <div *ngSwitchCase="'select'" class="clean-list-group">
+                    <label class="clean-list-item">
+                      <input type="radio" [formControlName]="field.key" value="" (change)="activeDropdown = null" />
+                      <span>الكل</span>
+                    </label>
+                    <label class="clean-list-item" *ngFor="let opt of field.options">
+                      <input type="radio" [formControlName]="field.key" [value]="opt" (change)="activeDropdown = null" />
+                      <span>{{ opt }}</span>
+                    </label>
+                  </div>
+                  <!-- Number Control -->
+                  <input *ngSwitchCase="'number'" type="number" [formControlName]="field.key" [placeholder]="field.placeholder" class="menu-input" />
+                  <!-- Radio Control Group -->
+                  <div *ngSwitchCase="'radio'" class="radio-vertical-list">
+                    <label class="radio-item" *ngFor="let opt of field.options">
+                      <input type="radio" [formControlName]="field.key" [value]="opt" />
+                      <span class="custom-radio"></span> {{ opt }}
+                    </label>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- Reset Filters Button -->
+          <button type="button" class="btn-clear-menu" (click)="resetFilters(); activeDropdown = null">إلغاء الفلاتر</button>
+
+          <!-- All Filters Button -->
+          <button type="button" class="dropdown-trigger" style="background: #0F766E; color: white; border: none; padding: 0.6rem 1.25rem;" (click)="isAllFiltersModalOpen = true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z"/></svg>
+            جميع الفلاتر
+          </button>
+        </div>
+      </form>
+
+      <!-- ALL FILTERS MODAL (Enterprise Style) -->
+      <div class="filters-modal-overlay" *ngIf="isAllFiltersModalOpen" (click)="isAllFiltersModalOpen = false">
+        <div class="filters-modal" (click)="$event.stopPropagation()">
+          
+          <div class="modal-header-nav">
+            <h3>جميع الفلاتر المتقدمة</h3>
+            <button class="btn-close-modal" (click)="isAllFiltersModalOpen = false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+            </button>
+          </div>
+
+          <form [formGroup]="filterForm" class="filters-modal-body">
+            
+            <div class="modal-filter-group">
+              <label class="modal-filter-label">المدينة</label>
+              <select formControlName="city" class="menu-input">
+                <option value="">جميع المدن</option>
+                <option value="الرياض">الرياض</option>
+                <option value="جدة">جدة</option>
+                <option value="الدمام">الدمام</option>
+                <option value="مكة">مكة</option>
+              </select>
+            </div>
+
+            <div class="modal-filter-group">
+              <label class="modal-filter-label">النطاق السعري (ر.س)</label>
+              <div class="price-inputs">
+                <input type="number" formControlName="minPrice" placeholder="من" class="menu-input" />
+                <span>-</span>
+                <input type="number" formControlName="maxPrice" placeholder="إلى" class="menu-input" />
+              </div>
+            </div>
+
+            <ng-container formGroupName="dynamicProps" *ngIf="dynamicFilterFields.length > 0">
+              <div class="modal-filter-group" *ngFor="let field of dynamicFilterFields">
+                <label class="modal-filter-label">{{ field.label }}</label>
+                
+                <ng-container [ngSwitch]="field.type">
+                  <select *ngSwitchCase="'select'" [formControlName]="field.key" class="menu-input">
+                    <option value="">الكل</option>
+                    <option *ngFor="let opt of field.options" [value]="opt">{{ opt }}</option>
+                  </select>
+                  <input *ngSwitchCase="'number'" type="number" [formControlName]="field.key" [placeholder]="field.placeholder" class="menu-input" />
+                  <div *ngSwitchCase="'radio'" class="radio-vertical-list">
+                    <label class="radio-item" *ngFor="let opt of field.options">
+                      <input type="radio" [formControlName]="field.key" [value]="opt" />
+                      <span class="custom-radio"></span> {{ opt }}
+                    </label>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+
+          </form>
+
+          <div class="filters-modal-footer">
+            <button type="button" class="btn-reset-modal" (click)="resetFilters()">إلغاء</button>
+            <button type="button" class="btn-apply-modal" (click)="applyFilters(); isAllFiltersModalOpen = false">عرض النتائج</button>
+          </div>
+        </div>
+      </div>
+      </div> <!-- /page-layout-vertical -->
+    </div> <!-- /container -->
+  </div> <!-- /sticky-filter-wrapper -->
+
+  <div class="container custom-wrapper page-results-section" style="margin-top: 1.5rem;">
+    <!-- Main Results Display Area -->
+      <main class="results-area full-width-results">
+
+        <!-- Results Top Bar -->
+        <div class="results-topbar border-card">
+          <div class="results-count">
+            نتائج البحث: <strong>{{ displayedAds.length }}</strong> إعلان مطابق
+          </div>
+          <div class="sort-controls">
+            <label>ترتيب حسب:</label>
+            <select class="custom-input sort-select" (change)="onSortChange($event)" [value]="sortOption">
+              <option value="newest">الأحدث وصولاً</option>
+              <option value="lowestPrice">الأقل سعراً</option>
+              <option value="highestPrice">الأعلى سعراً</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Populated Ads Grid 3x3 -->
+        <div class="border-card main-results-container" style="padding: 1.5rem;" *ngIf="paginatedAds.length > 0; else emptyState">
+          <div class="ads-grid">
+          <div class="ad-card" *ngFor="let ad of paginatedAds">
+            <div class="img-wrapper">
+              <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
+              <span class="city-tag">{{ ad.city }}</span>
+              <div class="views-tag">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
+                  <path
+                    d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                </svg>
+                {{ ad.viewsCount }}
+              </div>
+              <button class="fav-btn" [class.is-fav]="ad.isFavorite" (click)="toggleFavorite(ad, $event)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path
+                    d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
+                </svg>
+              </button>
+            </div>
+            <div class="card-body">
+              <h4 class="ad-title">{{ ad.title }}</h4>
+              <div class="ad-price">
+                {{ ad.price | number }} <small>ر.س</small>
+                <span class="negotiable-tag" *ngIf="ad.negotiable">قابل للتفاوض</span>
+              </div>
+              <div class="ad-meta">
+                <span class="meta-publisher">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                    viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                    <path d="M0 14s1-4 8-4 8 4 8 4H0z" />
+                  </svg>
+                  {{ ad.publisherName }}
+                </span>
+                <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
+                  {{ ad.publisherType === 'establishment' ? 'مؤسسة' : 'فرد' }}
+                </span>
+              </div>
+              <span class="ad-time">{{ ad.timeAgo }}</span>
+            </div>
+          </div>
+          </div> <!-- End Ads Grid -->
+
+          <!-- Minimal Pagination Blocks -->
+          <div class="pagination-controls" *ngIf="totalPages > 1">
+          <button class="page-btn" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">السابق</button>
+          <span class="page-info">صفحة <strong>{{ currentPage }}</strong> من <strong>{{ totalPages }}</strong></span>
+          <button class="page-btn" (click)="changePage(currentPage + 1)"
+            [disabled]="currentPage === totalPages">التالي</button>
+          </div>
+        </div> <!-- End border-card wrapper -->
+
+        <!-- 404 Empty State (No Ad matches) -->
+        <ng-template #emptyState>
+          <div class="empty-state border-card">
+            <div class="empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" viewBox="0 0 16 16">
+                <path
+                  d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" />
+                <path
+                  d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+              </svg>
+            </div>
+            <h3>لا توجد أي نتائج مطابقة</h3>
+            <p>حاول تعديل الفلاتر الجانبية أو مسحها لعرض نطاق أوسع للمنتجات</p>
+            <button class="btn-reset-filters mt-3" (click)="resetFilters()"
+              style="width: auto; padding: 10px 40px; margin-top: 15px;">إنعاش جميع الفلاتر</button>
+          </div>
+        </ng-template>
+
+      </main>
+  </div>
+</div>
+
+<app-footer></app-footer>
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7

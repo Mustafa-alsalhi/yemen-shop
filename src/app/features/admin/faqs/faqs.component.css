@@ -38,7 +38,11 @@
 .page-title {
   font-size: 1.8rem;
   font-weight: 800;
+<<<<<<< HEAD
   color: #0F766E;
+=======
+  color: #032C4F;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   margin: 0 0 0.5rem 0;
 }
 .page-subtitle {
@@ -78,8 +82,13 @@
 }
 .search-box input:focus {
   outline: none;
+<<<<<<< HEAD
   border-color: #14B8A6;
   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+=======
+  border-color: #0F427E;
+  box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .btn-primary {
@@ -154,13 +163,21 @@
   min-width: 0;
 }
 .icon-toggle {
+<<<<<<< HEAD
   color: #14B8A6;
+=======
+  color: #0F427E;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   flex-shrink: 0;
 }
 .question-text {
   font-size: 1.05rem;
   font-weight: 700;
+<<<<<<< HEAD
   color: #0F766E;
+=======
+  color: #032C4F;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   margin: 0;
   font-family: inherit;
 }
@@ -211,12 +228,20 @@
   padding: 1rem 1.5rem;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
+<<<<<<< HEAD
   border-right: 4px solid #14B8A6; /* Water green highlight */
+=======
+  border-right: 4px solid #0F427E; /* Water green highlight */
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   color: #475569;
   font-size: 0.95rem;
   line-height: 1.6;
 }
+<<<<<<< HEAD
 .answer-content strong { color: #0F766E; display: block; margin-bottom: 0.3rem;}
+=======
+.answer-content strong { color: #032C4F; display: block; margin-bottom: 0.3rem;}
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .answer-content p { margin: 0; }
 
 /* Toggle Switch */
@@ -247,8 +272,13 @@
   transition: .3s;
   border-radius: 50%;
 }
+<<<<<<< HEAD
 .toggle-switch input:checked + .slider { background-color: #14B8A6; }
 .toggle-switch input:focus + .slider { box-shadow: 0 0 1px #14B8A6; }
+=======
+.toggle-switch input:checked + .slider { background-color: #0F427E; }
+.toggle-switch input:focus + .slider { box-shadow: 0 0 1px #0F427E; }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .toggle-switch input:checked + .slider:before { transform: translateX(20px); }
 
 /* Modal */
@@ -272,7 +302,11 @@
   display: flex; justify-content: space-between; align-items: center;
   background-color: #f8fafc;
 }
+<<<<<<< HEAD
 .modal-header h3 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #0F766E; }
+=======
+.modal-header h3 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #032C4F; }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .btn-close {
   background: none; border: none; color: #94a3b8; cursor: pointer;
   transition: color 0.2s;
@@ -293,7 +327,11 @@
   transition: all 0.2s;
   background-color: #f8fafc;
 }
+<<<<<<< HEAD
 .form-control:focus { outline: none; border-color: #14B8A6; background: #fff; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+=======
+.form-control:focus { outline: none; border-color: #0F427E; background: #fff; box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1); }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 textarea.form-control { resize: vertical; min-height: 100px; }
 .error-text { display: block; color: #dc2626; font-size: 0.8rem; margin-top: 5px; font-weight: 600; }
 

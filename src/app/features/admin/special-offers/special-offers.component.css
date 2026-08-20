@@ -27,7 +27,11 @@
 .header-titles .page-title {
   font-size: 1.8rem;
   font-weight: 800;
+<<<<<<< HEAD
   color: #0F766E;
+=======
+  color: #032C4F;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -98,7 +102,11 @@
 .card-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
+<<<<<<< HEAD
   background: rgba(15, 118, 110, 0.6);
+=======
+  background: rgba(3, 44, 79, 0.6);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,8 +137,13 @@
 }
 .btn-icon:hover { transform: scale(1.1); }
 .btn-edit {
+<<<<<<< HEAD
   background: #14B8A6;
   box-shadow: 0 4px 10px rgba(20, 184, 166, 0.4);
+=======
+  background: #0F427E;
+  box-shadow: 0 4px 10px rgba(15, 66, 126, 0.4);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 .btn-delete {
   background: #EF4444;
@@ -154,7 +167,11 @@
 .dl-row dd {
   margin: 0;
   font-weight: 600;
+<<<<<<< HEAD
   color: #14B8A6;
+=======
+  color: #0F427E;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   font-size: 0.9rem;
   white-space: nowrap;
   overflow: hidden;
@@ -219,7 +236,11 @@
   margin: 0;
   font-size: 1.35rem;
   font-weight: 800;
+<<<<<<< HEAD
   color: #0F766E;
+=======
+  color: #032C4F;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 .close-btn {
   background: #F1F5F9;
@@ -270,7 +291,11 @@
   color: #1E293B;
   outline: none;
 }
+<<<<<<< HEAD
 .form-control:focus { border-color: #14B8A6; }
+=======
+.form-control:focus { border-color: #0F427E; }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .ltr-input { direction: ltr; text-align: left; }
 
 .error-msg {
@@ -282,7 +307,11 @@
 
 /* Visual Upload Area */
 .visual-upload {
+<<<<<<< HEAD
   border: 2px dashed #14B8A6;
+=======
+  border: 2px dashed #0F427E;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   border-radius: 12px;
   background-color: #F0FDFB;
   position: relative;
@@ -310,7 +339,11 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
+<<<<<<< HEAD
   color: #0F766E;
+=======
+  color: #032C4F;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   font-weight: 800;
 }
 

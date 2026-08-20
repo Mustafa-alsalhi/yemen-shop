@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div class="login-wrapper" dir="rtl">
   <!-- Background Decorative Animated Shapes -->
   <div class="bg-shape shape-1"></div>
@@ -91,5 +92,142 @@
       </div>
 
     </form>
+=======
+<div class="modern-auth-container">
+  <!-- Brand Side (Left/Right depending on RTL) -->
+  <div class="auth-brand-side">
+    <div class="brand-overlay"></div>
+    <div class="brand-content">
+      <div class="logo-wrapper">
+        <span class="logo-icon">🛍️</span>
+        <h1 class="logo-text">يمن شوب</h1>
+      </div>
+      <h2 class="brand-headline">بوابتك الذكية للتجارة</h2>
+      <p class="brand-description">
+        مرحباً بك في يمن شوب، المنصة الأولى التي تجمع المشترين والبائعين في بيئة آمنة، سريعة، وموثوقة لتبادل المنتجات والخدمات.
+      </p>
+      
+      <!-- Premium Glass Cards Decoration -->
+      <div class="glass-card-deco deco-1">
+        <div class="deco-icon">🔒</div>
+        <div class="deco-text">تسجيل دخول آمن ومشفّر</div>
+      </div>
+      <div class="glass-card-deco deco-2">
+        <div class="deco-icon">⚡</div>
+        <div class="deco-text">وصول سريع لآلاف الإعلانات</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Side -->
+  <div class="auth-form-side">
+    <div class="form-wrapper">
+      <div class="form-header">
+        <h2 class="welcome-back">مرحباً بعودتك 👋</h2>
+        <p class="subtitle">سجل دخولك للمتابعة إلى حسابك</p>
+      </div>
+
+      <!-- Quick Tester Access -->
+      <div class="tester-quick-access">
+        <span class="tester-label">حسابات تجريبية:</span>
+        <div class="tester-badges">
+          <button type="button" class="tester-badge" (click)="fillAdminAccount(1)">أدمن 1</button>
+          <button type="button" class="tester-badge" (click)="fillAdminAccount(2)">أدمن 2</button>
+        </div>
+      </div>
+
+      <!-- Account Type Toggle -->
+      <div class="account-type-toggle">
+        <button type="button" class="toggle-btn" [class.active]="selectedRole === 'user'" (click)="selectRole('user')">
+          <i class="icon">👤</i> فرد / مستخدم
+        </button>
+        <button type="button" class="toggle-btn" [class.active]="selectedRole === 'business'" (click)="selectRole('business')">
+          <i class="icon">🏢</i> منشأة تجارية
+        </button>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="alert-box error" *ngIf="errorMessage">
+        <i class="alert-icon">⚠️</i>
+        <span class="alert-text">{{ errorMessage }}</span>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="premium-form">
+        
+        <!-- Email -->
+        <div class="input-group" [class.has-error]="isFieldInvalid('email')">
+          <label for="email">البريد الإلكتروني</label>
+          <div class="input-with-icon">
+            <span class="icon">✉️</span>
+            <input type="email" id="email" formControlName="email" placeholder="example@domain.com" autocomplete="email">
+          </div>
+          <span class="error-msg" *ngIf="isFieldInvalid('email')">
+            <ng-container *ngIf="loginForm.get('email')?.errors?.['required']">مطلوب إدخال البريد الإلكتروني.</ng-container>
+            <ng-container *ngIf="loginForm.get('email')?.errors?.['email']">البريد غير صالح.</ng-container>
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group" [class.has-error]="isFieldInvalid('password')">
+          <label for="password">كلمة المرور</label>
+          <div class="input-with-icon">
+            <span class="icon">🔒</span>
+            <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="pwd-toggle" (click)="togglePasswordVisibility()">
+              {{ showPassword ? 'إخفاء' : 'عرض' }}
+            </button>
+          </div>
+          <span class="error-msg" *ngIf="isFieldInvalid('password')">
+            <ng-container *ngIf="loginForm.get('password')?.errors?.['required']">كلمة المرور مطلوبة.</ng-container>
+            <ng-container *ngIf="loginForm.get('password')?.errors?.['minlength']">يجب ألا تقل عن 6 أحرف.</ng-container>
+          </span>
+        </div>
+
+        <!-- Options -->
+        <div class="form-actions-row">
+          <label class="custom-checkbox">
+            <input type="checkbox" formControlName="rememberMe">
+            <span class="checkmark"></span>
+            <span class="label-text">تذكرني</span>
+          </label>
+          <a routerLink="/forgot-password" class="forgot-link">نسيت كلمة المرور؟</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" [disabled]="isLoading">
+          <span *ngIf="!isLoading">تسجيل الدخول</span>
+          <div *ngIf="isLoading" class="loader-spinner"></div>
+        </button>
+
+        <!-- Magic Link -->
+        <button type="button" class="magic-link-btn" (click)="sendMagicLink()" [disabled]="isLoading">
+          ✨ إرسال رابط تسجيل دخول سحري
+        </button>
+
+        <div class="divider">
+          <span>أو الدخول بواسطة</span>
+        </div>
+
+        <!-- Social Login Grid -->
+        <div class="social-login-grid">
+          <button type="button" class="social-btn google-btn" (click)="onGoogleSignIn()" [disabled]="isLoading">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="social-logo">
+            <span>جوجل</span>
+          </button>
+          
+          <button type="button" class="social-btn apple-btn" (click)="onAppleSignIn()" [disabled]="isLoading">
+            <img src="https://www.svgrepo.com/show/511330/apple-173.svg" alt="Apple" class="social-logo apple-logo">
+            <span>Apple</span>
+          </button>
+        </div>
+
+      </form>
+
+      <p class="register-prompt">
+        ليس لديك حساب؟ <a routerLink="/register">سجل الآن مجاناً</a>
+      </p>
+
+    </div>
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   </div>
 </div>

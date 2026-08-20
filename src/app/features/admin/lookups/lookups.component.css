@@ -2,8 +2,13 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
   
+<<<<<<< HEAD
   --brand-primary: #0f766e;
   --brand-secondary: #14b8a6;
+=======
+  --brand-primary: #032C4F;
+  --brand-secondary: #0F427E;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   --brand-highlight: #f97316;
   
   --bg-main: #f8fafc;
@@ -146,5 +151,9 @@ input:checked + .slider:before { transform: translateX(20px); }
   outline: none; font-family: inherit; font-size: 0.95rem; color: var(--text-main);
   background: var(--bg-main); transition: 0.2s;
 }
+<<<<<<< HEAD
 .form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15); }
+=======
+.form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.15); }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .error-text { color: #ef4444; font-size: 0.8rem; font-weight: 700; margin-top: 0.2rem; }

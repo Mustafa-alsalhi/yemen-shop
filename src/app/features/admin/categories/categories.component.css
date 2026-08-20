@@ -101,7 +101,11 @@
 }
 .tab-btn.active {
   background: #ffffff;
+<<<<<<< HEAD
   color: #14b8a6;
+=======
+  color: #0F427E;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
@@ -117,8 +121,13 @@
 }
 .search-box:focus-within {
   background: #fff;
+<<<<<<< HEAD
   border-color: #14b8a6;
   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+=======
+  border-color: #0F427E;
+  box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 .search-icon { color: #94a3b8; margin-left: 0.75rem; }
 .search-box input {
@@ -268,7 +277,11 @@ input:checked + .slider:before { transform: translateX(20px); }
   transition: all 0.2s;
 }
 .btn-add { color: #f97316; } .btn-add:hover { background: #ffedd5; }
+<<<<<<< HEAD
 .btn-edit { color: #14b8a6; } .btn-edit:hover { background: #f0fdfa; }
+=======
+.btn-edit { color: #0F427E; } .btn-edit:hover { background: #f0fdfa; }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .btn-delete { color: #ef4444; } .btn-delete:hover { background: #fef2f2; }
 .empty-state { text-align: center; padding: 3rem !important; color: #64748b; font-weight: 600; }
 
@@ -307,7 +320,11 @@ input:checked + .slider:before { transform: translateX(20px); }
   padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid #cbd5e1;
   font-family: inherit; font-size: 0.95rem; color: #1e293b; outline: none; transition: all 0.2s;
 }
+<<<<<<< HEAD
 .form-control:focus { border-color: #14b8a6; box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1); }
+=======
+.form-control:focus { border-color: #0F427E; box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.1); }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
 /* Upload image styling */
 .upload-wrapper {

@@ -2,6 +2,17 @@
 
 :host {
   display: block;
+<<<<<<< HEAD
+=======
+  overflow: visible !important;
+}
+
+/* Force global header to NOT be fixed on this specific page */
+:host ::ng-deep app-header {
+  position: relative !important;
+  z-index: 1100 !important;
+  display: block !important;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 /* Page Layout */
@@ -11,6 +22,11 @@
   color: var(--text-main);
   display: flex;
   flex-direction: column;
+<<<<<<< HEAD
+=======
+  position: relative;
+  z-index: 1; /* Keep under the header */
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .page-container {
@@ -150,7 +166,11 @@
   color: var(--brand-dark-teal);
 }
 .tag-negotiable {
+<<<<<<< HEAD
   background-color: rgba(20, 184, 166, 0.1);
+=======
+  background-color: rgba(15, 66, 126, 0.1);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   color: var(--brand-water-green);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
@@ -303,9 +323,15 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
+<<<<<<< HEAD
   background-color: rgba(20, 184, 166, 0.08);
   color: var(--brand-dark-teal);
   border: 1px solid rgba(20, 184, 166, 0.2);
+=======
+  background-color: rgba(15, 66, 126, 0.08);
+  color: var(--brand-dark-teal);
+  border: 1px solid rgba(15, 66, 126, 0.2);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   padding: 0.5rem 1rem;
   border-radius: 50px;
   font-weight: 700;
@@ -507,7 +533,11 @@
 }
 .btn-message:hover {
   border-color: var(--brand-dark-teal);
+<<<<<<< HEAD
   background: rgba(15, 118, 110, 0.05);
+=======
+  background: rgba(3, 44, 79, 0.05);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .safety-tip {
@@ -525,7 +555,11 @@
   padding: 1.5rem;
   background: var(--bg-card);
   border: 1px solid var(--brand-water-green); /* highlight this box */
+<<<<<<< HEAD
   box-shadow: 0 8px 24px rgba(20, 184, 166, 0.08);
+=======
+  box-shadow: 0 8px 24px rgba(15, 66, 126, 0.08);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 .chat-heading {
   margin-top: 0;
@@ -560,7 +594,11 @@
   transition: all 0.2s;
 }
 .chip-btn:hover {
+<<<<<<< HEAD
   background: rgba(20, 184, 166, 0.1);
+=======
+  background: rgba(15, 66, 126, 0.1);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   border-color: var(--brand-water-green);
   color: var(--brand-dark-teal);
 }
@@ -822,7 +860,11 @@
 .btn-fixed-chat {
   background: var(--brand-water-green);
   color: white;
+<<<<<<< HEAD
   box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+=======
+  box-shadow: 0 4px 12px rgba(15, 66, 126, 0.3);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 @media (max-width: 768px) {
@@ -857,3 +899,74 @@
   }
 }
 
+<<<<<<< HEAD
+=======
+/* Commercial Sidebar Ad Card */
+.sidebar-ad-card {
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.5rem;
+}
+.sidebar-ad-card .banner-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+.sidebar-ad-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.sidebar-ad-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.sidebar-ad-text h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--brand-dark-teal);
+  line-height: 1.4;
+}
+.sidebar-ad-text p {
+  margin: 0 0 1rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.sidebar-ad-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.8rem;
+  background: var(--brand-water-green);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(15, 66, 126, 0.2);
+  transition: all 0.2s ease;
+}
+.sidebar-ad-btn:hover {
+  background: var(--brand-dark-teal);
+  box-shadow: 0 6px 16px rgba(3, 44, 79, 0.3);
+  transform: translateY(-2px);
+}
+
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7

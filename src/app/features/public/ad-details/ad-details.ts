@@ -24,11 +24,19 @@ export class AdDetails implements OnInit {
   onWindowScroll() {
     this.showFixedHeader = window.scrollY > 300;
   }
+<<<<<<< HEAD
   
   // Global state for current ad
   ad: any;
   seller: any;
   
+=======
+
+  // Global state for current ad
+  ad: any;
+  seller: any;
+
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   // Modal State
   showReportModal = false;
 
@@ -103,9 +111,14 @@ export class AdDetails implements OnInit {
         city: 'جدة', category: 'أجهزة إلكترونية', datePosted: 'منذ ساعة', views: 980, likes: 67,
         rating: 4.9, ratingCount: 8,
         images: [
+<<<<<<< HEAD
           'https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=800&q=80',
           'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80'
         ],
+=======
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80',
+         ],
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
         description: `آيفون 14 برو ماكس سعة 256 جيجابايت، لون بنفسجي غامق. الجهاز نظيف جداً بدون أي خدوش.
 البطارية 94% وجميع القطع أصلية. يأتي مع الكرتون والشاحن الأصلي وكفر حماية هدية.`,
         attributes: [
@@ -262,7 +275,11 @@ export class AdDetails implements OnInit {
   suggestedAds: any[] = [];
 
   constructor(
+<<<<<<< HEAD
     private route: ActivatedRoute, 
+=======
+    private route: ActivatedRoute,
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
     private router: Router,
     private sanitizer: DomSanitizer
   ) {}
@@ -344,7 +361,11 @@ export class AdDetails implements OnInit {
 
   sendDirectMessage(): void {
     if (!this.customMessage.trim()) return;
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
     this.isMessageSending = true;
     // Simulate API network request
     setTimeout(() => {

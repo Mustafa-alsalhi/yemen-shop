@@ -13,5 +13,9 @@ export class App {
   constructor(
     private themeService: ThemeService,
     private languageService: LanguageService
+<<<<<<< HEAD
   ) {}
+=======
+  ) { }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }

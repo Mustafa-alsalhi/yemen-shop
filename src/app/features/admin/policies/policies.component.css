@@ -2,8 +2,13 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
   
+<<<<<<< HEAD
   --brand-primary: #0f766e; /* Teal */
   --brand-secondary: #14b8a6; /* Water Green */
+=======
+  --brand-primary: #032C4F; /* Teal */
+  --brand-secondary: #0F427E; /* Water Green */
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   --brand-highlight: #f97316; /* Orange */
   
   --bg-main: #f8fafc;
@@ -76,7 +81,11 @@
 }
 .page-list-item:hover { background: var(--bg-main); }
 /* Active states */
+<<<<<<< HEAD
 .page-list-item.active { background: #f0fdfa; border-color: rgba(20, 184, 166, 0.2); }
+=======
+.page-list-item.active { background: #f0fdfa; border-color: rgba(15, 66, 126, 0.2); }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 .file-icon { color: #94a3b8; flex-shrink: 0; transition: 0.2s; }
 .page-list-item.active .file-icon { color: var(--brand-secondary); }
 .page-info { display: flex; flex-direction: column; gap: 0.1rem; }
@@ -116,14 +125,22 @@
   outline: none; font-family: inherit; font-size: 0.95rem; color: var(--text-main);
   background: var(--bg-main); transition: 0.2s;
 }
+<<<<<<< HEAD
 .form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15); }
+=======
+.form-control:focus { border-color: var(--brand-secondary); background: #ffffff; box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.15); }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
 /* Custom Rich Text Editor Simulator Interface */
 .editor-wrapper {
   display: flex; flex-direction: column; flex: 1; border: 1.5px solid var(--border-light);
   border-radius: 12px; overflow: hidden; background: #ffffff;
 }
+<<<<<<< HEAD
 .editor-wrapper:focus-within { border-color: var(--brand-secondary); box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15); }
+=======
+.editor-wrapper:focus-within { border-color: var(--brand-secondary); box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.15); }
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 
 .editor-toolbar {
   display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem;
@@ -147,7 +164,11 @@
 .toast-snackbar {
   position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 9999;
   background: var(--brand-secondary); color: #fff; padding: 1rem 1.5rem;
+<<<<<<< HEAD
   border-radius: 12px; font-weight: 700; box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.4);
+=======
+  border-radius: 12px; font-weight: 700; box-shadow: 0 10px 25px -5px rgba(15, 66, 126, 0.4);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   display: flex; align-items: center; justify-content: center; gap: 0.75rem; 
 }
 .toast-icon { background: rgba(255,255,255,0.2); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }

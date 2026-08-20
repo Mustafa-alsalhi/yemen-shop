@@ -1,0 +1,50 @@
+<div class="pending-container">
+  <div class="pending-card">
+    
+    <div class="icon-box pulse">
+      <span class="icon">⏳</span>
+    </div>
+
+    <h2>طلب حساب المنشأة قيد المراجعة</h2>
+    <p class="subtitle">
+      أهلاً بك <strong>{{ currentUser()?.name }}</strong>! تم استلام بيانات منشأتك والتراخيص التجارية بنجاح.
+    </p>
+
+    <div class="info-card">
+      <div class="info-row">
+        <span class="label">البريد الإلكتروني:</span>
+        <span class="value">{{ currentUser()?.email }}</span>
+      </div>
+      <div class="info-row" *ngIf="currentUser()?.commercialRegister">
+        <span class="label">السجل التجاري:</span>
+        <span class="value">{{ currentUser()?.commercialRegister }}</span>
+      </div>
+      <div class="info-row" *ngIf="currentUser()?.licenseNumber">
+        <span class="label">رقم الترخيص:</span>
+        <span class="value">{{ currentUser()?.licenseNumber }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">حالة الحساب:</span>
+        <span class="badge-pending">⏳ قيد الاعتماد من إدارة المنشآت</span>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <p>💡 تستغرق مراجعة وتدقيق المستندات من قِبل الأدمن من 1 إلى 24 ساعة. ستتلقى إشعاراً فور التفعيل.</p>
+    </div>
+
+    <!-- Admin Simulation Button for Presentation -->
+    <div class="simulation-box">
+      <span class="sim-title">🛠️ خيار تجريبي للعرض والمناقشة:</span>
+      <button type="button" class="btn-simulate" (click)="simulateAdminApproval()">
+        ⚡ محاكاة موافقة الأدمن وتفعيل الحساب فوراً
+      </button>
+    </div>
+
+    <div class="actions-row">
+      <button type="button" class="btn-logout" (click)="logout()">تسجيل الخروج</button>
+      <a routerLink="/home" class="btn-home">العودة للرئيسية</a>
+    </div>
+
+  </div>
+</div>

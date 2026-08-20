@@ -3,8 +3,11 @@
     <button class="menu-btn" (click)="onToggleSidebar()" aria-label="تبديل القائمة">
       <span class="material-icons-round">menu</span>
     </button>
-
+    
     <div class="breadcrumb">
+      <span class="material-icons-round text-muted">home</span>
+      <span class="chevron">/</span>
+      <span class="current-page">الرئيسية</span>
     </div>
   </div>
 
@@ -31,33 +34,31 @@
           <span class="user-name">{{ ownerName }}</span>
           <span class="user-role">صاحب المنشأة</span>
         </div>
-        <span class="material-icons-round expand-icon"
-          [style.transform]="isProfileDropdownOpen ? 'rotate(180deg)' : 'rotate(0)'"
-          style="transition: transform 0.3s ease;">expand_more</span>
+        <span class="material-icons-round expand-icon" [style.transform]="isProfileDropdownOpen ? 'rotate(180deg)' : 'rotate(0)'" style="transition: transform 0.3s ease;">expand_more</span>
       </button>
 
       @if (isProfileDropdownOpen) {
-      <div class="dropdown-backdrop" (click)="isProfileDropdownOpen = false"></div>
-      <div class="profile-dropdown-menu">
-        <div class="dropdown-header">
-          <span class="dropdown-name">{{ ownerName }}</span>
-          <span class="dropdown-email">admin@example.com</span>
+        <div class="dropdown-backdrop" (click)="isProfileDropdownOpen = false"></div>
+        <div class="profile-dropdown-menu">
+          <div class="dropdown-header">
+            <span class="dropdown-name">{{ ownerName }}</span>
+            <span class="dropdown-email">admin@example.com</span>
+          </div>
+          
+          <div class="dropdown-divider"></div>
+          
+          <a routerLink="/seller/account-settings" class="dropdown-item" (click)="isProfileDropdownOpen = false">
+            <span class="material-icons-round">manage_accounts</span>
+            إعدادات الحساب
+          </a>
+          
+          <div class="dropdown-divider"></div>
+          
+          <a href="javascript:void(0)" class="dropdown-item text-danger" (click)="isProfileDropdownOpen = false">
+            <span class="material-icons-round">logout</span>
+            تسجيل الخروج
+          </a>
         </div>
-
-        <div class="dropdown-divider"></div>
-
-        <a routerLink="/seller/account-settings" class="dropdown-item" (click)="isProfileDropdownOpen = false">
-          <span class="material-icons-round">manage_accounts</span>
-          إعدادات الحساب
-        </a>
-
-        <div class="dropdown-divider"></div>
-
-        <a href="javascript:void(0)" class="dropdown-item text-danger" (click)="isProfileDropdownOpen = false">
-          <span class="material-icons-round">logout</span>
-          تسجيل الخروج
-        </a>
-      </div>
       }
     </div>
   </div>

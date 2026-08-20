@@ -53,7 +53,8 @@ export class Sidebar {
         { label: 'التعليقات', route: '/seller/content-comments' }
       ]
     },
-    { label: 'الإحصائيات', icon: 'analytics', route: '/seller/analytics' }
+    { label: 'الإحصائيات', icon: 'analytics', route: '/seller/analytics' },
+    { label: 'إعدادات الحساب', icon: 'settings', route: '/seller/account-settings' }
   ];
 
   isExpanded: { [key: string]: boolean } = {

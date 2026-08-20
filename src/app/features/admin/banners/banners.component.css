@@ -2,9 +2,15 @@
   display: block;
   font-family: 'Tajawal', sans-serif;
 
+<<<<<<< HEAD
   --brand-primary: #0f766e;
   /* Teal */
   --brand-secondary: #14b8a6;
+=======
+  --brand-primary: #032C4F;
+  /* Teal */
+  --brand-secondary: #0F427E;
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   /* Water Green */
   --brand-highlight: #f97316;
   /* Fiery Orange */
@@ -220,7 +226,11 @@
 
 .filter-select:focus {
   border-color: var(--brand-secondary);
+<<<<<<< HEAD
   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+=======
+  box-shadow: 0 0 0 3px rgba(15, 66, 126, 0.1);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 /* Primary Button Orange */
@@ -299,7 +309,11 @@
 
 .banner-card:hover {
   border-color: var(--brand-secondary);
+<<<<<<< HEAD
   box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.15);
+=======
+  box-shadow: 0 10px 25px -5px rgba(15, 66, 126, 0.15);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   transform: translateY(-4px);
 }
 
@@ -323,7 +337,11 @@
 }
 
 .overlay-badge {
+<<<<<<< HEAD
   background: rgba(15, 118, 110, 0.9);
+=======
+  background: rgba(3, 44, 79, 0.9);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
   color: #fff;
   padding: 0.35rem 0.8rem;
   border-radius: 8px;
@@ -541,7 +559,11 @@ input:checked+.slider:before {
 .form-control:focus {
   border-color: var(--brand-secondary);
   background: #ffffff;
+<<<<<<< HEAD
   box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+=======
+  box-shadow: 0 0 0 4px rgba(15, 66, 126, 0.15);
+>>>>>>> 94eac2ca86c4ff36019c94e3502d726fe7f717e7
 }
 
 .error-text {
