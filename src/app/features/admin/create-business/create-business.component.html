@@ -1,0 +1,248 @@
+<div class="page-container animation-fade-in relative">
+  
+  <!-- Sticky Toolbar -->
+  <div class="toolbar sticky-toolbar d-flex justify-between items-center bg-card p-4 border-bottom">
+    <div class="header-titles">
+      <h2 class="m-0 text-brand">إضافة منشأة تجارية جديدة</h2>
+      <p class="text-sm text-muted mt-1 m-0">تأسيس المتاجر والمعارض والمكاتب وتخصيص ملاكها</p>
+    </div>
+    
+    <div class="actions-group d-flex gap-2">
+      <button class="btn-cancel d-flex items-center gap-2" (click)="goBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>
+        رجوع للقائمة
+      </button>
+      <button class="btn-primary-bold d-flex items-center gap-2" (click)="saveBusiness()" [disabled]="isSaving">
+        @if (isSaving) {
+          <svg class="spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+          جاري الاعتماد...
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/></svg>
+          حفظ واعتماد المنشأة
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="businessForm" class="form-layout d-flex flex-column gap-3 p-4">
+
+      <div class="error-banner mb-2" *ngIf="businessForm.invalid && businessForm.touched">
+        توجد بيانات ناقصة أو غير صحيحة. يرجى مراجعة الحقول المطلوبة لبناء سجل منشأة سليم.
+      </div>
+
+      <!-- Card 1: Business Owner -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/></svg>
+          إسـناد ملكية المنشـأة (Business Owner)
+        </h3>
+        
+        <div class="form-group mb-0">
+          <label>المسؤول والمفوض بإدارة المنشأة <span class="required">*</span></label>
+          <div class="custom-select-wrapper relative">
+            <select class="form-control" formControlName="ownerId">
+              <option value="" disabled selected>-- ابحث واختر مالك المنشأة (المستخدم المسجل) --</option>
+              @for (user of users; track user.id) {
+                <option [value]="user.id">{{ user.name }} ({{ user.email }})</option>
+              }
+            </select>
+            <div class="select-indicator">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
+            </div>
+          </div>
+          <span class="error-text mt-1" *ngIf="businessForm.get('ownerId')?.invalid && businessForm.get('ownerId')?.touched">مطلوب تحديد مالك لهذه المنشأة.</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Basic Setup -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M14.763.075A.5.5 0 0 1 15 .5v15a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V14h-1v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V10a.5.5 0 0 1 .342-.474L6 7.64V4.5a.5.5 0 0 1 .276-.447l8-4a.5.5 0 0 1 .487.022zM6 8.694 1 10.36V15h5V8.694zM7 15h2v-1.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5V15h2V1.309l-7 3.5V15z"/><path d="M2 11h1v1H2v-1zm2 0h1v1H4v-1zm-2 2h1v1H2v-1zm2 0h1v1H4v-1zm4-4h1v1H8V9zm2 0h1v1h-1V9zm-2 2h1v1H8v-1zm2 0h1v1h-1v-1zm2-2h1v1h-1V9zm0 2h1v1h-1v-1zM8 7h1v1H8V7zm2 0h1v1h-1V7zm2 0h1v1h-1V7zM8 5h1v1H8V5zm2 0h1v1h-1V5zm2 0h1v1h-1V5zm0-2h1v1h-1V3z"/></svg>
+          البيانات الأساسية للمؤسسة (Core Info)
+        </h3>
+        
+        <div class="form-grid">
+          <div class="form-group flex-2">
+            <label>اسم المنشأة التجاري <span class="required">*</span></label>
+            <input type="text" class="form-control" formControlName="businessName" placeholder="مثال: مؤسسة قمة الإنجاز للتجارة...">
+            <span class="error-text mt-1" *ngIf="businessForm.get('businessName')?.invalid && businessForm.get('businessName')?.touched">أدخل اسم المنشأة (3 أحرف على الأقل).</span>
+          </div>
+
+          <div class="form-group flex-1">
+            <label>التصنيف التجاري (Category) <span class="required">*</span></label>
+            <div class="custom-select-wrapper">
+              <select class="form-control" formControlName="categoryId">
+                <option value="" disabled selected>-- حدد التصنيف الدقيق --</option>
+                @for (cat of categories; track cat.id) {
+                  <option [value]="cat.id">{{ cat.name }}</option>
+                }
+              </select>
+              <div class="select-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg></div>
+            </div>
+            <span class="error-text mt-1" *ngIf="businessForm.get('categoryId')?.invalid && businessForm.get('categoryId')?.touched">مطلوب تحديد نوع نشاط المنشأة.</span>
+          </div>
+        </div>
+
+        <div class="form-group mt-3">
+          <label>وصف طبيعة العمل والنشاطات الشامل <span class="required">*</span></label>
+          <textarea class="form-control textarea-lg" formControlName="description" placeholder="فصّل ماذا توفر المنشأة من خدمات وعروض ومميزات للعملاء..."></textarea>
+          <span class="error-text mt-1" *ngIf="businessForm.get('description')?.invalid && businessForm.get('description')?.touched">ادخل وصفاً معبراً ومفصلاً (أكثر من 20 حرف).</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Geo & Contacts -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+          الموقع الجغرافي وبيانات الاتصال
+        </h3>
+
+        <div class="form-grid">
+          <div class="form-group flex-1">
+            <label>مدينة التواجد الرئيسية <span class="required">*</span></label>
+            <div class="custom-select-wrapper">
+              <select class="form-control" formControlName="cityId">
+                <option value="" disabled selected>-- اختر المدينة --</option>
+                @for (city of cities; track city.id) {
+                  <option [value]="city.id">{{ city.name }}</option>
+                }
+              </select>
+              <div class="select-indicator"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg></div>
+            </div>
+          </div>
+          <div class="form-group flex-1">
+            <label>رقم هاتف المنشأة الرسمي <span class="required">*</span> <span class="font-normal text-muted">(أرقام فقط)</span></label>
+            <input type="tel" class="form-control font-code text-left" dir="ltr" formControlName="phone" placeholder="+000 000 000">
+            <span class="error-text mt-1" *ngIf="businessForm.get('phone')?.invalid && businessForm.get('phone')?.touched">أدخل رقم هاتف صالح للاعتماد.</span>
+          </div>
+        </div>
+
+        <div class="mt-4 border-top pt-4">
+          <app-business-location-picker (locationConfirmed)="onLocationSelected($event)"></app-business-location-picker>
+          <span class="error-text mt-2 block" *ngIf="businessForm.get('latitude')?.invalid && businessForm.touched">
+            تأكيد موقع الخريطة إجباري قبل حفظ المنشأة.
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 4: Branding -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm5.5 1.5v2a1 1 0 0 0 1 1h2l-3-3zM8.5 7a.5.5 0 0 0-1 0v1.5H6a.5.5 0 0 0 0 1h1.5V11a.5.5 0 0 0 1 0V9.5H10a.5.5 0 0 0 0-1H8.5V7z"/></svg>
+          الهوية البصرية للمنشأة (Branding & Identity)
+        </h3>
+        
+        <div class="branding-upload-grid">
+          
+          <!-- Logo Upload (Square) -->
+          <div class="branding-box">
+             <div class="branding-header d-flex justify-between items-center mb-2">
+                <strong class="text-main">شعار المنشأة (Logo) <span class="required">*</span></strong>
+                <span class="text-xs text-muted font-normal text-brand-sec">تنسيق 1:1 مربع</span>
+             </div>
+
+             <div class="upload-zone square-zone relative" [class.has-image]="logoPreview">
+               <input type="file" class="file-input-hidden" accept="image/*" (change)="onLogoUpload($event)">
+               @if(logoPreview) {
+                 <img [src]="logoPreview" class="preview-img-square" alt="Logo">
+                 <button class="remove-btn" type="button" (click)="removeLogo($event)">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                 </button>
+               } @else {
+                 <div class="upload-placeholder">
+                   <div class="upload-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/></svg></div>
+                   <p class="text-sm mt-2 text-main font-bold m-0">رفع الشعار</p>
+                 </div>
+               }
+             </div>
+             <span class="error-text text-center text-xs mt-1" *ngIf="!logoPreview && businessForm.touched">الشعار إجباري للمنشآت.</span>
+          </div>
+
+          <!-- Cover Image Upload (Rectangle) -->
+          <div class="branding-box flex-3">
+             <div class="branding-header d-flex justify-between items-center mb-2">
+                <strong class="text-main">صورة الغلاف (Cover Banner)</strong>
+                <span class="text-xs text-muted font-normal text-brand-sec">تنسيق مستطيل بانورامي</span>
+             </div>
+
+             <div class="upload-zone rect-zone relative" [class.has-image]="coverPreview">
+               <input type="file" class="file-input-hidden" accept="image/*" (change)="onCoverUpload($event)">
+               @if(coverPreview) {
+                 <img [src]="coverPreview" class="preview-img-rect" alt="Cover">
+                 <button class="remove-btn" type="button" (click)="removeCover($event)">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                 </button>
+               } @else {
+                 <div class="upload-placeholder">
+                   <div class="upload-icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/></svg></div>
+                   <p class="text-sm mt-3 text-main font-bold m-0">قم برفع وسحب صورة غلاف عريضة مناسبة لواجهة المتجر</p>
+                 </div>
+               }
+             </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card 5: Legal & Identity Verification -->
+      <div class="card p-4">
+        <h3 class="card-title text-brand border-bottom pb-3 m-0 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2" viewBox="0 0 16 16"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5 8.186 1.113zM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z"/></svg>
+          الوثائق الثبوتية للمصداقية (Legal Verification)
+        </h3>
+        
+        <div class="branding-upload-grid">
+          
+          <!-- Identity Card Upload -->
+          <div class="branding-box flex-1">
+             <div class="branding-header d-flex justify-between items-center mb-2">
+                <strong class="text-main">الهوية الوطنية / الجواز <span class="required">*</span></strong>
+                <span class="text-xs text-muted font-normal text-brand-sec">صورة واضحة</span>
+             </div>
+
+             <div class="upload-zone rect-zone relative" style="min-height: 140px;" [class.has-image]="idPreview">
+               <input type="file" class="file-input-hidden" accept="image/*" (change)="onIdUpload($event)">
+               @if(idPreview) {
+                 <img [src]="idPreview" class="preview-img-rect" alt="ID Document">
+                 <button class="remove-btn" type="button" (click)="removeId($event)">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                 </button>
+               } @else {
+                 <div class="upload-placeholder">
+                   <div class="upload-icon-circle bg-gray-50 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"/><path d="M4.5 10a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5z"/></svg></div>
+                   <p class="text-sm mt-2 text-main font-bold m-0">انقر لرفع الهوية</p>
+                 </div>
+               }
+             </div>
+             <span class="error-text text-xs mt-1 block" *ngIf="!idPreview && businessForm.touched">إثبات الهوية مطلوب لضمان موثوقية المنشأة.</span>
+          </div>
+
+          <!-- Commercial Register (CR) Upload -->
+          <div class="branding-box flex-1">
+             <div class="branding-header d-flex justify-between items-center mb-2">
+                <strong class="text-main">السجل التجاري أو رخصة العمل</strong>
+                <span class="text-xs text-muted font-normal">اختياري</span>
+             </div>
+
+             <div class="upload-zone rect-zone relative" style="min-height: 140px;" [class.has-image]="crPreview">
+               <input type="file" class="file-input-hidden" accept="image/*" (change)="onCrUpload($event)">
+               @if(crPreview) {
+                 <img [src]="crPreview" class="preview-img-rect" alt="Commercial Register">
+                 <button class="remove-btn" type="button" (click)="removeCr($event)">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                 </button>
+               } @else {
+                 <div class="upload-placeholder">
+                   <div class="upload-icon-circle bg-gray-50 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 2A3.5 3.5 0 0 0 2 5.5v5A3.5 3.5 0 0 0 5.5 14h5a3.5 3.5 0 0 0 3.5-3.5V8a.5.5 0 0 1 1 0v2.5a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 1 10.5v-5A4.5 4.5 0 0 1 5.5 1H8a.5.5 0 0 1 0 1H5.5z"/><path d="M16 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div>
+                   <p class="text-sm mt-2 text-main font-bold m-0">رفع السجل (مستحسن)</p>
+                 </div>
+               }
+             </div>
+          </div>
+
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

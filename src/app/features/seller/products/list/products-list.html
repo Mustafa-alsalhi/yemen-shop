@@ -1,0 +1,210 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">المنتجات والخدمات</h1>
+      <p class="page-subtitle">إدارة الكتالوج الخاص بالمنشأة وتعديل معروضات الموقع</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" aria-label="إضافة عنصر جديد" (click)="openAddModal()">
+        <span class="material-icons-round">add</span>
+        إضافة جديد
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar p-3 border-bottom">
+      <div class="btn-group">
+        <button class="btn btn-filter" [class.active]="filterType() === 'all'" (click)="setFilter('all')">الكل</button>
+        <button class="btn btn-filter" [class.active]="filterType() === 'product'" (click)="setFilter('product')">المنتجات (ملموسة)</button>
+        <button class="btn btn-filter" [class.active]="filterType() === 'service'" (click)="setFilter('service')">الخدمات (رقمية)</button>
+      </div>
+      
+      <div class="search-box">
+        <span class="material-icons-round prefix-icon">search</span>
+        <input type="text" placeholder="ابحث باسم المنتج أو الخدمة..." class="form-control">
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>صورة/أيقونة</th>
+              <th>الاسم الوصفي</th>
+              <th>النوع</th>
+              <th>السعر الافتراضي</th>
+              <th>المخزون المتوفر</th>
+              <th>حالة العرض</th>
+              <th class="text-left">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filteredProducts; track item.id) {
+              <tr>
+                <td>
+                  <img [src]="item.image" [alt]="item.name" class="item-img">
+                </td>
+                <td><strong>{{ item.name }}</strong></td>
+                <td>
+                  @if (item.type === 'product') {
+                    <span class="type-badge bg-info-light color-info"><span class="material-icons-round text-sm">inventory_2</span> منتج</span>
+                  } @else {
+                    <span class="type-badge bg-primary-light color-primary"><span class="material-icons-round text-sm">design_services</span> خدمة</span>
+                  }
+                </td>
+                <td style="font-weight: 600;">{{ item.price }} <small>ر.س</small></td>
+                <td>
+                  @if (item.type === 'product') {
+                    <span [class.text-danger]="item.stock != null && item.stock < 10" style="font-weight: 600;">{{ item.stock }} قطعة</span>
+                  } @else {
+                    <span class="text-muted">غير محدود</span>
+                  }
+                </td>
+                <td>
+                  <label class="toggle-switch">
+                    <input type="checkbox" [checked]="item.status === 'active'">
+                    <span class="slider"></span>
+                  </label>
+                </td>
+                <td class="text-left actions-cell">
+                  <button class="btn-icon text-primary" (click)="openEditModal(item)" title="تعديل"><span class="material-icons-round">edit</span></button>
+                  <button class="btn-icon text-danger" title="حذف"><span class="material-icons-round">delete</span></button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Product Side Drawer -->
+@if (editingProduct()) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <!-- Stop propagation so clicking inside the drawer doesn't close it -->
+    <div class="modal-content side-drawer card" (click)="$event.stopPropagation()">
+      
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="card-title m-0">{{ editingProduct()?.id ? ('تعديل: ' + editingProduct()?.name) : 'إضافة عنصر جديد' }}</h2>
+        <button class="btn-icon text-muted" (click)="closeModal()"><span class="material-icons-round">close</span></button>
+      </div>
+
+      <div class="card-body">
+        <form [formGroup]="editForm" (ngSubmit)="saveEdit()" id="editProductForm">
+          
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">الاسم <span class="text-danger">*</span></label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon">title</span>
+              <input type="text" formControlName="name" class="form-control" [class.is-invalid]="editForm.get('name')?.invalid && editForm.get('name')?.touched">
+            </div>
+          </div>
+          
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">التصنيف (القسم الخاص به)</label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon">category</span>
+              <input type="text" formControlName="category" class="form-control" placeholder="طعام، إلكترونيات، صيانة..">
+            </div>
+          </div>
+
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">الوصف التفصيلي للمنتج</label>
+            <div class="input-with-icon">
+              <textarea formControlName="description" class="form-control" rows="3" placeholder="اشرح تفاصيل ومميزات هذا العنصر للعملاء بشكل جذّاب..." style="resize: vertical; padding-right: 16px !important;"></textarea>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group mb-4 custom-input-group">
+                <label class="form-label">السعر (ر.س) <span class="text-danger">*</span></label>
+                <div class="input-with-icon">
+                  <span class="material-icons-round prefix-icon text-primary">sell</span>
+                  <input type="number" formControlName="price" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('price')?.invalid && editForm.get('price')?.touched">
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+              <div class="form-group mb-4 custom-input-group">
+                <label class="form-label">سعر التخفيض (اختياري)</label>
+                <div class="input-with-icon">
+                  <span class="material-icons-round prefix-icon text-danger">local_offer</span>
+                  <input type="number" formControlName="discountPrice" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('discountPrice')?.invalid && editForm.get('discountPrice')?.touched">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">صورة المنتج / الأيقونة (اختياري)</label>
+            <div class="image-upload-container mt-2">
+              <div class="preview-box" (click)="fileInput.click()" title="تغيير الصورة">
+                @if (editForm.get('image')?.value) {
+                  <img [src]="editForm.get('image')?.value" class="uploaded-img-preview">
+                } @else {
+                  <div class="empty-upload-box">
+                    <span class="material-icons-round text-muted">add_photo_alternate</span>
+                  </div>
+                }
+              </div>
+              
+              <div class="upload-actions">
+                <button type="button" class="btn btn-outline-primary btn-sm mb-2" (click)="fileInput.click()">
+                  <span class="material-icons-round text-sm">folder_open</span> اختر من الجهاز
+                </button>
+                <div class="text-muted" style="font-size: 0.8rem;">الصيغ المدعومة: JPG, PNG, WEBP</div>
+              </div>
+
+              <!-- Hidden file input -->
+              <input type="file" #fileInput accept="image/png, image/jpeg, image/webp" style="display: none" (change)="onFileSelected($event)">
+            </div>
+          </div>
+
+          <div class="form-group mb-4">
+            <label class="form-label">نوع العنصر</label>
+            <select formControlName="type" class="form-control" style="appearance: auto;">
+               <option value="product">منتج ملموس (يتطلب إدخال كمية المخزون)</option>
+               <option value="service">خدمة / منتج رقمي (كمية غير محدودة)</option>
+            </select>
+          </div>
+          
+          @if (editForm.get('type')?.value === 'product') {
+            <div class="form-group custom-input-group mb-4">
+              <label class="form-label">الكمية المتوفرة (المخزون) <span class="text-danger">*</span></label>
+              <div class="input-with-icon">
+                <span class="material-icons-round prefix-icon text-info">inventory_2</span>
+                <input type="number" formControlName="stock" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('stock')?.invalid && editForm.get('stock')?.touched">
+              </div>
+            </div>
+          }
+
+          <div class="form-group mb-4">
+            <label class="form-label">حالة العرض في متجرك</label>
+            <select formControlName="status" class="form-control" style="appearance: auto;">
+               <option value="active">مفعل (نشط ويظهر للعملاء)</option>
+               <option value="inactive">معطل (مخفي)</option>
+            </select>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="side-drawer-footer">
+        <button type="button" class="btn btn-text" (click)="closeModal()">إلغاء</button>
+        <button type="submit" form="editProductForm" class="btn btn-primary" [disabled]="editForm.invalid || isSaving()">
+          @if (isSaving()) {
+            <span class="spinner"></span> حفظ...
+          } @else {
+            حفظ التعديلات
+          }
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

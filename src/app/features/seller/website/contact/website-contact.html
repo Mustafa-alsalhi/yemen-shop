@@ -1,0 +1,92 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">صفحة "اتصل بنا"</h1>
+      <p class="page-subtitle text-muted">إدارة بيانات التواصل، العناوين، وخريطة الموقع الجغرافي</p>
+    </div>
+  </div>
+
+  <div class="card mb-4" style="max-width: 900px; margin: 0 auto;">
+    <div class="card-header border-bottom">
+      <h2 class="card-title">معلومات التواصل</h2>
+    </div>
+    
+    <div class="card-body">
+      <form [formGroup]="contactForm" (ngSubmit)="saveContent()">
+        
+        <div class="grid-2-cols mb-4">
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">العنوان الرئيسي <span class="text-danger">*</span></label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon">title</span>
+              <input type="text" formControlName="pageTitle" class="form-control" placeholder="مثال: تواصل معنا">
+            </div>
+          </div>
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">النص الفرعي</label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon">subtitles</span>
+              <input type="text" formControlName="pageSubtitle" class="form-control" placeholder="رسالة ترحيبية قصيرة...">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-cols mb-4">
+          <div class="form-group custom-input-group">
+            <label class="form-label">البريد الإلكتروني للعملاء</label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon text-primary">email</span>
+              <input type="email" formControlName="email" class="form-control ltr-input" dir="ltr">
+            </div>
+          </div>
+          
+          <div class="form-group custom-input-group">
+            <label class="form-label">رقم الاتصال الرئيسي</label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon text-primary">phone</span>
+              <input type="text" formControlName="phone" class="form-control ltr-input" dir="ltr">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-cols mb-5">
+          <div class="form-group custom-input-group">
+            <label class="form-label">رقم خدمة الواتساب (WhatsApp)</label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon text-success">chat</span>
+              <input type="text" formControlName="whatsapp" class="form-control ltr-input" dir="ltr">
+            </div>
+          </div>
+          
+          <div class="form-group custom-input-group">
+            <label class="form-label">العنوان الوطني (المقر)</label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon text-danger">location_on</span>
+              <input type="text" formControlName="address" class="form-control" placeholder="المدينة، الحي، الشارع...">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group mb-5 custom-input-group">
+          <label class="form-label">رابط تضمين خريطة جوجل (Google Maps Embed)</label>
+          <div class="input-with-icon" style="align-items: flex-start;">
+            <span class="material-icons-round prefix-icon text-info" style="margin-top: 10px;">map</span>
+            <textarea formControlName="mapUrl" class="form-control ltr-input" dir="ltr" rows="3" placeholder="أدخل كود HTML الخاص بالخريطة هنا..." style="padding-top: 14px; min-height: 100px;"></textarea>
+          </div>
+          <p class="text-muted fs-sm mt-2 mb-0">قم بنسخ كود التضمين HTML من خرائط جوجل والصقه هنا لتظهر الخريطة بالموقع.</p>
+        </div>
+
+        <div class="d-flex justify-content-end border-top pt-4">
+          <button type="submit" class="btn btn-primary px-5" [disabled]="contactForm.invalid || isSaving()">
+            @if (isSaving()) {
+              <span class="spinner"></span> جاري الحفظ...
+            } @else {
+              <span class="material-icons-round">save</span> حفظ بيانات التواصل
+            }
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

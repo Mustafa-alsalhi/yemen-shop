@@ -1,0 +1,93 @@
+<div class="page-container animation-fade-in relative">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>السياسات والصفحات الثابتة</h2>
+      <p>تحكم بمحتويات الصفحات القانونية والتعريفية بشكل كامل</p>
+    </div>
+  </div>
+
+  <div class="split-view border-radius-20">
+    <!-- Inner Sidebar (Pages List) -->
+    <div class="inner-sidebar">
+      <div class="sidebar-header border-bottom">
+        <h3 class="m-0 text-brand font-bold text-md">هيكل الصفحات</h3>
+      </div>
+      <div class="pages-list">
+        @for (page of pages; track page.id) {
+          <button 
+             class="page-list-item" 
+             [class.active]="activePageId === page.id" 
+             (click)="selectPage(page)">
+            <svg class="file-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/>
+            </svg>
+            <div class="page-info">
+              <span class="page-name font-bold">{{ page.title }}</span>
+              <span class="page-date text-xs text-muted">آخر تحديث: {{ page.lastUpdated }}</span>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Workspace (Editor Context) -->
+    <div class="workspace">
+      <form [formGroup]="policyForm" (ngSubmit)="savePage()" class="workspace-form">
+        
+        <div class="workspace-header border-bottom d-flex justify-between items-center bg-gray-50 p-3">
+          <h3 class="m-0 text-brand">تعديل: {{ getActivePageName() }}</h3>
+          <button type="submit" class="btn-primary-bold" [disabled]="policyForm.invalid || isSaving">
+            @if (isSaving) {
+              <svg class="spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              جاري الحفظ...
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2H2zm3 2h6v3H5V3zm9 2v8H2V5h12l-.001-.001zM4 9a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1z"/></svg>
+              حفـظ التحديثات
+            }
+          </button>
+        </div>
+
+        <div class="workspace-body p-4">
+          <div class="form-group mb-4">
+            <label>عنوان الصفحة (Navigation Title) <span class="required">*</span></label>
+            <input type="text" class="form-control" formControlName="title">
+          </div>
+
+          <!-- Simulated Rich Text Editor Wrapper -->
+          <div class="editor-wrapper">
+            <div class="editor-toolbar">
+              <button type="button" class="tool-btn" (click)="execCommand('bold')" title="Bold (متين)"><b>B</b></button>
+              <button type="button" class="tool-btn" (click)="execCommand('italic')" title="Italic (مائل)"><i>I</i></button>
+              <button type="button" class="tool-btn" (click)="execCommand('underline')" title="Underline (تسطير)"><u>U</u></button>
+              <div class="divider-y"></div>
+              <button type="button" class="tool-btn" (click)="execCommand('h1')" title="Heading 1">H1</button>
+              <button type="button" class="tool-btn" (click)="execCommand('h2')" title="Heading 2">H2</button>
+              <div class="divider-y"></div>
+              <button type="button" class="tool-btn" (click)="execCommand('ul')" title="Bulleted List">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3.854 2.146a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708L2 3.293l1.146-1.147a.5.5 0 0 1 .708 0zm0 4a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708L2 7.293l1.146-1.147a.5.5 0 0 1 .708 0zm0 4a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0z"/></svg>
+              </button>
+              <button type="button" class="tool-btn" (click)="execCommand('link')" title="Insert Link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1.002 1.002 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4.018 4.018 0 0 1-.128-1.287z"/><path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243L6.586 4.672z"/></svg>
+              </button>
+            </div>
+            
+            <textarea class="editor-textarea" formControlName="content" placeholder="اكتب محتوى الصفحة هنا بحرية..."></textarea>
+          </div>
+          <span class="text-xs text-muted d-block mt-2">شاشة المحرر هي واجهة رسومية تحاكي Quill/CKEditor لدعم بناء هيكلية HTML.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  @if(showToast) {
+    <div class="toast-snackbar animation-slide-up">
+      <div class="toast-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/></svg>
+      </div>
+      <span>تم حفظ تحديثات الصفحة بنجاح!</span>
+    </div>
+  }
+</div>

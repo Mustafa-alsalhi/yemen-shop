@@ -1,0 +1,162 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-icon btn-text" (click)="cancel()"><span class="material-icons-round">arrow_forward</span></button>
+      <div>
+        <h1 class="page-title">إضافة عنصر جديد</h1>
+        <p class="page-subtitle">قم بإضافة منتج ملموس أو خدمة رقمية لكتالوج المنشأة</p>
+      </div>
+    </div>
+    <div class="header-actions d-flex gap-2">
+      <button type="button" class="btn btn-text" (click)="cancel()">إلغاء</button>
+      <button class="btn btn-primary" (click)="save()" [disabled]="isSaving()">
+        @if (isSaving()) {
+          <span class="spinner"></span>
+          جاري الحفظ...
+        } @else {
+          <span class="material-icons-round">save</span>
+          حفظ ونشر
+        }
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="productForm" class="create-layout">
+    
+    <div class="main-column">
+      
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">نوع العنصر</h2>
+        </div>
+        <div class="card-body">
+          <div class="type-selector mb-2">
+            <label class="type-option" [class.selected]="productForm.get('type')?.value === 'product'">
+              <input type="radio" formControlName="type" value="product">
+              <span class="material-icons-round">inventory_2</span>
+              <div class="type-info">
+                <strong>منتج ملموس</strong>
+                <span>عنصر مادي يتم شحنه أو تسليمه يحتوي على كمية مخزون.</span>
+              </div>
+            </label>
+            
+            <label class="type-option" [class.selected]="productForm.get('type')?.value === 'service'">
+              <input type="radio" formControlName="type" value="service">
+              <span class="material-icons-round">design_services</span>
+              <div class="type-info">
+                <strong>خدمة رقمية / استشارية</strong>
+                <span>عنصر غير ملموس يقدم كخدمة ولا يتطلب شحناً مادياً.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">المعلومات الأساسية</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-group mb-4">
+            <label class="form-label">الاسم <span class="text-danger">*</span></label>
+            <input type="text" formControlName="name" class="form-control" [class.is-invalid]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+          </div>
+          
+          <div class="form-group mb-4">
+            <label class="form-label">التصنيف <span class="text-danger">*</span></label>
+            <select formControlName="category" class="form-control" [class.is-invalid]="productForm.get('category')?.invalid && productForm.get('category')?.touched">
+              <option value="" disabled selected>اختر التصنيف...</option>
+              @for (cat of categories; track cat.id) {
+                <option [value]="cat.id">{{ cat.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">الوصف الكامل <span class="text-danger">*</span></label>
+            <textarea formControlName="description" class="form-control" rows="5"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">التسعير والمخزون</h2>
+        </div>
+        <div class="card-body">
+          <div class="grid-2-cols mb-4">
+            <div class="form-group">
+              <label class="form-label">السعر الأساسي (ر.س) <span class="text-danger">*</span></label>
+              <input type="number" formControlName="price" class="form-control ltr-input" dir="ltr">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">سعر التخفيض (اختياري)</label>
+              <input type="number" formControlName="discountPrice" class="form-control ltr-input" dir="ltr">
+            </div>
+          </div>
+          
+          @if (productForm.get('type')?.value === 'product') {
+            <div class="form-group w-50">
+              <label class="form-label">الكمية المتوفرة (المخزون) <span class="text-danger">*</span></label>
+              <input type="number" formControlName="stock" class="form-control ltr-input" dir="ltr">
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <div class="side-column">
+      
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">صور العنصر</h2>
+        </div>
+        <div class="card-body">
+          <!-- Hidden file input for file selection dialog -->
+          <input type="file" hidden #fileInput multiple accept="image/png, image/jpeg, image/webp" (change)="onFileSelected($event)">
+          
+          <div class="image-uploader mb-3" (click)="fileInput.click()" style="cursor: pointer;">
+            <div class="uploader-content p-4 text-center" style="border: 2px dashed var(--color-border); border-radius: var(--radius-md); background-color: var(--color-surface-hover);">
+              <span class="material-icons-round text-primary mb-2" style="font-size: 2.5rem;">add_photo_alternate</span>
+              <strong class="d-block">انقر لرفع صور للعنصر</strong>
+              <span class="text-muted fs-sm mt-1">امتدادات مدعومة: PNG, JPG, WEBP</span>
+            </div>
+          </div>
+
+          <div class="gallery-preview d-flex gap-2 flex-wrap mt-3">
+            @for (img of uploadedImages(); track img; let i = $index) {
+              <div class="uploaded-image-preview" style="position: relative; width: 100px; height: 100px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border);">
+                <img [src]="img" alt="صورة المنتج" style="width: 100%; height: 100%; object-fit: cover;">
+                <button type="button" class="btn-icon remove-img-btn" (click)="removeImage(i)" style="position: absolute; top: 4px; right: 4px; background: rgba(255,255,255,0.9); border-radius: 50%; color: var(--color-danger); width: 24px; height: 24px;">
+                  <span class="material-icons-round" style="font-size: 1rem;">close</span>
+                </button>
+              </div>
+            }
+            <div class="add-gallery-img d-flex align-items-center justify-content-center" (click)="fileInput.click()" style="cursor: pointer; width: 100px; height: 100px; border-radius: var(--radius-md); border: 1px dashed var(--color-border); background-color: var(--color-surface-hover); color: var(--color-text-muted);">
+              <span class="material-icons-round">add</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="card-title">النشر والرؤية</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="toggle-switch d-flex align-items-center gap-2">
+              <input type="checkbox" formControlName="isActive">
+              <span class="slider"></span>
+              <strong>نشر العنصر في الموقع</strong>
+            </label>
+            <p class="text-muted mt-2 text-sm" style="margin-right: 50px;">عند إيقاف هذا الخيار، سيتم إخفاء العنصر عن الزوار ولكن سيظل موجوداً في لوحة التحكم للحفظ.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

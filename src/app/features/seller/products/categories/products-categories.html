@@ -1,0 +1,121 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">تصنيفات المنتجات والخدمات</h1>
+      <p class="page-subtitle text-muted">إدارة التصنيفات وتنظيم العناصر لتسهيل وصول الزوار إليها في موقعك</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="saveNewCategory()" [disabled]="isAdding()">
+        @if (isAdding()) {
+          <span class="spinner"></span> جاري الإضافة...
+        } @else {
+          <span class="material-icons-round">add</span> إضافة تصنيف سريع
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="grid-3-cols">
+    @for (cat of categories(); track cat.id; let i = $index) {
+      <div class="card category-card" [class.is-inactive]="!cat.isActive" style="border: 1px solid var(--color-border); transition: all 0.3s; position: relative; overflow: hidden;">
+        
+        <!-- Status indicator bar -->
+        <div class="status-bar" [ngClass]="cat.isActive ? 'bg-primary' : 'bg-muted'" style="position: absolute; top: 0; left: 0; right: 0; height: 4px;"></div>
+        
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="category-icon d-flex align-items-center justify-content-center" [ngClass]="cat.isActive ? 'bg-primary-light text-primary' : 'bg-disabled text-muted'" style="width: 48px; height: 48px; border-radius: var(--radius-md);">
+              <span class="material-icons-round fs-4">{{ cat.icon }}</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-icon btn-sm text-muted" title="تعديل التصنيف" (click)="openEditModal(cat)">
+                <span class="material-icons-round" style="font-size: 1.1rem;">edit</span>
+              </button>
+              <button class="btn btn-icon btn-sm text-danger" title="حذف" (click)="deleteCategory(i)">
+                <span class="material-icons-round" style="font-size: 1.1rem;">delete</span>
+              </button>
+            </div>
+          </div>
+          
+          <h3 class="card-title mb-1" [ngClass]="!cat.isActive ? 'text-muted' : ''">{{ cat.name }}</h3>
+          <p class="text-muted fs-sm d-flex align-items-center gap-1 mb-4">
+            <span class="material-icons-round" style="font-size: 14px;">inventory_2</span> يحتوي على {{ cat.productsCount }} عناصر
+          </p>
+
+          <div class="d-flex align-items-center justify-content-between border-top pt-3">
+            <span class="fs-sm font-weight-bold" [ngClass]="cat.isActive ? 'text-text' : 'text-muted'">
+              {{ cat.isActive ? 'نشط وظاهر' : 'مخفي' }}
+            </span>
+            <label class="toggle-switch m-0">
+              <input type="checkbox" [checked]="cat.isActive" (change)="toggleStatus(i)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (categories().length === 0) {
+    <div class="card text-center p-5 text-muted">
+      <span class="material-icons-round mb-3" style="font-size: 3rem; opacity: 0.5;">category</span>
+      <p>لا يوجد أي تصنيفات حالياً.</p>
+    </div>
+  }
+</div>
+
+<!-- Edit Category Modal -->
+@if (editingCategory()) {
+  <div class="modal-backdrop d-flex justify-content-center align-items-center" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 1000; padding: var(--spacing-lg);">
+    <div class="modal-content card" style="width: 100%; max-width: 500px; animation: modalIn 0.3s ease-out;">
+      
+      <div class="card-header border-bottom d-flex justify-content-between align-items-center" style="padding: var(--spacing-md) var(--spacing-lg);">
+        <h2 class="card-title m-0">تعديل التصنيف</h2>
+        <button class="btn-icon text-muted" (click)="closeModal()"><span class="material-icons-round">close</span></button>
+      </div>
+
+      <div class="card-body" style="padding: var(--spacing-lg);">
+        <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+          
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">اسم التصنيف <span class="text-danger">*</span></label>
+            <div class="input-with-icon">
+              <span class="material-icons-round prefix-icon">title</span>
+              <input type="text" formControlName="name" class="form-control" [class.is-invalid]="editForm.get('name')?.invalid && editForm.get('name')?.touched">
+            </div>
+          </div>
+
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label mb-2 d-block">أيقونة التصنيف <span class="text-danger">*</span></label>
+            <div class="d-flex flex-wrap gap-2">
+              @for (icon of availableIcons; track icon) {
+                <button type="button" 
+                  class="btn-icon d-flex justify-content-center align-items-center"
+                  style="width: 48px; height: 48px; border: 1px solid var(--color-border);"
+                  [class.bg-primary-light]="editForm.get('icon')?.value === icon"
+                  [class.text-primary]="editForm.get('icon')?.value === icon"
+                  [style.border-color]="editForm.get('icon')?.value === icon ? 'var(--color-primary)' : 'var(--color-border)'"
+                  (click)="selectIcon(icon)">
+                  <span class="material-icons-round">{{ icon }}</span>
+                </button>
+              }
+            </div>
+          </div>
+          
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-4 border-top">
+            <button type="button" class="btn btn-text" (click)="closeModal()">إلغاء</button>
+            <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || isSaving()">
+              @if (isSaving()) {
+                <span class="spinner"></span> حفظ...
+              } @else {
+                حفظ التصنيف
+              }
+            </button>
+          </div>
+
+        </form>
+      </div>
+    
+    </div>
+  </div>
+}

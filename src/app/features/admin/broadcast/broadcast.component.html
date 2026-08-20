@@ -1,0 +1,121 @@
+<div class="page-container animation-fade-in relative">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>الإشعارات الجماعية</h2>
+      <p>بث رسائل وتنبيهات مخصصة لشرائح معينة داخل المنصة</p>
+    </div>
+  </div>
+
+  <div class="cards-layout">
+    
+    <!-- Top Card: Send Form -->
+    <div class="card p-4">
+      <h3 class="card-title text-brand">إرسال إشعار جديد</h3>
+      <p class="text-muted text-sm mb-4">اختر الفئة المستهدفة واكتب نص الرسالة بوضوح قبل الضغط على زر الإرسال. لا يمكن التراجع عن هذه العملية.</p>
+      
+      <form [formGroup]="broadcastForm" (ngSubmit)="sendBroadcast()" class="form-layout">
+        
+        <div class="form-grid">
+          <div class="form-group flex-1">
+            <label>عنوان الرسالـة / الإشعار <span class="required">*</span></label>
+            <input type="text" class="form-control" formControlName="title" placeholder="أدخل عنواناً جذاباً يلخص الإشعار">
+            <span class="error-text" *ngIf="broadcastForm.get('title')?.invalid && broadcastForm.get('title')?.touched">
+              مطلوب ولمسات عنوان صحيحة (5 أحرف على الأقل).
+            </span>
+          </div>
+
+          <div class="form-group flex-1">
+            <label>الفئة المستهدفة <span class="required">*</span></label>
+            <select class="form-control" formControlName="targetAudience">
+               <option value="" disabled selected>-- اختر شريحة الاستهداف --</option>
+               <option value="all">الجميـع (كافة المسجلين)</option>
+               <option value="consumers">المستهلكين فقط</option>
+               <option value="advertisers">المعلنين / أصحاب المنشآت فقط</option>
+            </select>
+            <span class="error-text" *ngIf="broadcastForm.get('targetAudience')?.invalid && broadcastForm.get('targetAudience')?.touched">
+              يجب تحديد فئة الإرسال.
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group w-full mt-3">
+          <label>محتوى الإشعـار <span class="required">*</span></label>
+          <textarea class="form-control" rows="4" formControlName="message" placeholder="اكتب نص الرسالة التي ستصل للمستخدمين. يرجى تجنب الإطالة."></textarea>
+          <span class="error-text" *ngIf="broadcastForm.get('message')?.invalid && broadcastForm.get('message')?.touched">
+             النص غير صالح، يرجى كتابة (10) أحرف على الأقل.
+          </span>
+        </div>
+
+        <div class="form-actions mt-4 border-top pt-3">
+          <button type="submit" class="btn-primary-bold" [disabled]="broadcastForm.invalid || isSending">
+            @if (isSending) {
+              <svg class="spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              جاري بث الإشعار...
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/></svg>
+              إرسـال الإشعار الآن
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+
+
+    <!-- Bottom Card: History Table -->
+    <div class="card p-0 mt-2">
+      <div class="p-4 border-bottom bg-gray-50 top-radius">
+        <h3 class="card-title m-0">سجل الإشعارات المرسلة</h3>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="custom-table read-only-table">
+          <thead>
+            <tr>
+              <th>عنوان الإشعار</th>
+              <th>الفئة المستهدفة</th>
+              <th>تاريخ ووقت الإرسال</th>
+              <th class="text-center">الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (log of historyLogs; track log.id) {
+              <tr>
+                <td>
+                  <span class="font-bold text-main d-block">{{ log.title }}</span>
+                  <span class="text-xs text-muted">ID: {{ log.id }}</span>
+                </td>
+                <td>
+                  <span class="target-badge" [ngClass]="'target-' + log.targetAudience">
+                    {{ getTargetName(log.targetAudience) }}
+                  </span>
+                </td>
+                <td>
+                  <span class="text-main font-code text-sm d-block">{{ log.timestamp }}</span>
+                </td>
+                <td class="text-center">
+                  <div class="status-indicator" [ngClass]="'status-' + log.status">
+                    <span class="dot"></span>
+                    {{ log.status === 'success' ? 'ناجح' : (log.status === 'failed' ? 'فشل' : 'قيد الإرسال') }}
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Simulator -->
+  @if(showToast) {
+    <div class="toast-snackbar animation-slide-up">
+      <div class="toast-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/></svg>
+      </div>
+      <span>{{ toastMessage }}</span>
+    </div>
+  }
+</div>

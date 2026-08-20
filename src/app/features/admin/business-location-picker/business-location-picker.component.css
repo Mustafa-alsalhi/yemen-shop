@@ -1,0 +1,270 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  :host {
+    display: block;
+    font-family: 'Tajawal', sans-serif;
+  }
+  
+  .required { color: #F97316; margin-right: 2px; }
+  
+  .location-picker-card {
+    background-color: #F8FAFC;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .header-section {
+    margin-bottom: 1.25rem;
+  }
+  
+  .card-title {
+    color: #0F766E;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0 0 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .subtitle {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  
+  .map-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .btn-detect-location {
+    background-color: #F97316;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.2);
+  }
+  
+  .btn-detect-location:hover:not([disabled]) {
+    background-color: #ea580c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(249, 115, 22, 0.3);
+  }
+  
+  .btn-detect-location[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+  
+  .spinner {
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .error-badge {
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding: 0.55rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  
+  .map-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid #14B8A6; /* Water Green border for map */
+    box-shadow: 0 10px 20px -5px rgba(20, 184, 166, 0.15);
+    margin-bottom: 1.5rem;
+    background-color: #e2e8f0;
+  }
+  
+  .map-container {
+    height: 400px;
+    width: 100%;
+    z-index: 1;
+  }
+  
+  .map-overlay-instructions {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(15, 118, 110, 0.9); /* Dark Teal */
+    color: #fff;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    z-index: 400; /* Leaflet controls are around 400-1000 */
+    pointer-events: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  
+  /* Custom marker sizing in leaflet dynamically injected */
+  ::ng-deep .custom-pin {
+    width: 36px;
+    height: 36px;
+    margin-top: -36px;
+    margin-left: -18px;
+    filter: drop-shadow(0px 5px 4px rgba(0,0,0,0.4));
+    transition: transform 0.1s;
+  }
+  ::ng-deep .custom-pin:hover {
+    transform: scale(1.1);
+  }
+  ::ng-deep .leaflet-container {
+    font-family: 'Tajawal', sans-serif !important;
+  }
+  
+  /* Form */
+  .coordinates-form {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    border: 1px solid #f1f5f9;
+  }
+  
+  .coords-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  @media (max-width: 600px) {
+    .coords-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+  
+  .input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .input-icon-wrapper svg {
+    position: absolute;
+    right: 1rem;
+    color: #0F766E; /* Dark Teal */
+    opacity: 0.7;
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-weight: 600;
+  }
+  
+  .input-icon-wrapper .form-control {
+    padding-right: 2.5rem;
+    padding-left: 1rem;
+  }
+  
+  .read-only-input {
+    background-color: #f1f5f9;
+    cursor: not-allowed;
+    color: #64748b;
+  }
+  
+  .read-only-input:focus {
+    outline: none;
+    border-color: #e2e8f0;
+  }
+  
+  .manual-textarea {
+    resize: vertical;
+    min-height: 50px;
+    background-color: #fff;
+    padding-right: 1rem;
+  }
+  
+  .manual-textarea:focus {
+    outline: none;
+    border-color: #14B8A6;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+  }
+  
+  .error-text {
+    display: block;
+    color: #dc2626;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    font-weight: 600;
+  }
+  
+  .form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .btn-confirm-location {
+    background-color: #0F766E; /* Dark Teal for Confirm */
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+  }
+  
+  .btn-confirm-location:hover {
+    background-color: #0d655e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(15, 118, 110, 0.3);
+  }

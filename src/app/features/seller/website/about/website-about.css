@@ -1,0 +1,60 @@
+/* Removed redundant form styles. Styles are inherited from styles.css */
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Upload Zone */
+.upload-zone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-hover);
+  transition: all 0.2s;
+}
+
+.upload-zone:hover {
+  border-color: var(--color-primary);
+  background-color: rgba(14, 165, 233, 0.02);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Uploaded Image Preview */
+.uploaded-image-preview {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.uploaded-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-img-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background-color: rgba(255, 255, 255, 0.9);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  color: var(--color-danger);
+}
+.remove-img-btn:hover {
+  background-color: var(--color-danger);
+  color: white;
+}
+.remove-img-btn .material-icons-round {
+  font-size: 1rem;
+}

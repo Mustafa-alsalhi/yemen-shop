@@ -1,0 +1,124 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">أخبار المنشأة</h1>
+      <p class="page-subtitle">إدارة ونشر أخبار ومستجدات المنشأة على الموقع الإلكتروني</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" aria-label="إضافة خبر" (click)="openAddModal()">
+        <span class="material-icons-round">add</span>
+        كتابة خبر جديد
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>عنوان الخبر</th>
+              <th>تاريخ النشر</th>
+              <th>الحالة</th>
+              <th>المشاهدات</th>
+              <th class="text-left">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (news of newsList; track news.id) {
+              <tr>
+                <td><strong>{{ news.title }}</strong></td>
+                <td>{{ news.date }}</td>
+                <td>
+                  @if (news.status === 'published') {
+                    <span class="badge bg-success-light color-success">منشور</span>
+                  } @else {
+                    <span class="badge bg-warning-light color-warning">مسودة</span>
+                  }
+                </td>
+                <td style="font-weight: 600;">{{ news.views }}</td>
+                <td class="text-left actions-cell">
+                  <button class="btn-icon text-muted" aria-label="عرض" (click)="openViewModal(news)"><span class="material-icons-round">visibility</span></button>
+                  <button class="btn-icon text-primary" aria-label="تعديل" (click)="openEditModal(news)"><span class="material-icons-round">edit</span></button>
+                  <button class="btn-icon text-danger" aria-label="حذف" (click)="deleteNews(news.id)"><span class="material-icons-round">delete</span></button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit News Side Drawer -->
+@if (showEditDrawer) {
+  <div class="modal-backdrop" (click)="closeModals()">
+    <div class="modal-content side-drawer card" (click)="$event.stopPropagation()">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="card-title m-0">{{ selectedNews?.id ? 'تعديل الخبر' : 'كتابة خبر جديد' }}</h2>
+        <button class="btn-icon text-muted" (click)="closeModals()"><span class="material-icons-round">close</span></button>
+      </div>
+      <div class="card-body">
+        
+        <div class="form-group mb-4">
+          <label class="form-label">عنوان الخبر <span class="text-danger">*</span></label>
+          <input type="text" [(ngModel)]="selectedNews.title" class="form-control" placeholder="اكتب لافتة الخبر بوضوح...">
+        </div>
+        
+        <div class="form-group mb-4">
+          <label class="form-label">محتوى وتفاصيل الخبر / المقال</label>
+          <textarea [(ngModel)]="selectedNews.content" class="form-control" rows="12" placeholder="اكتب محتوى الأخبار بأسلوب مميز.."></textarea>
+        </div>
+
+        <div class="form-group mb-4">
+          <label class="form-label">حالة النشر <span class="text-danger">*</span></label>
+          <select [(ngModel)]="selectedNews.status" class="form-control" style="appearance: auto;">
+             <option value="published">منشور (تم النشر للعامة)</option>
+             <option value="draft">مسودة (مؤجل أو قيد الكتابة)</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="side-drawer-footer">
+        <button type="button" class="btn btn-text" (click)="closeModals()">إلغاء</button>
+        <button type="button" class="btn btn-primary" [disabled]="!selectedNews?.title" (click)="saveNews()">حفظ الخبر</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- View News Side Drawer -->
+@if (showViewDrawer) {
+  <div class="modal-backdrop" (click)="closeModals()">
+    <div class="modal-content side-drawer card" (click)="$event.stopPropagation()">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="card-title m-0">عرض تفاصيل الخبر</h2>
+        <button class="btn-icon text-muted" (click)="closeModals()"><span class="material-icons-round">close</span></button>
+      </div>
+      <div class="card-body view-mode">
+        <div class="mb-4">
+          <div class="mb-2">
+            @if (selectedNews?.status === 'published') {
+              <span class="badge bg-success-light color-success">نُشر للعملاء</span>
+            } @else {
+              <span class="badge bg-warning-light color-warning">محفوظ كمسودة</span>
+            }
+          </div>
+          <h1 style="font-size: 1.6rem; color: var(--color-text); margin-bottom: 12px; font-weight: 700;">{{ selectedNews?.title }}</h1>
+          <div class="d-flex" style="gap: 20px; color: var(--color-text-muted); font-size: 0.95rem;">
+            <span><span class="material-icons-round text-sm" style="vertical-align: middle;">calendar_today</span> {{ selectedNews?.date }}</span>
+            <span><span class="material-icons-round text-sm" style="vertical-align: middle;">visibility</span> {{ selectedNews?.views }} مشاهدة</span>
+          </div>
+        </div>
+        <div class="content-preview" style="line-height: 2; padding-top: 16px; border-top: 1px solid var(--color-border-light); color: var(--color-text);">
+          {{ selectedNews?.content || 'لا يوجد محتوى...' }}
+        </div>
+      </div>
+      <div class="side-drawer-footer">
+        <button type="button" class="btn btn-primary" (click)="closeModals()">عودة</button>
+      </div>
+    </div>
+  </div>
+}

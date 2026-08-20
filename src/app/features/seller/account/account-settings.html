@@ -1,0 +1,219 @@
+<div class="page-container">
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="page-title">إعدادات الحساب</h1>
+      <p class="page-subtitle text-muted">إدارة بياناتك الشخصية، الأمان، وتفضيلات النظام</p>
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <!-- Left Column: Settings Nav & Profile Photo -->
+    <div class="side-settings">
+      <div class="card profile-card mb-4">
+        <!-- Banner Background -->
+        <div class="profile-card-banner"></div>
+        <div class="card-body d-flex flex-column align-items-center text-center">
+          <div class="avatar-uploader">
+            <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="أحمد محمد" class="profile-avatar">
+            <button class="btn-icon edit-avatar-btn" aria-label="تغيير الصورة">
+              <span class="material-icons-round">photo_camera</span>
+            </button>
+          </div>
+          <h3 class="user-main-name">أحمد محمد</h3>
+          <span class="badge role-badge mt-2">المدير العام (المالك)</span>
+          <p class="user-main-email mt-2 text-muted">ahmed.m@example.com</p>
+        </div>
+      </div>
+
+      <div class="card p-0 nav-card">
+        <ul class="settings-nav">
+          <li>
+            <button class="nav-item-btn" [class.active]="activeTab() === 'basic'" (click)="activeTab.set('basic')">
+              <span class="material-icons-round">badge</span> البيانات الأساسية
+            </button>
+          </li>
+          <li>
+            <button class="nav-item-btn" [class.active]="activeTab() === 'security'" (click)="activeTab.set('security')">
+              <span class="material-icons-round">security</span> الأمان وكلمة المرور
+            </button>
+          </li>
+          <li>
+            <button class="nav-item-btn" [class.active]="activeTab() === 'notifications'" (click)="activeTab.set('notifications')">
+              <span class="material-icons-round">notifications_active</span> إعدادات التنبيهات
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Column: Forms -->
+    <div class="main-settings">
+      
+      <!-- Basic Info Tab -->
+      @if (activeTab() === 'basic') {
+        <div class="card settings-content-card fade-in">
+          <div class="card-header border-bottom">
+            <h2 class="card-title">المعلومات الشخصية</h2>
+            <p class="card-subtitle text-muted">قم بتحديث بياناتك الشخصية وطرق التواصل.</p>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="accountForm" (ngSubmit)="saveAccountData()">
+              <div class="grid-2-cols mb-4">
+                <div class="form-group custom-input-group">
+                  <label class="form-label">الاسم الكامل <span class="text-danger">*</span></label>
+                  <div class="input-with-icon">
+                    <span class="material-icons-round prefix-icon">person</span>
+                    <input type="text" formControlName="fullName" class="form-control" placeholder="أدخل اسمك الكامل">
+                  </div>
+                </div>
+                <div class="form-group custom-input-group">
+                  <label class="form-label">البريد الإلكتروني <span class="text-danger">*</span></label>
+                  <div class="input-with-icon">
+                    <span class="material-icons-round prefix-icon">email</span>
+                    <input type="email" formControlName="email" class="form-control ltr-input" dir="ltr" placeholder="example@domain.com">
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2-cols mb-5">
+                <div class="form-group custom-input-group">
+                  <label class="form-label">رقم الهاتف الافتراضي <span class="text-danger">*</span></label>
+                  <div class="input-with-icon">
+                    <span class="material-icons-round prefix-icon">phone</span>
+                    <input type="text" formControlName="phone" class="form-control ltr-input" dir="ltr" placeholder="+966 5X XXX XXXX">
+                  </div>
+                </div>
+                <div class="form-group custom-input-group">
+                  <label class="form-label">لغة واجهة التحكم</label>
+                  <div class="input-with-icon">
+                    <span class="material-icons-round prefix-icon">language</span>
+                    <select formControlName="language" class="form-control">
+                      <option value="ar">العربية (Arabic)</option>
+                      <option value="en">الإنجليزية (English)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-footer d-flex justify-content-end border-top pt-4">
+                <button type="submit" class="btn btn-primary px-4 save-btn" [disabled]="accountForm.invalid || isSaving()">
+                  @if (isSaving()) {
+                    <span class="spinner"></span> جاري حفظ البيانات...
+                  } @else {
+                    <span class="material-icons-round">save</span> حفظ التعديلات
+                  }
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      }
+
+      <!-- Security Tab -->
+      @if (activeTab() === 'security') {
+        <div class="card settings-content-card fade-in">
+          <div class="card-header border-bottom">
+            <h2 class="card-title">تغيير كلمة المرور</h2>
+            <p class="card-subtitle text-muted">احرص على استخدام كلمة مرور قوية تحتوي على أحرف وأرقام ورموز.</p>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="passwordForm" (ngSubmit)="updatePassword()">
+              <div class="form-group custom-input-group mb-4 w-50">
+                <label class="form-label">كلمة المرور الحالية</label>
+                <div class="input-with-icon">
+                  <span class="material-icons-round prefix-icon">lock_open</span>
+                  <input type="password" formControlName="currentPassword" class="form-control ltr-input" placeholder="••••••••">
+                </div>
+              </div>
+
+              <div class="grid-2-cols mb-5">
+                <div class="form-group custom-input-group">
+                  <label class="form-label">كلمة المرور الجديدة</label>
+                  <div class="input-with-icon">
+                    <span class="material-icons-round prefix-icon">lock</span>
+                    <input type="password" formControlName="newPassword" class="form-control ltr-input" placeholder="••••••••">
+                  </div>
+                </div>
+                <div class="form-group custom-input-group">
+                  <label class="form-label">تأكيد كلمة المرور</label>
+                  <div class="input-with-icon">
+                    <span class="material-icons-round prefix-icon">lock</span>
+                    <input type="password" formControlName="confirmPassword" class="form-control ltr-input" placeholder="••••••••">
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-footer d-flex justify-content-end border-top pt-4">
+                <button type="submit" class="btn btn-primary px-4 save-btn" [disabled]="passwordForm.invalid">
+                  <span class="material-icons-round">key</span> تحديث كلمة المرور
+                </button>
+              </div>
+            </form>
+
+            <div class="alert alert-info mt-4 d-flex align-items-center gap-3">
+              <span class="material-icons-round text-info fs-3">security</span>
+              <div>
+                <strong>التحقق بخطوتين (2FA)</strong>
+                <p class="mb-0 text-muted">أضف طبقة حماية إضافية لحسابك عن طريق تفعيل المصادقة الثنائية.</p>
+              </div>
+              <button class="btn btn-outline-primary me-auto">إعداد الان</button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Notifications Tab -->
+      @if (activeTab() === 'notifications') {
+        <div class="card settings-content-card fade-in">
+          <div class="card-header border-bottom">
+            <h2 class="card-title">إعدادات التنبيهات</h2>
+            <p class="card-subtitle text-muted">اختر نوع الإشعارات التي ترغب في تلقيها لتظل على إطلاع دائم.</p>
+          </div>
+          <div class="card-body">
+            
+            <div class="notification-option border-bottom pb-4 mb-4">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h4 class="mb-1">الإشعارات البريدية (النشاطات الهامة)</h4>
+                  <p class="text-muted mb-0 fs-sm">تلقي رسائل بريد إلكتروني عند وجود طلبات جديدة أو تحديثات أمنية.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="notification-option border-bottom pb-4 mb-4">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h4 class="mb-1">إشعارات النظام (داخل اللوحة)</h4>
+                  <p class="text-muted mb-0 fs-sm">إظهار التنبيهات المنبثقة للنشاطات والأخبار داخل واجهة المنصة.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="notification-option pb-4 mb-2">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h4 class="mb-1">النشرات الإخبارية والعروض</h4>
+                  <p class="text-muted mb-0 fs-sm">تلقي أخبار المنصة ومميزات التحديثات الجديدة بانتظام.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>

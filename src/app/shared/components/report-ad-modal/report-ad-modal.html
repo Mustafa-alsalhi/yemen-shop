@@ -1,0 +1,76 @@
+<!-- Backdrop Overlay -->
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12.435 12.435 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A19.626 19.626 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a19.587 19.587 0 0 0 1.349-.476l.019-.007.004-.002h.001"/>
+        </svg>
+        الإبلاغ عن الإعلان
+      </h3>
+      <button class="close-btn" (click)="close()" aria-label="إغلاق">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ad Reference -->
+    <div class="ad-reference">
+      <span class="ref-label">الإعلان:</span>
+      <span class="ref-title">{{ adTitle }}</span>
+      <span class="ref-id">#{{ adId }}</span>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="reportForm" (ngSubmit)="submitReport()" class="report-form">
+
+      <!-- Reason Dropdown -->
+      <div class="form-group">
+        <label for="reportReason" class="form-label">سبب البلاغ <span class="required">*</span></label>
+        <select id="reportReason" formControlName="reasonId" class="form-select" [class.invalid]="reportForm.get('reasonId')?.touched && reportForm.get('reasonId')?.invalid">
+          <option value="" disabled selected>اختر سبب البلاغ...</option>
+          <option *ngFor="let reason of reportReasons" [value]="reason.id">{{ reason.label }}</option>
+        </select>
+        <span class="error-msg" *ngIf="reportForm.get('reasonId')?.touched && reportForm.get('reasonId')?.invalid">
+          يرجى اختيار سبب البلاغ
+        </span>
+      </div>
+
+      <!-- Details Textarea -->
+      <div class="form-group">
+        <label for="reportDetails" class="form-label">تفاصيل إضافية <span class="optional">(اختياري)</span></label>
+        <textarea id="reportDetails" formControlName="details" class="form-textarea" rows="4"
+                  placeholder="اكتب أي تفاصيل إضافية تساعدنا في مراجعة البلاغ..."></textarea>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="close()">إلغاء</button>
+        <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+            </svg>
+            إرسال البلاغ
+          </span>
+          <span *ngIf="isSubmitting" class="spinner-wrap">
+            <span class="spinner"></span>
+            جاري الإرسال...
+          </span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Success Toast -->
+    <div class="success-toast" *ngIf="showSuccessToast">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+      </svg>
+      <span>تم إرسال البلاغ بنجاح! سيتم مراجعته خلال 24 ساعة.</span>
+    </div>
+
+  </div>
+</div>

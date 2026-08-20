@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  font-family: 'Tajawal', sans-serif;
+  
+  --brand-primary: #0f766e;
+  --brand-secondary: #14b8a6;
+  --bg-main: #f8fafc;
+  
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+}
+
+.animation-fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-container { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.d-flex { display: flex; }
+.justify-between { justify-content: space-between; }
+.items-center { align-items: center; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 1rem; }
+.ml-auto { margin-inline-start: auto; }
+.p-0 { padding: 0 !important; }
+.p-3 { padding: 1rem; }
+.text-center { text-align: center; }
+.border-bottom { border-bottom: 1px solid var(--border-light); }
+.font-bold { font-weight: 700; }
+.font-md { font-size: 0.95rem; line-height: 1.5; }
+.text-sm { font-size: 0.85rem; }
+.text-main { color: var(--text-main); }
+.text-muted { color: var(--text-muted); font-weight: 500; }
+.d-block { display: block; }
+.bg-gray-50 { background-color: var(--bg-main); width: 100%; border-top-left-radius: 20px; border-top-right-radius: 20px;}
+.font-code { font-family: monospace, system-ui; }
+
+.page-header h2 { font-size: 1.7rem; font-weight: 800; color: var(--brand-primary); margin: 0 0 0.25rem 0; }
+.page-header p { color: var(--text-muted); margin: 0; font-size: 0.95rem; font-weight: 600; }
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 10px 15px -3px rgba(0,0,0,0.01);
+  border: 1px solid rgba(0,0,0,0.03);
+  overflow: hidden;
+}
+
+/* Toolbar Controls */
+.search-box {
+  position: relative; display: flex; align-items: center;
+  background: #ffffff; border: 1px solid var(--border-light);
+  border-radius: 12px; padding: 0.6rem 1rem; flex: 1; min-width: 250px; transition: all 0.2s;
+}
+.search-box:focus-within { border-color: var(--brand-secondary); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+.search-icon { color: #94a3b8; margin-left: 0.75rem; }
+.search-box input { border: none; background: transparent; width: 100%; outline: none; font-family: inherit; font-size: 0.95rem; color: var(--text-main); }
+
+.filter-select, .filter-input {
+  padding: 0.6rem 2rem 0.6rem 1rem; border: 1px solid var(--border-light); border-radius: 12px;
+  background-color: #ffffff; font-family: inherit; font-size: 0.9rem; color: #334155;
+  outline: none; cursor: pointer; transition: 0.2s; min-width: 150px;
+}
+.filter-input { padding: 0.6rem 1rem; cursor: text; }
+.filter-select:focus, .filter-input:focus { border-color: var(--brand-secondary); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+
+/* Table */
+.table-responsive { width: 100%; overflow-x: auto; }
+.custom-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+.custom-table th {
+  text-align: right; padding: 1.15rem 1rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 700;
+  border-bottom: 2px solid var(--border-light); background: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.custom-table td {
+  padding: 1.25rem 1rem; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; color: #334155; vertical-align: middle;
+}
+.custom-table tbody tr:hover { background: #f8fafc; }
+.custom-table th.text-center, .custom-table td.text-center { text-align: center; }
+
+/* Admin Cell */
+.admin-cell { display: flex; align-items: center; gap: 0.75rem; }
+.admin-avatar { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+/* Badges for System Actions */
+.action-badge { padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+.badge-add { background: #e0e7ff; color: #4338ca; } /* Indigo */
+.badge-edit { background: #dbeafe; color: #1d4ed8; } /* Blue */
+.badge-delete { background: #fee2e2; color: #dc2626; } /* Red */
+.badge-approve { background: #d1fae5; color: #059669; } /* Green */
+.badge-suspend { background: #ffedd5; color: #ea580c; } /* Orange */
+
+.empty-state { text-align: center; padding: 4rem; color: var(--text-muted); font-weight: 600; font-size: 1.1rem; }
+
+/* No pointer events on rows to emphasize READ-ONLY trait */
+.read-only-table tbody tr { cursor: default; }

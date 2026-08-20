@@ -1,0 +1,191 @@
+<div class="page-container animation-fade-in relative">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3 mb-2">
+    <div class="header-titles">
+      <h2>إدارة العمليات المالية (Transactions)</h2>
+      <p>مراجعة وتأكيد حوالات وسندات الدفع واعتماد تفعيل الباقات</p>
+    </div>
+  </div>
+
+  <div class="card p-0">
+    
+    <!-- Toolbar & Filters -->
+    <div class="toolbar p-3 border-bottom d-flex justify-between flex-wrap gap-3 items-center bg-gray-50 top-radius">
+      
+      <!-- Search Box -->
+      <div class="search-box relative">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+        <input type="text" placeholder="البحث برقم العملية أو اسم المالك..." [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+      </div>
+
+      <!-- Quick Filters Tab -->
+      <div class="filter-tabs d-flex">
+        <button class="filter-tab" [class.active]="activeFilter === 'pending'" (click)="setFilter('pending')">
+           قيد المراجعة 
+           <span class="count-badge" *ngIf="activeFilter !== 'pending'">!</span>
+        </button>
+        <button class="filter-tab" [class.active]="activeFilter === 'completed'" (click)="setFilter('completed')">المنفذة (مكتملة)</button>
+        <button class="filter-tab" [class.active]="activeFilter === 'rejected'" (click)="setFilter('rejected')">مرفوضة</button>
+        <button class="filter-tab" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">سجل العمليات</button>
+      </div>
+
+    </div>
+
+    <!-- Enhanced Data Table -->
+    <div class="table-responsive">
+      <table class="financial-table">
+        <thead>
+          <tr>
+            <th>رقم العملية (ID)</th>
+            <th>المنشأة / المستخدم</th>
+            <th>الباقة المطلوبة</th>
+            <th class="text-left ltr">المبلغ (Amount)</th>
+            <th>التاريخ والوقت</th>
+            <th>الحالة</th>
+            <th class="text-center">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tx of filteredTransactions; track tx.id) {
+            <tr>
+              <td class="font-code text-brand font-bold">{{ tx.id }}</td>
+              <td><strong>{{ tx.userName }}</strong></td>
+              <td>{{ tx.packageName }}</td>
+              <td class="text-left font-code font-bold ltr text-brand">{{ tx.amount | number:'1.2-2' }} {{ tx.currency }}</td>
+              <td class="text-sm text-muted font-code">{{ tx.date }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="tx.status">
+                  @if(tx.status === 'pending') { ⏳ انتظار التأكيد }
+                  @if(tx.status === 'completed') { ✔️ مكتملة }
+                  @if(tx.status === 'rejected') { ❌ مرفوضة }
+                </span>
+              </td>
+              <td class="text-center">
+                <button class="btn-review" (click)="openReviewModal(tx)">
+                  مراجعة السند
+                </button>
+              </td>
+            </tr>
+          }
+          @if(filteredTransactions.length === 0) {
+            <tr>
+              <td colspan="7" class="empty-state text-center">لا توجد أي عمليات مالية تطابق فلاتر البحث الحالية.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- Deep Review Modal (Split View) -->
+  @if(selectedTx) {
+    <div class="modal-backdrop">
+      <div class="modal-content animation-scale-in">
+        
+        <div class="modal-header border-bottom p-4">
+          <div class="d-flex justify-between items-center w-100">
+             <div>
+               <h3 class="m-0 text-brand font-bold d-flex items-center gap-2">
+                 مراجعة طلب التفعيل: <span class="font-code text-main text-md bg-gray-50 p-1 px-2 border-radius-8">{{ selectedTx.id }}</span>
+               </h3>
+               <p class="m-0 text-sm text-muted mt-1">مالك الطلب: {{ selectedTx.userName }}</p>
+             </div>
+             
+             <button class="close-btn" (click)="closeModal()">
+               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+             </button>
+          </div>
+        </div>
+        
+        <div class="modal-body split-modal flex-1 y-scrollable overflow-hidden d-flex">
+          
+          <!-- Section 1: Order Details -->
+          <div class="details-section p-4 bg-gray-50 flex-1 border-left">
+            <h4 class="m-0 mb-3 text-brand border-bottom pb-2">بيانات طلب الاشتراك</h4>
+            
+            <div class="info-group mb-3">
+               <span class="info-label block text-xs text-muted mb-1">اسم الباقة (مُستهدفة التفعيل)</span>
+               <strong class="info-value block text-md">{{ selectedTx.packageName }}</strong>
+            </div>
+
+            <div class="info-group mb-3">
+               <span class="info-label block text-xs text-muted mb-1">قيمة الحوالة المطلوبة للتفعيل</span>
+               <div class="price-highlight font-code">
+                 <span class="amount">{{ selectedTx.amount | number:'1.2-2' }}</span>
+                 <span class="currency">{{ selectedTx.currency }}</span>
+               </div>
+            </div>
+
+            <div class="info-group mb-3 form-grid">
+               <div class="flex-1">
+                 <span class="info-label block text-xs text-muted mb-1">وسيلة الدفع المدخلة</span>
+                 <strong class="info-value block">{{ selectedTx.paymentMethod }}</strong>
+               </div>
+               <div class="flex-1">
+                 <span class="info-label block text-xs text-muted mb-1">رقم الحوالة / العملية المرجعية</span>
+                 <strong class="info-value block font-code" dir="ltr">{{ selectedTx.transferNumber }}</strong>
+               </div>
+            </div>
+
+            @if(selectedTx.status === 'rejected') {
+              <div class="rejection-box mt-3 p-3">
+                 <strong class="text-danger block mb-1">تم رفض العملية مسبقاً للسبب التالي:</strong>
+                 <p class="m-0 text-sm">{{ selectedTx.rejectionReason }}</p>
+              </div>
+            }
+
+            @if(selectedTx.status === 'completed') {
+              <div class="completed-box mt-3 p-3 text-center">
+                 <strong class="text-success block mb-1">العملية مكتملة وموثقة</strong>
+                 <p class="m-0 text-sm">تم تفعيل الباقة بنجاح للمستخدم.</p>
+              </div>
+            }
+          </div>
+
+          <!-- Section 2: Receipt Image preview -->
+          <div class="receipt-section flex-1 bg-dark relative d-flex items-center justify-center">
+            
+            <img [src]="selectedTx.receiptImage" class="receipt-img pointer" alt="سند الحوالة" title="صورة قيد المراجعة">
+            <div class="zoom-hint">صورة المرفق الذي رفعه المستخدم كمستند حوالة (سند)</div>
+
+          </div>
+
+        </div>
+        
+        <!-- Section 3: Action Area (Only visible if pending) -->
+        @if(selectedTx.status === 'pending') {
+          <div class="modal-footer action-area border-top p-4">
+             
+             <!-- Primary Actions Box -->
+             @if(!isRejecting) {
+               <div class="d-flex justify-between items-center bg-gray-50 border-radius-12 p-3 border-light">
+                 <p class="m-0 text-sm text-brand font-bold pr-2">يرجى التأكد من مطابقة السند مع بيانات الحوالة قبل الاعتماد.</p>
+                 <div class="d-flex gap-3">
+                    <button class="btn-primary-bold" (click)="approveTransaction()">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/></svg>
+                      إعتماد الدفع وتفعيل الباقة
+                    </button>
+                    <button class="btn-reject" (click)="toggleRejectFlow()">رفـض</button>
+                 </div>
+               </div>
+             }
+
+             <!-- Rejection Reason Input Box -->
+             @if(isRejecting) {
+               <div class="rejection-flow animation-scale-in">
+                 <h4 class="text-danger m-0 mb-2">تأكيد رفض الحوالة وإشعار المستخدم:</h4>
+                 <textarea class="form-control mb-3 block" [(ngModel)]="rejectionReasonInput" placeholder="اكتب سبب الرفض بوضوح ليتم إرساله للمستخدم (أمثلة: صورة السند غير واضحة، رقم الحوالة غير صحيح)..."></textarea>
+                 
+                 <div class="d-flex justify-end gap-3">
+                    <button class="btn-cancel" (click)="toggleRejectFlow()">تراجع</button>
+                    <button class="btn-reject-confirm" (click)="confirmRejection()">تأكيد رفض العمليـة</button>
+                 </div>
+               </div>
+             }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+</div>

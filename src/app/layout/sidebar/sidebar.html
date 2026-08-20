@@ -1,0 +1,65 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <img [src]="facilityLogo" alt="شعار المنشأة" class="facility-logo" />
+    <h2 class="facility-name">{{ facilityName }}</h2>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="menu-list">
+      <li class="menu-item">
+        <a routerLink="/seller/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="menu-link return-home-link">
+          <span class="material-icons-round menu-icon">dashboard</span>
+          <span class="menu-label">لوحة التحكم</span>
+        </a>
+      </li>
+      <li class="menu-item return-home-item">
+        <a routerLink="/home" class="menu-link">
+          <span class="material-icons-round menu-icon">home</span>
+          <span class="menu-label">العودة للرئيسية</span>
+        </a>
+      </li>
+      @for (item of menuItems; track item.label) {
+        <li class="menu-item" [class.has-children]="item.children">
+          @if (!item.children) {
+            <a [routerLink]="item.route" routerLinkActive="active" class="menu-link">
+              <span class="material-icons-round menu-icon">{{ item.icon }}</span>
+              <span class="menu-label">{{ item.label }}</span>
+            </a>
+          } @else {
+            <button class="menu-link expand-btn" (click)="toggleExpand(item.label)" [class.expanded]="isExpanded[item.label]">
+              <div class="left-group">
+                <span class="material-icons-round menu-icon">{{ item.icon }}</span>
+                <span class="menu-label">{{ item.label }}</span>
+              </div>
+              <span class="material-icons-round expand-icon">expand_more</span>
+            </button>
+            <div class="submenu" [class.open]="isExpanded[item.label]">
+              <ul class="submenu-list">
+                @for (sub of item.children; track sub.label) {
+                  <li>
+                    <a [routerLink]="sub.route" routerLinkActive="active" class="submenu-link">
+                      <span class="submenu-bullet"></span>
+                      {{ sub.label }}
+                    </a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a routerLink="/store/1" target="_blank" class="view-website-card">
+      <div class="website-icon">
+        <span class="material-icons-round">open_in_new</span>
+      </div>
+      <div class="website-info">
+        <span class="title">الموقع الإلكتروني</span>
+        <span class="subtitle">عرض كزائر</span>
+      </div>
+    </a>
+  </div>
+</aside>

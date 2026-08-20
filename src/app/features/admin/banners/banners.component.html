@@ -1,0 +1,189 @@
+<div class="page-container animation-fade-in relative">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>إدارة البنرات الترويجية</h2>
+      <p>تنظيم وجدولة اللوحات الإعلانية لزيادة تفاعل المستخدمين والشركات</p>
+    </div>
+  </div>
+
+  <div class="card p-0">
+    <!-- Toolbar & Filters -->
+    <div class="toolbar p-3 border-bottom d-flex justify-between flex-wrap gap-3 items-center bg-gray-50 top-radius">
+
+      <div class="filters-flex">
+        <select class="filter-select" [(ngModel)]="filterPlacement" (ngModelChange)="applyFilters()">
+          <option value="all">كافة أماكن العرض</option>
+          <option value="slider">السلايدر الرئيسي</option>
+          <option value="sidebar">الشريط الجانبي (Sidebar)</option>
+          <option value="center">وسط الصفحة</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="filterStatus" (ngModelChange)="applyFilters()">
+          <option value="all">كافة الحالات</option>
+          <option value="active">نشطة فقط</option>
+          <option value="disabled">معطلة يدوياً</option>
+          <option value="expired">منتهية الصلاحية</option>
+        </select>
+      </div>
+
+      <button class="btn-primary-bold" (click)="openModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+          <path
+            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+        </svg>
+        إضافة بنر إعلاني جديد
+      </button>
+
+    </div>
+
+    <!-- Grid Display -->
+    <div class="p-4 grid-banners-container">
+      @for (banner of filteredBanners; track banner.id) {
+      <div class="banner-card">
+        <!-- Image -->
+        <div class="banner-image-wrapper">
+          <img [src]="banner.imageUrl" alt="Banner Image">
+          <div class="banner-overlay">
+            <span class="overlay-badge">{{ getPlacementName(banner.placement) }}</span>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="banner-info p-3">
+          <div class="info-row d-flex justify-between items-center mb-2">
+            <span class="text-sm font-code text-muted">تاريخ البدء: <strong class="text-main">{{ banner.startDate
+                }}</strong></span>
+            <span class="text-sm font-code text-muted">تاريخ الانتهاء: <strong class="text-main">{{ banner.endDate
+                }}</strong></span>
+          </div>
+
+          <div class="info-row redirect-row mb-3">
+            <span class="text-xs text-brand block mb-1">الرابط الموجه (URL):</span>
+            <a [href]="banner.redirectUrl" target="_blank" class="redir-link font-code">{{ banner.redirectUrl }}</a>
+          </div>
+
+          <!-- Actions Area within Card -->
+          <div class="banner-actions border-top pt-3 d-flex justify-between items-center">
+            <label class="switch" title="تفعيل/تعطيل البنر يدوياً">
+              <input type="checkbox" [checked]="banner.isActive" (change)="toggleBannerStatus(banner)">
+              <span class="slider round"></span>
+            </label>
+
+            <div class="icon-actions d-flex gap-2">
+              <button class="btn-icon btn-action-edit" (click)="openModal(banner)" title="تعديل الإعدادات">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path
+                    d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5L13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z" />
+                </svg>
+              </button>
+              <button class="btn-icon btn-action-delete" (click)="deleteBanner(banner.id)" title="حذف البنر">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path
+                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+                  <path fill-rule="evenodd"
+                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4L4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+      @if(filteredBanners.length === 0) {
+      <div class="empty-state">
+        لا توجد بنرات ترويجية تطابق الفلترة الحالية.
+      </div>
+      }
+    </div>
+  </div>
+
+
+  <!-- Upload & Edit Modal -->
+  @if(isModalOpen) {
+  <div class="modal-backdrop">
+    <div class="modal-content animation-scale-in">
+
+      <div class="modal-header border-bottom p-4">
+        <h3 class="m-0 text-brand font-bold">{{ editingBannerId ? 'تعديل سياسات البنر' : 'رفع إعلان جديد (Banner
+          Upload)' }}</h3>
+        <button class="close-btn" (click)="closeModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+            <path
+              d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body p-4 y-scrollable">
+        <form [formGroup]="bannerForm" class="form-layout">
+
+          <!-- Drag & Drop Upload Zone styled with Orange -->
+          <div class="upload-zone mb-3" [class.has-image]="uploadedImagePreview">
+            <input type="file" class="file-input-hidden" accept="image/*" (change)="onImageUpload($event)">
+            @if (uploadedImagePreview) {
+            <img [src]="uploadedImagePreview" class="preview-fit" alt="Preview">
+            <div class="change-overlay">انقر لاستبدال الصورة</div>
+            } @else {
+            <div class="upload-placeholder">
+              <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd"
+                  d="M8 0a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 12.293V.5A.5.5 0 0 1 8 0z" />
+                <path fill-rule="evenodd" d="M1 14.5A1.5 1.5 0 0 1 2.5 13h11a1.5 1.5 0 0 1 1.5 1.5V15H1v-.5z" />
+              </svg>
+              <h4>قم بسحب وقفل الصورة هنا أو اضغط للاختيار</h4>
+              <p>الحجم الموصى به للسلايدر (1920x600) وللشريط הגانبي (300x250). يدعم PNG, JPG</p>
+            </div>
+            }
+          </div>
+          <span class="error-text text-center"
+            *ngIf="bannerForm.get('imageUrl')?.invalid && bannerForm.get('imageUrl')?.touched">صورة البنر إلزامية
+            للمتابعة.</span>
+
+          <div class="form-group mb-2">
+            <label>رابط التوجيه (Redirect URL) <span class="required">*</span></label>
+            <input type="url" class="form-control font-code" formControlName="redirectUrl" dir="ltr"
+              placeholder="https://example.com/product">
+            <span class="error-text"
+              *ngIf="bannerForm.get('redirectUrl')?.invalid && bannerForm.get('redirectUrl')?.touched">مطلوب توجيه
+              الزائر عند النقر.</span>
+          </div>
+
+          <div class="form-group mb-2">
+            <label>مكان عرض الإعلان (Placement) <span class="required">*</span></label>
+            <select class="form-control" formControlName="placement">
+              <option value="" disabled selected>-- اختر مساحة العرض --</option>
+              <option value="slider">السلايدر الرئيسي بطل الصفحة (Main Slider)</option>
+              <option value="sidebar">الشريط الجانبي (Sidebar Ad)</option>
+              <option value="center">وسط الصفحة الفاصل (Center Block)</option>
+            </select>
+          </div>
+
+          <div class="form-grid mb-2">
+            <div class="form-group flex-1">
+              <label>تاريخ النشر <span class="required">*</span></label>
+              <input type="date" class="form-control" formControlName="startDate">
+            </div>
+            <div class="form-group flex-1">
+              <label>تاريخ إيقاف الحملة (الانتهاء) <span class="required">*</span></label>
+              <input type="date" class="form-control" formControlName="endDate">
+            </div>
+          </div>
+          <span class="error-text"
+            *ngIf="(bannerForm.get('startDate')?.invalid || bannerForm.get('endDate')?.invalid) && bannerForm.get('endDate')?.touched">
+            تحديد فترات العرض وتاريخ الانتهاء إجباري لأتمتة النظام.
+          </span>
+
+        </form>
+      </div>
+
+      <div class="modal-footer border-top p-4 d-flex justify-end gap-3">
+        <button class="btn-cancel" (click)="closeModal()">تراجـع</button>
+        <button class="btn-primary-bold" (click)="saveBanner()" [disabled]="bannerForm.invalid">
+          {{ editingBannerId ? 'حفظ خصائص الحملة' : 'رفع واعتماد البنر' }}
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+
+</div>

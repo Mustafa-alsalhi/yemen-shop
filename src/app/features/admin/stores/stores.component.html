@@ -1,0 +1,250 @@
+<div class="page-container animation-fade-in">
+  
+  <div class="page-header">
+    <div class="header-titles">
+      <h2>إدارة المنشآت والمتاجر</h2>
+      <p>مراجعة، اعتماد، وإدارة جميع المنشآت التجارية في المنصة</p>
+    </div>
+  </div>
+
+  <div class="filters-card card">
+    <div class="filters-header">
+      <div class="search-box mx-flex">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+        <input type="text" placeholder="البحث باسم المنشأة أو المالك..." (input)="onSearch($event)">
+      </div>
+      
+      <div class="dropdown-filters">
+        <select class="filter-select" [(ngModel)]="selectedCity" (change)="onFilterChange()">
+          <option value="الكل">جميع المدن</option>
+          <option *ngFor="let city of citiesList" [value]="city">{{ city }}</option>
+        </select>
+        
+        <select class="filter-select" [(ngModel)]="selectedCategory" (change)="onFilterChange()">
+          <option value="الكل">جميع التصنيفات</option>
+          <option *ngFor="let cat of categoriesList" [value]="cat">{{ cat }}</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="selectedStatus" (change)="onFilterChange()">
+          <option value="الكل">كل الحالات</option>
+          <option value="قيد المراجعة">قيد المراجعة</option>
+          <option value="نشطة">نشطة / معتمدة</option>
+          <option value="موقوفة">موقوفة</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card card mt-4">
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>المنشأة</th>
+            <th>المالك / المعلن</th>
+            <th>التصنيف والمدينة</th>
+            <th>الحالة</th>
+            <th class="text-center">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (store of filteredStores; track store.id) {
+            <tr>
+              <td>
+                <div class="store-info-cell">
+                  <img [src]="store.logo" alt="{{ store.name }}" class="store-avatar">
+                  <div class="store-text">
+                    <strong>{{ store.name }}</strong>
+                    <span dir="ltr">{{ store.createdAt | date:'yyyy-MM-dd' }}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="owner-name">{{ store.ownerName }}</span>
+              </td>
+              <td>
+                <div class="meta-cell">
+                  <span class="meta-cat">{{ store.category }}</span>
+                  <span class="meta-city"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> {{ store.city }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" 
+                  [class.badge-pending]="store.status === 'قيد المراجعة'"
+                  [class.badge-active]="store.status === 'نشطة'"
+                  [class.badge-suspended]="store.status === 'موقوفة'">
+                  {{ store.status }}
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons center-actions">
+                  <!-- View Details -->
+                  <button class="btn-icon btn-view" title="عرض التفاصيل" (click)="openDetails(store)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>
+                  </button>
+
+                  <!-- Conditional Actions based on Status -->
+                  @if (store.status === 'قيد المراجعة') {
+                    <button class="btn-icon btn-approve" title="اعتماد" (click)="approveStore(store)">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/></svg>
+                    </button>
+                    <button class="btn-icon btn-suspend" title="رفض" (click)="openActionModal(store, 'رفض')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                    </button>
+                  }
+                  
+                  @if (store.status === 'نشطة') {
+                    <button class="btn-icon btn-suspend" title="إيقاف" (click)="openActionModal(store, 'إيقاف')">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3z"/></svg>
+                    </button>
+                  }
+
+                  @if (store.status === 'موقوفة') {
+                    <button class="btn-icon btn-approve" title="تفعيل" (click)="activateStore(store)">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8zm15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-7.5 3.5a.5.5 0 0 1-1 0V5.707L5.354 7.854a.5.5 0 1 1-.708-.708l3-3a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 5.707V11.5z"/></svg>
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#cbd5e1" class="mb-3" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM5 8h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/></svg>
+                <p>لا توجد منشآت مطابقة للبحث</p>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Business Details Offcanvas Modal -->
+  @if (isDetailsModalOpen && selectedStore) {
+    <div class="modal-backdrop fade-in" (click)="closeDetails()">
+      <div class="offcanvas-panel slide-in-right" (click)="$event.stopPropagation()">
+        
+        <div class="offcanvas-header">
+          <div class="title-with-logo">
+            <img [src]="selectedStore.logo" alt="{{ selectedStore.name }}">
+            <div>
+              <h3>{{ selectedStore.name }}</h3>
+              <span class="status-badge" 
+                [class.badge-pending]="selectedStore.status === 'قيد المراجعة'"
+                [class.badge-active]="selectedStore.status === 'نشطة'"
+                [class.badge-suspended]="selectedStore.status === 'موقوفة'">
+                {{ selectedStore.status }}
+              </span>
+            </div>
+          </div>
+          <button class="btn-close" (click)="closeDetails()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+          </button>
+        </div>
+
+        <div class="offcanvas-body">
+          <div class="section-title">معلومات أساسية</div>
+          
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">اسم المالك / المعلن</span>
+              <span class="value">{{ selectedStore.ownerName }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">التصنيف</span>
+              <span class="value">{{ selectedStore.category }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">المدينة</span>
+              <span class="value">{{ selectedStore.city }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">تاريخ التسجيل</span>
+              <span class="value" dir="ltr">{{ selectedStore.createdAt | date:'yyyy-MM-dd' }}</span>
+            </div>
+          </div>
+
+          <div class="section-title mt-4">الوصف والعنوان</div>
+          <p class="description-text">{{ selectedStore.description }}</p>
+          <div class="address-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+            {{ selectedStore.address }}
+          </div>
+
+          <div class="section-title mt-4">أرقام وإحصائيات</div>
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-num">{{ selectedStore.stats.adsCount }}</span>
+              <span class="stat-label">الإعلانات النشطة</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">{{ selectedStore.stats.viewsCount }}</span>
+              <span class="stat-label">مشاهدات البروفايل</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num rating"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#fbbf24" class="me-1" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg> {{ selectedStore.stats.rating }}</span>
+              <span class="stat-label">التقييم العام</span>
+            </div>
+          </div>
+
+          @if (selectedStore.images && selectedStore.images.length > 0) {
+            <div class="section-title mt-4">معرض الصور</div>
+            <div class="gallery-grid">
+              @for (img of selectedStore.images; track img) {
+                <img [src]="img" class="gallery-img" alt="Store Image">
+              }
+            </div>
+          }
+
+        </div>
+
+        <div class="offcanvas-footer">
+          @if (selectedStore.status === 'قيد المراجعة') {
+            <button class="btn-success-full" (click)="approveStore(selectedStore)">اعتماد المنشأة</button>
+            <button class="btn-danger-outline" (click)="openActionModal(selectedStore, 'رفض')">رفض</button>
+          } @else if (selectedStore.status === 'نشطة') {
+            <button class="btn-danger-full" (click)="openActionModal(selectedStore, 'إيقاف')">إيقاف المنشأة</button>
+          } @else if (selectedStore.status === 'موقوفة') {
+            <button class="btn-success-full" (click)="activateStore(selectedStore)">إعادة التفعيل</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Action Modal (Reject / Suspend) -->
+  @if (isActionModalOpen) {
+    <div class="modal-backdrop fade-in" (click)="closeActionModal()">
+      <div class="modal-dialog slide-up" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ actionType }} المنشأة</h3>
+          <button class="btn-close" (click)="closeActionModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="alert-box alert-warning mb-4">
+            سيتم إرسال إشعار فوري لمالك المنشأة ({{ selectedStore?.ownerName }}) بالسبب المكتوب أدناه للحفاظ على الشفافية.
+          </div>
+          
+          <form [formGroup]="actionForm" (ngSubmit)="submitAction()">
+            <div class="form-group">
+              <label>سبب الـ {{ actionType }} (إجباري)</label>
+              <textarea class="form-control" formControlName="reason" rows="4" placeholder="اكتب السبب بشكل واضح (مثال: محتوى غير لائق، صور غير حقيقية...)"></textarea>
+              <span class="error-text" *ngIf="actionForm.get('reason')?.touched && actionForm.get('reason')?.invalid">
+                يرجى كتابة سبب واضح لا يقل عن 10 أحرف
+              </span>
+            </div>
+            
+            <div class="modal-actions">
+              <button type="button" class="btn-cancel" (click)="closeActionModal()">إلغاء</button>
+              <button type="submit" class="btn-danger-full px-4">تأكيد الـ {{ actionType }}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>
