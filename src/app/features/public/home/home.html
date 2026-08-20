@@ -190,7 +190,12 @@
                 </h3>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
-            <div class="horizontal-scroll-track">
+            <div class="horizontal-scroll-track" 
+                 #trendingTrack
+                 (mouseenter)="stopAutoScroll()" 
+                 (mouseleave)="startAutoScroll()"
+                 (touchstart)="stopAutoScroll()"
+                 (touchend)="startAutoScroll()">
                 <div *ngFor="let ad of trendingAds" class="ad-card mini-card" [routerLink]="['/ad-details', ad.id]">
                     <div class="card-img-wrap">
                         <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
@@ -254,11 +259,16 @@
                         <path
                             d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
                     </svg>
-                    {{ 'home.recent_ads' | translate }}
+                    {{ 'home.most_viewed_ads' | translate }}
                 </h3>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
-            <div class="horizontal-scroll-track">
+            <div class="horizontal-scroll-track"
+                 #mostViewedTrack
+                 (mouseenter)="stopAutoScroll()" 
+                 (mouseleave)="startAutoScroll()"
+                 (touchstart)="stopAutoScroll()"
+                 (touchend)="startAutoScroll()">
                 <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card"
                     [routerLink]="['/ad-details', ad.id]">
                     <div class="card-img-wrap">

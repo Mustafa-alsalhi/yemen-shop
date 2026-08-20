@@ -885,10 +885,11 @@
 }
 
 .horizontal-scroll-track .mini-card {
-    flex: 0 0 285px;
+    /* (100% container - 4 gaps of 1.5rem) / 5 = exactly 5 cards fitting perfectly */
+    flex: 0 0 calc((100% - 6rem) / 5);
     scroll-snap-align: start;
-    min-width: 285px;
-    max-width: 285px;
+    min-width: calc((100% - 6rem) / 5);
+    max-width: calc((100% - 6rem) / 5);
 }
 
 .mini-card .card-img-wrap {
@@ -917,10 +918,10 @@
 }
 
 .store-card {
-    flex: 0 0 280px;
+    flex: 0 0 calc((100% - 6rem) / 5);
     scroll-snap-align: start;
-    min-width: 280px;
-    max-width: 280px;
+    min-width: calc((100% - 6rem) / 5);
+    max-width: calc((100% - 6rem) / 5);
     background: var(--brand-card-white);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-light);

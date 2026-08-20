@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject, effect } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, effect, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -45,10 +45,15 @@ import { SpecialOffersViewerComponent } from '../../../shared/components/special
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home implements OnInit, OnDestroy {
+export class Home implements OnInit, OnDestroy, AfterViewInit {
   public langService = inject(LanguageService);
   public authService = inject(AuthService);
   public mockDb = inject(MockDatabaseService);
+
+  @ViewChild('trendingTrack') trendingTrack!: ElementRef;
+  @ViewChild('mostViewedTrack') mostViewedTrack!: ElementRef;
+  private scrollInterval: any;
+  private scrollStep = 1;
 
   /* ── Theme & Language ── */
   isDarkMode = false;
@@ -99,9 +104,61 @@ export class Home implements OnInit, OnDestroy {
     });
   }
 
+  ngAfterViewInit(): void {
+    // Start auto-scroll slightly after initialization to ensure DOM is ready
+    setTimeout(() => this.startAutoScroll(), 1000);
+  }
+
   ngOnDestroy(): void {
     if (this.locationSub) {
       this.locationSub.unsubscribe();
+    }
+    this.stopAutoScroll();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     AUTO SCROLL (TRENDING)
+     ══════════════════════════════════════════════════════════════════════ */
+  startAutoScroll(): void {
+    if (this.scrollInterval) return;
+    
+    // Smooth carousel transition every 4.5 seconds like real enterprise platforms
+    this.scrollInterval = setInterval(() => {
+      const tracks = [this.trendingTrack, this.mostViewedTrack].filter(Boolean);
+      if (tracks.length === 0) return;
+      
+      const isRtl = this.langService.isRtl();
+      
+      tracks.forEach(track => {
+        const el = track.nativeElement;
+        if (!el) return;
+        
+        // Determine jump size: Professional 'Page Panning' effect (like Amazon/Noon)
+        const firstCard = el.querySelector('.mini-card');
+        const cardWidth = firstCard ? (firstCard.clientWidth + 24) : 300; 
+        const visibleCardsCount = Math.floor(el.clientWidth / cardWidth) || 1;
+        const jumpAmount = cardWidth * visibleCardsCount;
+        
+        // We must scroll leftwards (-amount) to reveal hidden RTL content
+        let direction = isRtl ? -jumpAmount : jumpAmount;
+        
+        el.scrollBy({ left: direction, behavior: 'smooth' });
+
+        // If reached the end of the scroll width (with a small margin of error)
+        if (Math.abs(el.scrollLeft) >= (el.scrollWidth - el.clientWidth - 20)) {
+          // Softly rewind to the beginning without stopping the main interval
+          setTimeout(() => {
+            el.scrollTo({ left: 0, behavior: 'smooth' });
+          }, 1500);
+        }
+      });
+    }, 4500); // 4.5 seconds gives enough time to read cards before panning
+  }
+
+  stopAutoScroll(): void {
+    if (this.scrollInterval) {
+      clearInterval(this.scrollInterval);
+      this.scrollInterval = null;
     }
   }
 
@@ -116,12 +173,12 @@ export class Home implements OnInit, OnDestroy {
       filteredAds = this.originalAds.filter(ad => ad.city === city);
     }
 
-    this.featuredAds = filteredAds.filter(a => a.isFeatured).slice(0, 5);
-    this.recentAds = filteredAds.filter(a => !a.isFeatured).slice(0, 5);
-    this.trendingAds = [...filteredAds].sort((a, b) => b.viewsCount - a.viewsCount).slice(0, 5);
-    this.vehicleAds = filteredAds.filter(a => a.category === 'vehicles').slice(0, 5);
-    this.electronicsAds = filteredAds.filter(a => a.category === 'electronics').slice(0, 5);
-    this.recentlyViewedAds = filteredAds.slice(0, 5).reverse();
+    this.featuredAds = filteredAds.filter(a => a.isFeatured).slice(0, 12);
+    this.recentAds = filteredAds.filter(a => !a.isFeatured).slice(0, 12);
+    this.trendingAds = [...filteredAds].sort((a, b) => b.viewsCount - a.viewsCount).slice(0, 12);
+    this.vehicleAds = filteredAds.filter(a => a.category === 'vehicles').slice(0, 12);
+    this.electronicsAds = filteredAds.filter(a => a.category === 'electronics').slice(0, 12);
+    this.recentlyViewedAds = filteredAds.slice(0, 12).reverse();
     this.featuredStores = filteredStores;
   }
 
