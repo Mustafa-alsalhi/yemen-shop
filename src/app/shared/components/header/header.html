@@ -297,7 +297,87 @@
           <a routerLink="/register" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: 8px; border: 1px solid var(--border-light); background: transparent; color: var(--text-primary);">حساب جديد</a>
         </div>
 
-      </div>
+        <!-- Mobile Add Ad Button (visible only on mobile, inside actions) -->
+        <button class="mobile-add-ad-btn" (click)="navigateToAddAd()">
+          <span class="material-icons-round">add</span>
+        </button>
 
-    </div>
+      </div> <!-- END header-actions -->
+
+      <!-- Mobile Hamburger Menu Button (OUTSIDE header-actions, direct child of header-container for Grid placement) -->
+      <button class="mobile-menu-btn" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+        <span class="material-icons-round">{{ isMobileMenuOpen ? 'close' : 'menu' }}</span>
+      </button>
+
+    </div> <!-- END header-container -->
   </header>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+   MOBILE SIDEBAR MENU (Slide-in from right)
+   ═══════════════════════════════════════════════════════════════════ -->
+<div class="mobile-overlay" [class.show]="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+<nav class="mobile-sidebar" [class.open]="isMobileMenuOpen">
+
+  <!-- Sidebar Header -->
+  <div class="msb-header">
+    <div class="msb-user" *ngIf="isAuthenticated">
+      <img [src]="userProfile.avatar" alt="avatar" class="msb-avatar" />
+      <div class="msb-user-info">
+        <span class="msb-name">{{ userProfile.name }}</span>
+        <span class="msb-phone">{{ userProfile.phone }}</span>
+      </div>
+    </div>
+    <div class="msb-user" *ngIf="!isAuthenticated">
+      <span class="material-icons-round msb-guest-icon">account_circle</span>
+      <a routerLink="/login" class="msb-login-link" (click)="closeMobileMenu()">تسجيل الدخول / حساب جديد</a>
+    </div>
+  </div>
+
+  <!-- Sidebar Body -->
+  <div class="msb-body">
+    <a routerLink="/home" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">home</span> الرئيسية
+    </a>
+    <a routerLink="/add-ad" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">add_circle</span> أضف إعلان
+    </a>
+    <a routerLink="/chat" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">chat</span> الرسائل
+    </a>
+    <a routerLink="/favorites" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">favorite</span> المفضلة
+    </a>
+    <a routerLink="/notifications" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">notifications</span> الإشعارات
+    </a>
+
+    <div class="msb-divider"></div>
+
+    <a *ngFor="let cat of mainCategories" [routerLink]="'/category/' + cat.id" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">{{ cat.icon }}</span> {{ cat.name }}
+    </a>
+
+    <div class="msb-divider"></div>
+
+    <a (click)="toggleTheme(); closeMobileMenu()" class="msb-item">
+      <span class="material-icons-round">{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</span>
+      {{ isDarkMode ? 'الوضع النهاري' : 'الوضع الليلي' }}
+    </a>
+    <a (click)="toggleLanguage(); closeMobileMenu()" class="msb-item">
+      <span class="material-icons-round">language</span>
+      {{ currentLang === 'ar' ? 'English' : 'العربية' }}
+    </a>
+    <a routerLink="/support" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">help</span> المساعدة
+    </a>
+    <a routerLink="/seller" class="msb-item" (click)="closeMobileMenu()">
+      <span class="material-icons-round">storefront</span> دخول المتاجر
+    </a>
+
+    <div class="msb-divider" *ngIf="isAuthenticated"></div>
+
+    <a class="msb-item msb-logout" *ngIf="isAuthenticated" (click)="logout(); closeMobileMenu()">
+      <span class="material-icons-round">logout</span> تسجيل الخروج
+    </a>
+  </div>
+</nav>

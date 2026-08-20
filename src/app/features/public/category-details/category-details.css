@@ -24,7 +24,12 @@
   background-color: var(--bg-offwhite);
   min-height: 100vh;
   padding: 0 0 3rem;
-  /* Removed the massive top padding since header is not fixed */
+  /* Default: no huge padding because header scrolls away */
+}
+
+/* Prevents the results list from jumping up when the filter suddenly becomes position: fixed */
+.category-page.has-fixed-filter {
+  padding-top: 145px; /* Matches the approximate height of the filter section */
 }
 
 .custom-wrapper {
@@ -79,15 +84,27 @@
   width: 100%;
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(10px);
-  position: sticky;
-  top: 0;
-  /* Sticks to the very top edge */
+  position: relative; /* Default state */
   z-index: 1000;
-  /* Reverted to 1000 since header scrolls away */
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   border-bottom: 1px solid #E2E8F0;
   padding-bottom: 1rem;
   padding-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* Hard-Fixed Mode activated via TypeScript on scroll */
+.sticky-filter-wrapper.fixed-filter-active {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
 }
 
 /* ════════ THE NEW ELEGANT TOP SEARCH BAR ════════ */

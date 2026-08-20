@@ -1,8 +1,8 @@
 <app-header></app-header>
 
-<div class="category-page">
+<div class="category-page" [class.has-fixed-filter]="isFilterFixed">
   <!-- EDGE-TO-EDGE STICKY HEADER -->
-  <div class="sticky-filter-wrapper">
+  <div class="sticky-filter-wrapper" [class.fixed-filter-active]="isFilterFixed">
     <div class="container custom-wrapper">
       <!-- Breadcrumbs Component -->
       <nav class="breadcrumbs">

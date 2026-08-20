@@ -28,6 +28,13 @@ export class CategoryDetails implements OnInit, OnDestroy {
   filterForm!: FormGroup;
 
   isMobileFilterOpen = false;
+  isFilterFixed = false;
+
+  @HostListener('window:scroll', [])
+  onScroll() {
+    // When scrolled past the header height (~90px), fix the filter
+    this.isFilterFixed = window.scrollY > 90;
+  }
 
   // Mock Data
   allAds: any[] = [];
