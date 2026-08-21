@@ -1,6 +1,7 @@
 .store-profile-wrapper {
   background-color: var(--color-background);
   min-height: 100vh;
+  padding-top: 110px;
   padding-bottom: var(--spacing-3xl);
 }
 
