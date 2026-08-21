@@ -32,15 +32,27 @@
       </ul>
     </div>
     
-    <!-- Column 3: Important Links -->
+    <!-- Column 3: About Platform -->
     <div class="footer-links-col">
-      <h4>{{ 'footer.important_links' | translate }}</h4>
+      <h4>{{ 'footer.about' | translate }}</h4>
       <ul>
         <li><a routerLink="/about">{{ 'footer.about' | translate }}</a></li>
-        <li><a routerLink="/privacy">{{ 'footer.privacy' | translate }}</a></li>
-        <li><a routerLink="/terms">{{ 'footer.terms' | translate }}</a></li>
-        <li><a routerLink="/vip-packages">{{ 'footer.vip_packages' | translate }}</a></li>
-        <li><a routerLink="/contact">{{ 'footer.contact_us' | translate }}</a></li>
+        <li><a routerLink="/about" fragment="how">{{ 'footer.how_it_works' | translate }}</a></li>
+        <li><a routerLink="/help" fragment="faq">{{ 'footer.safety_tips' | translate }}</a></li>
+        <li><a routerLink="/help" fragment="faq">{{ 'footer.faqs' | translate }}</a></li>
+        <li><a routerLink="/help">{{ 'footer.help_center' | translate }}</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Contact Us -->
+    <div class="footer-links-col">
+      <h4>{{ 'footer.contact_us' | translate }}</h4>
+      <ul>
+        <li><a routerLink="/help">{{ 'footer.support_center' | translate }}</a></li>
+        <li><a routerLink="/help">{{ 'footer.report_issue' | translate }}</a></li>
+        <li><a routerLink="/about">{{ 'footer.advertise' | translate }}</a></li>
+        <li><a routerLink="/about">{{ 'footer.join_team' | translate }}</a></li>
+        <li><a href="mailto:support@unified-platform.sa" style="text-transform: lowercase; font-family: monospace;">support@unified-platform.sa</a></li>
       </ul>
     </div>
     

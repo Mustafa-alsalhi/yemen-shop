@@ -84,6 +84,7 @@ export const routes: Routes = [
   // Public/Consumer Routes
   { path: 'home', loadComponent: () => import('./features/public/home/home').then(c => c.Home) },
   { path: 'about', loadComponent: () => import('./features/public/pages/about/about').then(c => c.About) },
+  { path: 'help', loadComponent: () => import('./features/public/pages/help/help').then(c => c.Help) },
   { path: 'privacy', loadComponent: () => import('./features/public/pages/privacy/privacy').then(c => c.Privacy) },
   { path: 'terms', loadComponent: () => import('./features/public/pages/terms/terms').then(c => c.Terms) },
   { path: 'vip-packages', loadComponent: () => import('./features/public/pages/vip-packages/vip-packages').then(c => c.VipPackages) },

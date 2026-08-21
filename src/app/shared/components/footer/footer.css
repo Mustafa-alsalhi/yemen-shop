@@ -16,8 +16,8 @@
   margin: 0 auto;
   padding: 0 1.5rem 3rem;
   display: grid; 
-  grid-template-columns: 2fr 1fr 1fr 1.8fr;
-  gap: 2.5rem;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.8fr;
+  gap: 2rem;
 }
 
 .footer-logo {
