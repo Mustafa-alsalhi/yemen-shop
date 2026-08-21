@@ -16,7 +16,6 @@
 .ad-details-page {
   background-color: var(--bg-page);
   min-height: 100vh;
-  padding-top: 110px;
   color: var(--text-main);
   display: flex;
   flex-direction: column;
