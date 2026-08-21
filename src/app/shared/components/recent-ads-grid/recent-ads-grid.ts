@@ -13,12 +13,16 @@ import { TranslatePipe } from '../../../core/services/translation.service';
 })
 export class RecentAdsGridComponent implements OnInit {
   ads: AdCardItem[] = [];
+  isLoading = true;
+  skeletonArray = Array(8).fill(0);
 
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    // 8 Mock data items matching requirements closely
-    this.ads = [
+    // Simulate network request
+    setTimeout(() => {
+      // 8 Mock data items matching requirements closely
+      this.ads = [
       {
         id: 1,
         title: 'تويوتا كامري 2023 وكالة شبه جديدة',
@@ -124,6 +128,8 @@ export class RecentAdsGridComponent implements OnInit {
         isFavorite: false
       }
     ];
+      this.isLoading = false;
+    }, 1500);
   }
 
   handleCardClick(adId: number): void {

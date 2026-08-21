@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { HeaderComponent } from '../../../shared/components/header/header';
 import { FooterComponent } from '../../../shared/components/footer/footer';
+import { ToastService } from '../../../core/services/toast.service';
 import * as tf from '@tensorflow/tfjs';
 import * as cocoSsd from '@tensorflow-models/coco-ssd';
 
@@ -39,7 +40,11 @@ export class AddAd implements OnInit {
     { id: 'stores', name: 'متاجر', icon: '🏪' },
   ];
 
-  constructor(private fb: FormBuilder, private router: Router) { }
+  constructor(
+    private fb: FormBuilder, 
+    private router: Router,
+    private toastService: ToastService
+  ) { }
 
   ngOnInit(): void {
     this.adForm = this.fb.group({
@@ -274,7 +279,7 @@ export class AddAd implements OnInit {
       return;
     }
 
-    alert('🎉 تم نشر إعلانك بنجاح على منصة اليمن شوب!');
+    this.toastService.success('🎉 تم نشر إعلانك بنجاح على منصة اليمن شوب!');
     this.adForm.reset();
     this.previewImages = [];
     this.imageMismatchError = null;

@@ -70,8 +70,8 @@
   
           <!-- IMAGE GALLERY / SLIDER -->
           <div class="ad-gallery card-box">
-            <div class="main-image-wrap">
-              <img [src]="ad.images[activeImageIndex]" alt="صورة الإعلان" class="main-image" />
+            <div class="main-image-wrap" (click)="openLightbox()" style="cursor: zoom-in;">
+              <img [src]="ad.images[activeImageIndex]" alt="صورة الإعلان" class="main-image" loading="lazy" />
             </div>
             <div class="thumbnails-track">
               <div class="thumb" 
@@ -338,5 +338,24 @@
     (closeModal)="closeReportModal()"
     (reportSubmitted)="handleReportSubmitted($event)">
   </app-report-ad-modal>
+  <!-- ======================= -->
+  <!-- LIGHTBOX GALLERY -->
+  <!-- ======================= -->
+  <div class="lightbox-overlay" *ngIf="isLightboxOpen" (click)="closeLightbox()">
+    <button class="lightbox-close" (click)="closeLightbox()" title="إغلاق">&times;</button>
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <button class="lightbox-nav prev" (click)="prevImage()">&#10095;</button> <!-- Right arrow for RTL -->
+      <img [src]="ad.images[activeImageIndex]" class="lightbox-img" />
+      <button class="lightbox-nav next" (click)="nextImage()">&#10094;</button> <!-- Left arrow for RTL -->
+    </div>
+    <div class="lightbox-thumbnails" (click)="$event.stopPropagation()">
+      <div class="thumb" 
+           *ngFor="let img of ad.images; let i = index"
+           [class.active]="i === activeImageIndex"
+           (click)="setActiveImage(i)">
+        <img [src]="img" />
+      </div>
+    </div>
+  </div>
 
 </div>

@@ -18,8 +18,10 @@
   /* Backgrounds Light Theme */
   --brand-off-white: #F0F4F8;
   --bg-page: #F0F4F8;
+  --bg-color: #F0F4F8;
   --brand-card-white: #FFFFFF;
   --bg-card: #FFFFFF;
+  --card-bg: #FFFFFF;
 
   /* Text Colors Light Theme */
   --text-primary: #0F172A;
@@ -83,8 +85,10 @@
 [class*="dark-mode"] {
   --brand-off-white: #0f172a;
   --bg-page: #0f172a;
+  --bg-color: #0f172a;
   --brand-card-white: #1e293b;
   --bg-card: #1e293b;
+  --card-bg: #1e293b;
 
   --text-primary: #f8fafc;
   --text-main: #f8fafc;

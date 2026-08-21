@@ -73,3 +73,119 @@
     grid-template-columns: repeat(4, 1fr); /* 4 Columns */
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   SKELETON LOADERS (SHIMMER EFFECT)
+   ══════════════════════════════════════════════════════════════════════ */
+.ad-skeleton {
+  background: var(--bg-card, #ffffff);
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--border-light, #e2e8f0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dark-theme .ad-skeleton,
+.dark-mode .ad-skeleton,
+:host-context(.dark-mode) .ad-skeleton {
+  background: var(--bg-card, #1e293b);
+  border-color: var(--border-light, #334155);
+}
+
+.skeleton-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #e2e8f0;
+}
+
+.skeleton-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.skeleton-title {
+  height: 16px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  width: 90%;
+}
+
+.skeleton-title.short {
+  width: 60%;
+}
+
+.skeleton-price {
+  height: 20px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  width: 40%;
+  margin-top: 0.5rem;
+}
+
+.skeleton-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.skeleton-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e2e8f0;
+}
+
+.skeleton-text {
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  width: 50%;
+}
+
+/* Shimmer Animation */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+/* Dark mode adjustments for shimmer */
+.dark-mode .skeleton-img,
+.dark-mode .skeleton-title,
+.dark-mode .skeleton-price,
+.dark-mode .skeleton-avatar,
+.dark-mode .skeleton-text,
+:host-context(.dark-mode) .skeleton-img,
+:host-context(.dark-mode) .skeleton-title,
+:host-context(.dark-mode) .skeleton-price,
+:host-context(.dark-mode) .skeleton-avatar,
+:host-context(.dark-mode) .skeleton-text {
+  background: #334155;
+}
+
+.dark-mode .shimmer::after,
+:host-context(.dark-mode) .shimmer::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+}
+
+@keyframes shimmer {
+  100% {
+    left: 200%;
+  }
+}

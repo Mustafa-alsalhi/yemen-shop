@@ -36,8 +36,39 @@ export class AdDetails implements OnInit {
   customMessage: string = '';
   isMessageSending = false;
   quickQuestions = [
-    'أنا مهتم', 'كم السعر النهائي؟ (من الآخر)', 'كم عمر البناء؟', 'أي طابق؟', 'هل لا يزال متاحاً؟'
+    'هل السعر قابل للتفاوض؟',
+    'متى يمكنني معاينة المنتج؟',
+    'هل المنتج لا يزال متاحاً؟'
   ];
+
+  /* ── Lightbox Gallery ── */
+  isLightboxOpen = false;
+
+  openLightbox(): void {
+    this.isLightboxOpen = true;
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+  }
+
+  closeLightbox(): void {
+    this.isLightboxOpen = false;
+    document.body.style.overflow = '';
+  }
+
+  nextImage(): void {
+    if (this.activeImageIndex < this.ad.images.length - 1) {
+      this.activeImageIndex++;
+    } else {
+      this.activeImageIndex = 0; // Loop back
+    }
+  }
+
+  prevImage(): void {
+    if (this.activeImageIndex > 0) {
+      this.activeImageIndex--;
+    } else {
+      this.activeImageIndex = this.ad.images.length - 1; // Loop to end
+    }
+  }
 
   // Mock Database representing API response — synced with homepage Recent Ads Grid
   mockAdsDB: any = {

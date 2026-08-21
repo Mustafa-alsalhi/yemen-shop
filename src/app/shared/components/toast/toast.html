@@ -1,0 +1,17 @@
+<div class="toast-container">
+  <div *ngFor="let toast of toasts" 
+       class="toast-item" 
+       [ngClass]="'toast-' + toast.type"
+       (click)="remove(toast.id)">
+    <div class="toast-icon">
+      <span class="material-icons-round" *ngIf="toast.type === 'success'">check_circle</span>
+      <span class="material-icons-round" *ngIf="toast.type === 'error'">error</span>
+      <span class="material-icons-round" *ngIf="toast.type === 'info'">info</span>
+      <span class="material-icons-round" *ngIf="toast.type === 'warning'">warning</span>
+    </div>
+    <div class="toast-message">{{ toast.message }}</div>
+    <button class="toast-close" (click)="remove(toast.id); $event.stopPropagation()">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+</div>
