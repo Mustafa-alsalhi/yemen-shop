@@ -1,11 +1,11 @@
 /* Global Styles and Design System Tokens (From User) */
 :root {
-  /* Brand Colors - Deep Blue Palette */
-  --color-primary: #0F427E;
-  --color-primary-light: #38bdf8;
-  --color-primary-dark: #032C4F;
+  /* Brand Colors - Premium Dark & Gold/Copper aesthetic or modern Deep Blue */
+  --color-primary: #1A365D; /* Deep Blue */
+  --color-primary-light: #2B6CB0;
+  --color-primary-dark: #0F172A;
   
-  --color-secondary: #0ea5e9;
+  --color-secondary: #0ea5e9; /* Light Blue for accents */
   --color-secondary-light: #38bdf8;
   
   --color-success: #10B981;

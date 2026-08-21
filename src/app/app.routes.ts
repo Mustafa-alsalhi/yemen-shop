@@ -92,6 +92,7 @@ export const routes: Routes = [
   { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd), canActivate: [authGuard] },
   { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
   { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
+  { path: 'store/:id', loadComponent: () => import('./features/public/store-profile/store-profile').then(c => c.StoreProfile) },
   { path: 'chat', loadComponent: () => import('./features/public/chat/chat').then(c => c.Chat) },
   { path: 'favorites', loadComponent: () => import('./features/public/favorites/favorites').then(c => c.Favorites) },
   { path: 'notifications', loadComponent: () => import('./features/public/notifications/notifications').then(c => c.Notifications) },

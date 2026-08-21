@@ -4,7 +4,7 @@
       <h1 class="page-title">الصفحات التعريفية</h1>
       <p class="page-subtitle">إدارة الصفحات المستقلة داخل موقعك الإلكتروني</p>
     </div>
-    <button class="btn btn-primary">
+    <button class="btn btn-primary" (click)="openAddModal()">
       <span class="material-icons-round">add</span>
       إضافة صفحة جديدة
     </button>
@@ -37,9 +37,9 @@
                 <td>{{ page.lastUpdate }}</td>
                 <td>{{ page.views }}</td>
                 <td class="text-left actions-cell">
-                  <button class="btn-icon text-muted" aria-label="عرض"><span class="material-icons-round">visibility</span></button>
-                  <button class="btn-icon text-primary" aria-label="تعديل"><span class="material-icons-round">edit</span></button>
-                  <button class="btn-icon text-danger" aria-label="حذف"><span class="material-icons-round">delete</span></button>
+                  <button class="btn-icon text-muted" aria-label="عرض" (click)="openViewModal(page)"><span class="material-icons-round">visibility</span></button>
+                  <button class="btn-icon text-primary" aria-label="تعديل" (click)="openEditModal(page)"><span class="material-icons-round">edit</span></button>
+                  <button class="btn-icon text-danger" aria-label="حذف" (click)="deletePage(page.id)"><span class="material-icons-round">delete</span></button>
                 </td>
               </tr>
             }
@@ -57,6 +57,68 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal-overlay" *ngIf="showViewModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>تفاصيل الصفحة: {{ selectedPage?.name }}</h2>
+      <button class="btn-icon" (click)="closeModals()"><span class="material-icons-round">close</span></button>
+    </div>
+    <div class="modal-body">
+      <div class="info-group">
+        <label>الحالة:</label>
+        <p>
+          <span class="badge" [ngClass]="selectedPage?.status === 'published' ? 'bg-success-light color-success' : 'bg-warning-light color-warning'">
+            {{ selectedPage?.status === 'published' ? 'منشورة' : 'مسودة' }}
+          </span>
+        </p>
+      </div>
+      <div class="info-group">
+        <label>آخر تحديث:</label>
+        <p>{{ selectedPage?.lastUpdate }}</p>
+      </div>
+      <div class="info-group">
+        <label>المحتوى:</label>
+        <div class="content-preview">{{ selectedPage?.content }}</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeModals()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" *ngIf="showEditModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ selectedPage?.id ? 'تعديل الصفحة' : 'إضافة صفحة جديدة' }}</h2>
+      <button class="btn-icon" (click)="closeModals()"><span class="material-icons-round">close</span></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group mb-3">
+        <label class="form-label">اسم الصفحة</label>
+        <input type="text" class="form-control" [(ngModel)]="selectedPage.name" />
+      </div>
+      <div class="form-group mb-3">
+        <label class="form-label">حالة الصفحة</label>
+        <select class="form-control" [(ngModel)]="selectedPage.status">
+          <option value="published">منشورة</option>
+          <option value="draft">مسودة</option>
+        </select>
+      </div>
+      <div class="form-group mb-3">
+        <label class="form-label">المحتوى</label>
+        <textarea class="form-control" rows="5" [(ngModel)]="selectedPage.content"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeModals()">إلغاء</button>
+      <button class="btn btn-primary" (click)="savePage()">حفظ التعديلات</button>
     </div>
   </div>
 </div>

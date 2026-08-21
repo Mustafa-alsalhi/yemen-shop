@@ -65,110 +65,66 @@
 .text-muted { color: var(--color-text-muted); }
 
 .badge {
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
   display: inline-block;
 }
-/* Modal Backdrop & Dialog Styling */
+
+.bg-success-light { background-color: rgba(16, 185, 129, 0.1); }
+.color-success { color: var(--color-success); }
+.bg-warning-light { background-color: rgba(245, 158, 11, 0.1); }
+.color-warning { color: var(--color-warning); }
+
+/* Edit/View Side Drawer styling */
 .modal-backdrop {
   position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  z-index: 1050 !important;
+  backdrop-filter: blur(4px);
+  display: block;
+}
+
+.modal-content.side-drawer {
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(11, 19, 32, 0.6);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1050;
-  animation: fadeInModal 0.25s ease;
+  bottom: 0;
+  width: 100% !important;
+  max-width: 480px !important;
+  height: 100vh;
+  margin: 0 !important;
+  background-color: var(--color-surface);
+  border-radius: 0 !important;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.2) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  animation: slideInSide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.modal-card {
-  background: var(--color-surface, #ffffff);
-  color: var(--color-text, #0f172a);
-  width: 100%;
-  max-width: 520px;
-  border-radius: var(--radius-lg, 20px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
-  animation: slideUpModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes slideInSide {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }
 
-.modal-header {
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--color-border, #e2e8f0);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.side-drawer .card-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
-.modal-header h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0;
+.side-drawer .card-body {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
 }
 
-.close-btn {
-  background: transparent;
-  border: none;
-  font-size: 1.2rem;
-  cursor: pointer;
-  color: var(--color-text-muted);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-
-.close-btn:hover {
-  background: var(--color-border-light);
-  color: var(--color-danger);
-}
-
-.modal-body {
-  padding: 1.5rem;
-}
-
-.modal-footer {
-  padding: 1rem 1.5rem;
-  border-top: 1px solid var(--color-border, #e2e8f0);
+.side-drawer .side-drawer-footer {
+  padding: 20px 24px;
+  background-color: var(--color-surface-hover);
+  border-top: 1px solid var(--color-border-light);
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  background: var(--color-background, #f8fafc);
+  gap: 12px;
 }
-
-.form-control {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--color-border, #e2e8f0);
-  border-radius: var(--radius-sm, 8px);
-  background: var(--color-surface, #ffffff);
-  color: var(--color-text, #0f172a);
-  font-family: inherit;
-  font-size: 0.95rem;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: var(--color-primary, #0284c7);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-}
-
-@keyframes fadeInModal {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUpModal {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-

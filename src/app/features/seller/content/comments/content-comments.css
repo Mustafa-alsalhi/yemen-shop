@@ -240,3 +240,55 @@
     margin-top: 12px;
   }
 }
+
+/* Edit/View Side Drawer styling (Consistent UI) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  z-index: 1050 !important;
+  backdrop-filter: blur(4px);
+  display: block;
+}
+
+.modal-content.side-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100% !important;
+  max-width: 480px !important;
+  height: 100vh;
+  margin: 0 !important;
+  background-color: var(--color-surface);
+  border-radius: 0 !important;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.2) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  animation: slideInSide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInSide {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.side-drawer .card-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.side-drawer .card-body {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.side-drawer .side-drawer-footer {
+  padding: 20px 24px;
+  background-color: var(--color-surface-hover);
+  border-top: 1px solid var(--color-border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

@@ -28,7 +28,24 @@ export class ProductsList {
     this.editForm = this.fb.group({
       name: ['', Validators.required],
       price: ['', [Validators.required, Validators.min(0)]],
-      stock: ['']
+      discountPrice: ['', [Validators.min(0)]],
+      stock: [''],
+      image: [''],
+      status: ['active'],
+      type: ['product'],
+      description: [''],
+      category: ['']
+    });
+
+    // Reactively update stock validators based on type
+    this.editForm.get('type')?.valueChanges.subscribe(type => {
+      const stockControl = this.editForm.get('stock');
+      if (type === 'product') {
+        stockControl?.setValidators([Validators.required, Validators.min(0)]);
+      } else {
+        stockControl?.clearValidators();
+      }
+      stockControl?.updateValueAndValidity();
     });
   }
 
@@ -46,15 +63,44 @@ export class ProductsList {
     this.editForm.patchValue({
       name: product.name,
       price: product.price,
-      stock: product.stock
+      discountPrice: product.discountPrice || '',
+      stock: product.stock,
+      image: product.image,
+      status: product.status,
+      type: product.type,
+      description: product.description || '',
+      category: product.category || ''
     });
-    // Dynamically adjust validator for stock based on type
-    if (product.type === 'product') {
-      this.editForm.get('stock')?.setValidators([Validators.required, Validators.min(0)]);
-    } else {
-      this.editForm.get('stock')?.clearValidators();
+  }
+
+  openAddModal() {
+    this.editingProduct.set({ id: 0, name: '', type: 'product', price: 0, discountPrice: null, stock: null, status: 'active', image: '', description: '', category: '' });
+    this.editForm.reset({
+      name: '',
+      price: '',
+      discountPrice: '',
+      stock: '',
+      image: '',
+      status: 'active',
+      type: 'product',
+      description: '',
+      category: ''
+    });
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        // Display base64 string as temporary image immediately
+        this.editForm.patchValue({
+          image: e.target.result
+        });
+        this.editForm.get('image')?.updateValueAndValidity();
+      };
+      reader.readAsDataURL(file);
     }
-    this.editForm.get('stock')?.updateValueAndValidity();
   }
 
   closeModal() {
@@ -71,12 +117,23 @@ export class ProductsList {
     this.isSaving.set(true);
     setTimeout(() => {
       const updatedData = this.editForm.value;
-      this.products.update(list => list.map(p => {
-        if (p.id === this.editingProduct()?.id) {
-          return { ...p, ...updatedData };
-        }
-        return p;
-      }));
+      const current = this.editingProduct();
+      
+      if (current?.id === 0) {
+        // Create New Product
+        const newId = this.products().length > 0 ? Math.max(...this.products().map(p => p.id)) + 1 : 1;
+        const newItem = { id: newId, ...updatedData };
+        this.products.update(list => [newItem, ...list]);
+      } else {
+        // Update Existing Product
+        this.products.update(list => list.map(p => {
+          if (p.id === current?.id) {
+            return { ...p, ...updatedData };
+          }
+          return p;
+        }));
+      }
+      
       this.isSaving.set(false);
       this.closeModal();
     }, 600);

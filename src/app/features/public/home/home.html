@@ -14,49 +14,6 @@
         <!-- Banner Slider (Standalone Component) -->
         <app-hero-slider></app-hero-slider>
 
-        <!-- ═══════════════════════════════════════════════════════════════════
-       STATS BAR SECTION
-       ═══════════════════════════════════════════════════════════════════ -->
-        <section class="stats-bar-section">
-            <div class="stats-container">
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">campaign</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>15,000+</h4>
-                        <p>إعلان نشط يومياً</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">storefront</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>850+</h4>
-                        <p>متجر ومعرض معتمد</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">verified_user</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>50,000+</h4>
-                        <p>مستخدم يثق بنا</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon-wrap">
-                        <span class="material-icons-round">bolt</span>
-                    </div>
-                    <div class="stat-info">
-                        <h4>شحن فوري</h4>
-                        <p>لكافة المحافظات</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- ═══════════════════════════════════════════════════════════════════
        NEARBY ADS BUTTON
@@ -82,26 +39,6 @@
        ═══════════════════════════════════════════════════════════════════ -->
     <app-special-offers-viewer></app-special-offers-viewer>
 
-    <!-- ═══════════════════════════════════════════════════════════════════
-       COMMERCIAL SPONSORED BANNER ZONE (MODEL AD)
-       ═══════════════════════════════════════════════════════════════════ -->
-    <section class="commercial-banner-section">
-        <div class="section-container">
-            <div class="commercial-banner-wrap">
-                <span class="banner-badge">مساحة إعلانية ممولة</span>
-                <div class="banner-content">
-                    <div class="banner-logo">
-                        <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=100&fit=crop" alt="Ad Logo" />
-                    </div>
-                    <div class="banner-text">
-                        <h4>يمن موبايل - باقات مزايا فورجي (4G) 🚀</h4>
-                        <p>اشترك الآن في أسرع إنترنت فورجي في اليمن واستمتع بباقات مرنة تناسب جميع احتياجاتك مع تغطية شاملة.</p>
-                    </div>
-                    <a href="https://yemenmobile.com.ye" target="_blank" class="banner-cta-btn">تفعيل الخدمة</a>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════
        POPULAR STORES SECTION
@@ -118,10 +55,6 @@
                         </svg>
                         {{ 'home.popular_stores' | translate }}
                     </h3>
-                    <span class="featured-badge-header"
-                        style="background: rgba(14, 165, 233, 0.1); color: #0EA5E9; border-color: rgba(14, 165, 233, 0.2);">
-                        {{ 'home.trusted_stores' | translate }}
-                    </span>
                 </div>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
@@ -154,7 +87,7 @@
                             </svg>
                             {{ store.followers | number }} {{ 'home.followers' | translate }}
                         </div>
-                        <button class="visit-store-btn">{{ 'home.visit_store' | translate }}</button>
+                        <button class="visit-store-btn" [routerLink]="['/store', store.id]">{{ 'home.visit_store' | translate }}</button>
                     </div>
                 </div>
             </div>
@@ -177,7 +110,6 @@
                         </svg>
                         {{ 'home.featured_ads' | translate }}
                     </h3>
-                    <span class="featured-badge-header">{{ 'home.vip_packages' | translate }}</span>
                 </div>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
@@ -253,7 +185,8 @@
                 </h3>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
-            <div class="horizontal-scroll-track">
+            <div class="horizontal-scroll-track" #trendingTrack (mouseenter)="stopAutoScroll()"
+                (mouseleave)="startAutoScroll()" (touchstart)="stopAutoScroll()" (touchend)="startAutoScroll()">
                 <div *ngFor="let ad of trendingAds" class="ad-card mini-card" [routerLink]="['/ad-details', ad.id]">
                     <div class="card-img-wrap">
                         <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
@@ -317,12 +250,14 @@
                         <path
                             d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
                     </svg>
-                    {{ 'home.recent_ads' | translate }}
+                    {{ 'home.most_viewed_ads' | translate }}
                 </h3>
                 <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
             </div>
-            <div class="horizontal-scroll-track">
-                <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card" [routerLink]="['/ad-details', ad.id]">
+            <div class="horizontal-scroll-track" #mostViewedTrack (mouseenter)="stopAutoScroll()"
+                (mouseleave)="startAutoScroll()" (touchstart)="stopAutoScroll()" (touchend)="startAutoScroll()">
+                <div *ngFor="let ad of recentlyViewedAds" class="ad-card mini-card"
+                    [routerLink]="['/ad-details', ad.id]">
                     <div class="card-img-wrap">
                         <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
                         <span class="city-tag">{{ ad.city }}</span>
@@ -532,6 +467,50 @@
        RECENT ADS GRID (Standalone Component)
        ═══════════════════════════════════════════════════════════════════ -->
     <app-recent-ads-grid></app-recent-ads-grid>
+    <!-- ═══════════════════════════════════════════════════════════════════
+       STATS BAR SECTION
+       ═══════════════════════════════════════════════════════════════════ -->
+    <section class="stats-bar-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">campaign</span>
+                </div>
+                <div class="stat-info">
+                    <h4>15,000+</h4>
+                    <p>إعلان نشط يومياً</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">storefront</span>
+                </div>
+                <div class="stat-info">
+                    <h4>850+</h4>
+                    <p>متجر ومعرض معتمد</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">verified_user</span>
+                </div>
+                <div class="stat-info">
+                    <h4>50,000+</h4>
+                    <p>مستخدم يثق بنا</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon-wrap">
+                    <span class="material-icons-round">bolt</span>
+                </div>
+                <div class="stat-info">
+                    <h4>شحن فوري</h4>
+                    <p>لكافة المحافظات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
 
 
 </div>

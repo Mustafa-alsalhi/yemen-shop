@@ -192,6 +192,15 @@ export class HeaderComponent {
   /* ──────── Profile Settings / Submenus ─────── */
   isAdsMenuOpen = false;
   isAccountMenuOpen = false;
+  isMobileMenuOpen = false;
+
+  toggleMobileMenu() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  closeMobileMenu() {
+    this.isMobileMenuOpen = false;
+  }
 
   toggleProfileSubmenu(menu: 'ads' | 'account', event: Event) {
     event.stopPropagation();
