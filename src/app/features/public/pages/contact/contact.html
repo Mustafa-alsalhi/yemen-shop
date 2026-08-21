@@ -1,1 +1,72 @@
-<p>contact works!</p>
+<div class="contact-page">
+    <div class="page-hero">
+        <h1>تواصل معنا</h1>
+        <p>نحن هنا لمساعدتك. أرسل لنا رسالتك وسنرد عليك في أقرب وقت.</p>
+    </div>
+
+    <div class="contact-container">
+        <!-- Contact Info Side -->
+        <div class="contact-info">
+            <h2>معلومات التواصل</h2>
+            <p>يمكنك التواصل معنا عبر القنوات التالية أو من خلال تعبئة النموذج.</p>
+            
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>العنوان</h4>
+                    <span>الجمهورية اليمنية - صنعاء / عدن</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <h4>رقم الهاتف</h4>
+                    <a href="tel:920000000">920-000-000</a>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>البريد الإلكتروني</h4>
+                    <a href="mailto:support@unified-platform.sa">support@unified-platform.sa</a>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <!-- Contact Form Side -->
+        <div class="contact-form">
+            <h2>أرسل رسالة</h2>
+            <form (submit)="$event.preventDefault()">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="أدخل اسمك الكريم" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>نوع الاستفسار</label>
+                    <select required>
+                        <option value="" disabled selected>اختر نوع الاستفسار...</option>
+                        <option>مشكلة فنية</option>
+                        <option>استفسار عن باقات VIP</option>
+                        <option>اقتراح</option>
+                        <option>أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>نص الرسالة</label>
+                    <textarea rows="5" placeholder="اكتب رسالتتك هنا..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">إرسال الرسالة</button>
+            </form>
+        </div>
+    </div>
+</div>

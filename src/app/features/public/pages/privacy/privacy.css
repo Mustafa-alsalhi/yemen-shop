@@ -1,0 +1,54 @@
+:host {
+    display: block;
+    --accent-blue: #2563eb;
+}
+.document-page {
+    background-color: var(--bg-color, #f8fafc);
+    color: var(--text-primary, #1e293b);
+    padding-bottom: 60px;
+}
+.page-hero {
+    background: #0f172a;
+    background-image: radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.16) 0%, transparent 48%);
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+.page-hero h1 { font-size: 2.2rem; margin: 0; }
+.doc-content {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--card-bg, #ffffff);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+.doc-content h2 { 
+    color: var(--accent-blue, #2563eb); 
+    margin-top: 30px; 
+    margin-bottom: 15px;
+    font-size: 1.5rem; 
+}
+.doc-content h2:first-child { margin-top: 0; }
+.doc-content p { 
+    color: var(--text-secondary, #64748b); 
+    line-height: 1.8; 
+    margin-bottom: 15px; 
+    font-size: 1.05rem;
+}
+.doc-content ul { 
+    color: var(--text-secondary, #64748b); 
+    line-height: 1.8; 
+    padding-right: 20px; 
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+.doc-content li { margin-bottom: 10px; }
+.doc-content a { color: var(--accent-blue); text-decoration: none; }
+.doc-content a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+    .doc-content { padding: 25px; margin: 20px; }
+}
