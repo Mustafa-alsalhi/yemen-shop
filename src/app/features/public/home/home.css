@@ -7,12 +7,6 @@
     display: block;
 }
 
-:host ::ng-deep app-header {
-  position: relative !important;
-  z-index: 1100 !important;
-  display: block !important;
-}
-
 *,
 *::before,
 *::after {
