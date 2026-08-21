@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../../core/services/translation.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { LocationService } from '../../../core/services/location.service';
 import { MockDatabaseService } from '../../../core/services/mock-database.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { Subscription } from 'rxjs';
 
 /* ──────────────────────────────────────────────────────────────────────
@@ -49,9 +50,12 @@ export class Home implements OnInit, OnDestroy {
   public langService = inject(LanguageService);
   public authService = inject(AuthService);
   public mockDb = inject(MockDatabaseService);
+  public themeService = inject(ThemeService);
 
   /* ── Theme & Language ── */
-  isDarkMode = false;
+  get isDarkMode(): boolean {
+    return this.themeService.isDarkMode;
+  }
   isLocating = false;
 
   get currentLang(): string {

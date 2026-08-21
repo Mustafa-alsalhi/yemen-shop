@@ -136,6 +136,13 @@ export class HeaderComponent {
     }
   }
 
+  openDropdown(type: 'notifications' | 'favorites' | 'profile') {
+    this.activeDropdown = type;
+    if (type === 'notifications') {
+      this.notifications.forEach(n => n.isRead = true);
+    }
+  }
+
   closeDropdown() {
     this.activeDropdown = null;
   }

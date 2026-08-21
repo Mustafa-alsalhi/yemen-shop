@@ -139,7 +139,7 @@
         </button>
 
         <!-- Notifications Dropdown -->
-        <div class="h-dropdown-wrapper">
+        <div class="h-dropdown-wrapper" (mouseenter)="openDropdown('notifications')" (mouseleave)="closeDropdown()">
           <button class="action-icon has-badge" title="الإشعارات" (click)="toggleDropdown('notifications')">
             <span class="material-icons-round">notifications</span>
             <span class="badge-dot" *ngIf="unreadNotifications > 0">{{ unreadNotifications }}</span>
@@ -170,7 +170,7 @@
         </div>
 
         <!-- Favorites Dropdown -->
-        <div class="h-dropdown-wrapper">
+        <div class="h-dropdown-wrapper" (mouseenter)="openDropdown('favorites')" (mouseleave)="closeDropdown()">
           <button class="action-icon has-badge" title="المفضلة" (click)="toggleDropdown('favorites')">
             <span class="material-icons-round">favorite_border</span>
             <span class="badge-dot" *ngIf="favorites.length > 0">{{ favorites.length }}</span>
@@ -203,7 +203,7 @@
         </button>
 
         <!-- Profile / Auth Section -->
-        <div class="h-dropdown-wrapper" *ngIf="isAuthenticated">
+        <div class="h-dropdown-wrapper" *ngIf="isAuthenticated" (mouseenter)="openDropdown('profile')" (mouseleave)="closeDropdown()">
           <div class="profile-pill" title="القائمة الشخصية" (click)="toggleDropdown('profile')">
             <img [src]="currentUser?.avatarUrl || 'https://ui-avatars.com/api/?name=' + (currentUser?.name || 'User') + '&background=0F766E&color=fff&size=80'" [alt]="currentUser?.name" class="profile-avatar" />
             <span class="profile-name">{{ currentUser?.name }}</span>

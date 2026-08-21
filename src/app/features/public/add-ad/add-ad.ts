@@ -20,10 +20,6 @@ export class AddAd implements OnInit {
   imageMismatchError: string | null = null;
   suggestedCategoryId: string | null = null;
 
-  // Stepper State
-  currentStep = 1;
-  totalSteps = 3;
-
   // AI Model loading & analysis state
   isModelLoading = false;
   isAnalyzing = false;
@@ -50,9 +46,16 @@ export class AddAd implements OnInit {
       category: ['vehicles', Validators.required],
       title: ['', [Validators.required, Validators.minLength(5)]],
       price: ['', [Validators.required, Validators.min(0)]],
+      condition: ['used', Validators.required],
       city: ['صنعاء', Validators.required],
       description: ['', [Validators.required, Validators.minLength(10)]],
       images: [[], Validators.required],
+      contactMethods: this.fb.group({
+        phone: [true],
+        whatsapp: [true],
+        chat: [true]
+      }),
+      plan: ['free', Validators.required]
     });
 
     // Load TensorFlow model in the background
@@ -265,50 +268,6 @@ export class AddAd implements OnInit {
     this.router.navigate(['/home']);
   }
 
-  // Stepper Logic
-  nextStep(): void {
-    // Validate Step 1
-    if (this.currentStep === 1) {
-      const categoryCtrl = this.adForm.get('category');
-      if (categoryCtrl?.invalid) {
-        categoryCtrl.markAsTouched();
-        return;
-      }
-    }
-    // Validate Step 2
-    else if (this.currentStep === 2) {
-      const fields = ['title', 'price', 'city', 'description'];
-      let isValid = true;
-      fields.forEach(f => {
-        const ctrl = this.adForm.get(f);
-        if (ctrl?.invalid) {
-          ctrl.markAsTouched();
-          isValid = false;
-        }
-      });
-      if (!isValid) return;
-    }
-
-    if (this.currentStep < this.totalSteps) {
-      this.currentStep++;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
-  prevStep(): void {
-    if (this.currentStep > 1) {
-      this.currentStep--;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
-  setStep(step: number): void {
-    if (step < this.currentStep) {
-      this.currentStep = step;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
   onSubmit(): void {
     if (!this.adForm.valid) {
       this.adForm.markAllAsTouched();
@@ -320,7 +279,6 @@ export class AddAd implements OnInit {
     this.previewImages = [];
     this.imageMismatchError = null;
     this.suggestedCategoryId = null;
-    this.currentStep = 1;
     this.router.navigate(['/home']);
   }
 }

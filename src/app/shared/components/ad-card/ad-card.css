@@ -22,7 +22,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background-color: #F8FAFC; /* Off-white fallback */
+  background-color: var(--bg-page, #F8FAFC); /* Dynamic fallback */
   overflow: hidden;
 }
 
