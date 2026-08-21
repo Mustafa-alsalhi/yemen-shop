@@ -83,6 +83,11 @@ export const routes: Routes = [
   },
   // Public/Consumer Routes
   { path: 'home', loadComponent: () => import('./features/public/home/home').then(c => c.Home) },
+  { path: 'about', loadComponent: () => import('./features/public/pages/about/about').then(c => c.About) },
+  { path: 'privacy', loadComponent: () => import('./features/public/pages/privacy/privacy').then(c => c.Privacy) },
+  { path: 'terms', loadComponent: () => import('./features/public/pages/terms/terms').then(c => c.Terms) },
+  { path: 'vip-packages', loadComponent: () => import('./features/public/pages/vip-packages/vip-packages').then(c => c.VipPackages) },
+  { path: 'contact', loadComponent: () => import('./features/public/pages/contact/contact').then(c => c.Contact) },
   { path: 'add-ad', loadComponent: () => import('./features/public/add-ad/add-ad').then(c => c.AddAd), canActivate: [authGuard] },
   { path: 'ad-details/:id', loadComponent: () => import('./features/public/ad-details/ad-details').then(c => c.AdDetails) },
   { path: 'category/:id', loadComponent: () => import('./features/public/category-details/category-details').then(c => c.CategoryDetails) },
