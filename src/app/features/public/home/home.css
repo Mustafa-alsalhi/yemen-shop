@@ -145,20 +145,19 @@
    STATS BAR SECTION
    ══════════════════════════════════════════════════════════════════════ */
 .stats-bar-section {
-    max-width: 1320px;
-    margin: 1.5rem auto 2.5rem auto;
-    padding: 0 1.5rem;
+    max-width: var(--container-max, 1320px);
+    margin: 1.5rem auto;
+    padding: 1.5rem !important;
+    background: var(--color-surface, var(--brand-card-white, #ffffff));
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--color-border-light, #e2e8f0);
 }
 
 .stats-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.5rem;
-    background: var(--bg-card, #ffffff);
-    border: 1px solid var(--border-light, #e2e8f0);
-    border-radius: 20px;
-    padding: 2rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
 }
 
 .stat-item {
@@ -426,22 +425,29 @@
 .featured-section,
 .horizontal-ads-section {
     max-width: var(--container-max);
-    margin: 1rem auto;
-    padding: 1.25rem 1.5rem !important;
-    background: transparent;
+    margin: 1.5rem auto;
+    padding: 1.5rem !important;
+    background: var(--color-surface, var(--brand-card-white, #ffffff));
     border-radius: 0;
-    box-shadow: none;
-    border: none;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--color-border-light, #e2e8f0);
+}
+
+.dark-mode .featured-section,
+.dark-mode .horizontal-ads-section,
+:host-context(.dark-mode) .featured-section,
+:host-context(.dark-mode) .horizontal-ads-section {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 @media (max-width: 991.98px) {
 
     .featured-section,
     .horizontal-ads-section {
-        margin-left: 0;
-        margin-right: 0;
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
         border-radius: 0;
-        padding: 1rem 1rem !important;
+        padding: 1rem !important;
     }
 }
 
@@ -449,8 +455,12 @@
 
     .featured-section,
     .horizontal-ads-section {
-        padding: 0.8rem 0.6rem !important;
-        margin: 0.5rem auto;
+        margin-left: 0;
+        margin-right: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 1rem 0.6rem !important;
     }
 }
 
