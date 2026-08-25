@@ -2,10 +2,12 @@
     <div class="banner-container">
         <div class="banner-header">
             <h3 class="banner-title">{{ 'home.explore_categories' | translate }}</h3>
-            <a routerLink="/category/all" class="view-all-btn">{{ 'home.view_all' | translate }}</a>
+            <button (click)="toggleExpand()" class="view-all-btn" style="background:none; border:none; cursor:pointer;">
+                {{ isExpanded ? 'عرض أقل' : 'عرض المزيد' }}
+            </button>
         </div>
         <ul class="category-list">
-            <li *ngFor="let cat of categories" class="category-item">
+            <li *ngFor="let cat of visibleCategories" class="category-item">
                 <a [routerLink]="['/category', cat.id]" class="category-card">
                     <div class="category-icon-wrapper">
                         <!-- We use [innerHTML] to bind SVG paths into a wrapper SVG -->

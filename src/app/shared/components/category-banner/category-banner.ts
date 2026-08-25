@@ -55,13 +55,48 @@ export class CategoryBannerComponent {
       id: 'jobs',
       name: 'وظائف وتوظيف',
       iconSvg: '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
+    },
+    {
+      id: 'appliances',
+      name: 'أجهزة منزلية',
+      iconSvg: '<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M8 22h8"/><path d="M12 18v4"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>'
+    },
+    {
+      id: 'health',
+      name: 'صحة وجمال',
+      iconSvg: '<path d="M20.4 18.9c.2-.5-.1-1.1-.6-1.3l-1.9-.7c-.5-.2-1.1.1-1.3.6L11.1 22H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v14.1l-2.6 1.1z"/><path d="M10 9h4"/><path d="M12 7v4"/>'
+    },
+    {
+      id: 'pets',
+      name: 'حيوانات أليفة',
+      iconSvg: '<path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 2.539-4 4 .146 1.983 1.871 3 3.5 3 1.907 0 4-1.22 4-4.828z"/><path d="M14 5.172C14 3.782 15.577 2.679 17.5 3c2.823.47 4.113 2.539 4 4-.146 1.983-1.871 3-3.5 3-1.907 0-4-1.22-4-4.828z"/><path d="M17.07 10C16 10 14 11 12 11s-4-1-5.07-1c-1.872.03-3.082 1.96-3.832 3.66C2 15.682 2.768 18 5 18c1.55 0 2 2 4 2h2c2 0 2.45-2 4-2 2.232 0 3-.318 1.902-4.34C16.152 11.96 14.942 10.03 17.07 10z"/>'
+    },
+    {
+      id: 'books',
+      name: 'كتب وهوايات',
+      iconSvg: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
+    },
+    {
+      id: 'sports',
+      name: 'رياضة ولياقة',
+      iconSvg: '<path d="m11 10 3-3 2 2M15 14h.01M5 16l4-4M3 6l4-4 2 2M19 18l4-4-2-2"/><path d="m20.2 13.8 2.1 2.1c.8.8.8 2 0 2.8l-1.3 1.3c-.8.8-2 .8-2.8 0l-2.1-2.1c-.8-.8-.8-2 0-2.8l1.3-1.3c.8-.8 2-.8 2.8 0Z"/><path d="m10.2 3.8 2.1 2.1c.8.8.8 2 0 2.8l-1.3 1.3c-.8.8-2 .8-2.8 0l-2.1-2.1c-.8-.8-.8-2 0-2.8l1.3-1.3c.8-.8 2-.8 2.8 0Z"/>'
     }
   ];
+
+  isExpanded: boolean = false;
 
   constructor(private sanitizer: DomSanitizer) {
     this.categories = this.categories.map(cat => ({
       ...cat,
       iconSvg: this.sanitizer.bypassSecurityTrustHtml(cat.iconSvg as string)
     }));
+  }
+
+  get visibleCategories() {
+    return this.isExpanded ? this.categories : this.categories.slice(0, 7);
+  }
+
+  toggleExpand() {
+    this.isExpanded = !this.isExpanded;
   }
 }
