@@ -990,7 +990,8 @@
 }
 
 .horizontal-scroll-track .mini-card {
-    flex: 0 0 calc((100% - (4 * 1.5rem)) / 5); /* 5 items per row on desktop */
+    flex: 0 0 calc((100% - (4 * 1.5rem)) / 5);
+    /* 5 items per row on desktop */
     scroll-snap-align: start;
     min-width: auto;
     max-width: none;
@@ -998,13 +999,15 @@
 
 @media (max-width: 1100px) {
     .horizontal-scroll-track .mini-card {
-        flex: 0 0 calc((100% - (3 * 1.5rem)) / 4); /* 4 items for tablets */
+        flex: 0 0 calc((100% - (3 * 1.5rem)) / 4);
+        /* 4 items for tablets */
     }
 }
 
 @media (max-width: 768px) {
     .horizontal-scroll-track .mini-card {
-        flex: 0 0 calc((100% - 1.5rem) / 2); /* 2 items for small and large mobiles */
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+        /* 2 items for small and large mobiles */
     }
 }
 
@@ -1034,12 +1037,14 @@
 }
 
 .store-card {
-    flex: 0 0 calc((100% - (4 * 1.5rem)) / 5); /* 5 items per row on desktop */
+    flex: 0 0 calc((100% - (4 * 1.5rem)) / 5);
+    /* 5 items per row on desktop */
     scroll-snap-align: start;
     min-width: auto;
     max-width: none;
     background: var(--brand-card-white);
-    border-radius: 0; /* Align perfectly with other square cards */
+    border-radius: 0;
+    /* Align perfectly with other square cards */
     border: 1px solid var(--border-light);
     overflow: hidden;
     position: relative;
@@ -1051,13 +1056,15 @@
 
 @media (max-width: 1100px) {
     .store-card {
-        flex: 0 0 calc((100% - (3 * 1.5rem)) / 4); /* 4 items for tablets */
+        flex: 0 0 calc((100% - (3 * 1.5rem)) / 4);
+        /* 4 items for tablets */
     }
 }
 
 @media (max-width: 768px) {
     .store-card {
-        flex: 0 0 calc((100% - 1.5rem) / 2); /* 2 items for mobiles */
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+        /* 2 items for mobiles */
     }
 }
 
