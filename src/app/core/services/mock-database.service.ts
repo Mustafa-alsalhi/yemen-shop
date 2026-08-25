@@ -1,5 +1,5 @@
 import { Injectable, signal, computed } from '@angular/core';
-const KEY = 'yemen_shop_ads_db_v15';
+const KEY = 'yemen_shop_ads_db_v16';
 @Injectable({ providedIn: 'root' })
 export class MockDatabaseService {
   private adsSignal = signal<any[]>([]);
@@ -29,13 +29,24 @@ export class MockDatabaseService {
         'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80'
       ];
 
+      const mockTitles: any = {
+        'vehicles': ['تويوتا كامري موديل حديث', 'هيونداي النترا نظيفة جداً', 'سيارة فورد عائلية استخدام حشمة', 'لكزس فل كامل ممشى قليل', 'دباب رياضي بحالة الوكالة'],
+        'real-estate': ['شقة فاخرة تشطيب سوبر لوكس', 'فيلا مساحة 400م بموقع مميز', 'أرض تجارية للبيع', 'محل للإيجار في شارع حيوي', 'شقة عوائل قريبة من الخدمات'],
+        'mobiles': ['آيفون 14 برو ماكس شبه جديد', 'سامسونج S23 الترا للبيع', 'هاتف شاومي استخدام يومين', 'ساعة ذكية رياضية', 'آيباد برو مع القلم'],
+        'electronics': ['لابتوب ديل XPS للألعاب', 'تلفزيون 65 بوصة 4K', 'بلايستيشن 5 مع شريطين', 'غسالة اتوماتيك ممتازة', 'مكيف اسبليت بارد جداً'],
+        'jobs': ['مطلوب محاسب خبرة 3 سنوات', 'مهندس برمجيات يبحث عن عمل', 'مطلوب مسوق إلكتروني', 'شيف شرقي وغربي', 'معدات ورشة ثقيلة للبيع']
+      };
+
       subcategoriesData.forEach(item => {
         item.subs.forEach(sub => {
           for (let i = 1; i <= 3; i++) {
+            const titlesForCat = mockTitles[item.cat] || ['منتج مميز للبيع'];
+            const randomTitle = titlesForCat[(idCounter + i) % titlesForCat.length];
+
             generatedAds.push({
               id: idCounter++,
-              title: `إعلان رقم ${i} في قسم ${sub.name}`,
-              description: `وصف تفصيلي للإعلان رقم ${i} ضمن تصنيف ${sub.name} في قسم ${item.cat}. حالة ممتازة وجودة عالية وضمان معتمد.`,
+              title: randomTitle + ' - (' + sub.name + ')',
+              description: `هذا الإعلان لمنتج (${randomTitle}) ضمن قسم ${sub.name}. استخدام نظيف وبحالة ممتازة، ومستعد للفحص الكامل قبل إتمام البيع. تواصل معي ولا نختلف على السعر إن شاء الله.`,
               price: i * 25000 + 10000,
               negotiable: true,
               city: cities[(idCounter + i) % cities.length],

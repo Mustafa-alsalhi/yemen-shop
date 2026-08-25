@@ -6,6 +6,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HeaderComponent } from '../../../shared/components/header/header';
 import { FooterComponent } from '../../../shared/components/footer/footer';
 import { ReportAdModalComponent } from '../../../shared/components/report-ad-modal/report-ad-modal';
+import { MockDatabaseService } from '../../../core/services/mock-database.service';
 
 @Component({
   selector: 'app-ad-details',
@@ -294,26 +295,97 @@ export class AdDetails implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private mockDb: MockDatabaseService
   ) {}
 
   ngOnInit(): void {
-    // Listen to Route Params to dynamically fetch ad data
+    // Listen to Route Params to dynamically fetch real ad data
     this.route.paramMap.subscribe(params => {
       const adId = params.get('id');
-      if (adId && this.mockAdsDB[adId]) {
+      const numericId = Number(adId);
+
+      // FIRST: ALWAYS find the ACTUAL clicked ad from the global backend simulator
+      // This guarantees the title and details perfectly match what the user clicked.
+      const actualAd = this.mockDb.ads().find((a: any) => a.id === numericId);
+      
+      if (actualAd) {
+        this.ad = {
+          id: actualAd.id,
+          title: actualAd.title,
+          price: actualAd.price,
+          currency: 'ر.ي',
+          negotiable: actualAd.negotiable,
+          city: actualAd.city,
+          category: actualAd.category,
+          datePosted: actualAd.timeAgo,
+          views: actualAd.viewsCount || 50,
+          likes: 12,
+          rating: 4.5,
+          ratingCount: 5,
+          images: actualAd.images && actualAd.images.length > 0 ? actualAd.images : [actualAd.image],
+          description: actualAd.description,
+          // Generate attributes based on category for a rich layout
+          attributes: this.generateRichAttributes(actualAd),
+          features: ['بائع موثوق', 'منتج مفحوص'],
+          location: actualAd.city
+        };
+        this.seller = actualAd.seller || {
+          type: actualAd.publisherType || 'individual', 
+          name: actualAd.publisherName || 'مستخدم مجهول',
+          avatar: actualAd.image, 
+          joinDate: 'عضو جديد', 
+          phone: '00000',
+          isVerified: true, 
+          rating: 4.8, 
+          reviewsCount: 12, 
+          isFollowing: false, 
+          followersCount: 10
+        };
+      } 
+      // SECOND: Fallback ONLY if the ad was not found in the global DB
+      else if (adId && this.mockAdsDB[adId]) {
         this.ad = this.mockAdsDB[adId].ad;
         this.seller = this.mockAdsDB[adId].seller;
       } else {
-        // Fallback to default (Id 1) if not found
+        // Ultimate fallback
         this.ad = this.mockAdsDB['1'].ad;
         this.seller = this.mockAdsDB['1'].seller;
       }
+      
       this.activeImageIndex = 0;
       this.showPhoneNumber = false;
       this.generateRelatedAds();
       window.scrollTo(0, 0);
     });
+  }
+
+  private generateRichAttributes(ad: any): any[] {
+    const cat = ad.category || '';
+    if (cat === 'vehicles') {
+      return [
+        { id: 1, icon: '📅', label: 'سنة الصنع', value: 'حديث' },
+        { id: 2, icon: '🛣️', label: 'الكيلومترات', value: 'غير محدد' },
+        { id: 3, icon: '⚙️', label: 'ناقل الحركة', value: 'أوتوماتيك' },
+        { id: 4, icon: '⛽', label: 'الوقود', value: 'بترول' }
+      ];
+    } else if (cat === 'real-estate') {
+      return [
+        { id: 1, icon: '📏', label: 'المساحة', value: 'واسعة' },
+        { id: 2, icon: '🛏️', label: 'الغرف', value: 'متعددة' },
+        { id: 3, icon: '📍', label: 'الموقع', value: ad.city }
+      ];
+    } else if (cat === 'mobiles' || cat === 'electronics') {
+      return [
+        { id: 1, icon: '📱', label: 'الحالة', value: 'نظيف' },
+        { id: 2, icon: '🔋', label: 'البطارية', value: 'ممتازة' },
+        { id: 3, icon: '🛡️', label: 'الضمان', value: 'متوفر' }
+      ];
+    }
+    return [
+      { id: 1, icon: '🏷️', label: 'القسم', value: ad.category || 'عام' },
+      { id: 2, icon: '📍', label: 'الموقع', value: ad.city || 'غير محدد' }
+    ];
   }
 
   /** Gets a safe Google Maps embed URL based on the ad's location string */
@@ -325,26 +397,25 @@ export class AdDetails implements OnInit {
 
   /** Dynamically pick related & suggested ads from the mock DB */
   private generateRelatedAds(): void {
-    const allEntries = Object.keys(this.mockAdsDB);
-    const currentId = String(this.ad.id);
+    const allAds = this.mockDb.ads();
+    const currentId = this.ad.id;
     const currentCategory = this.ad.category;
 
     // Related = same category, exclude current
-    this.relatedAds = allEntries
-      .filter(key => key !== currentId && this.mockAdsDB[key].ad.category === currentCategory)
-      .map(key => {
-        const a = this.mockAdsDB[key].ad;
-        return { id: a.id, title: a.title, price: a.price, image: a.images[0], city: a.city, timeAgo: a.datePosted };
-      });
+    this.relatedAds = allAds
+      .filter(a => a.id !== currentId && a.category === currentCategory)
+      .slice(0, 4)
+      .map(a => ({
+        id: a.id, title: a.title, price: a.price, image: a.images && a.images.length ? a.images[0] : a.image, city: a.city, timeAgo: a.timeAgo || a.datePosted
+      }));
 
     // Suggested = different category, exclude current
-    this.suggestedAds = allEntries
-      .filter(key => key !== currentId && this.mockAdsDB[key].ad.category !== currentCategory)
+    this.suggestedAds = allAds
+      .filter(a => a.id !== currentId && a.category !== currentCategory)
       .slice(0, 4)
-      .map(key => {
-        const a = this.mockAdsDB[key].ad;
-        return { id: a.id, title: a.title, price: a.price, image: a.images[0], city: a.city, timeAgo: a.datePosted };
-      });
+      .map(a => ({
+         id: a.id, title: a.title, price: a.price, image: a.images && a.images.length ? a.images[0] : a.image, city: a.city, timeAgo: a.timeAgo || a.datePosted
+      }));
   }
 
 
