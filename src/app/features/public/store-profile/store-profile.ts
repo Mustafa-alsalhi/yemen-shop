@@ -18,7 +18,7 @@ interface StoreProduct {
 @Component({
   selector: 'app-store-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, HeaderComponent, FooterComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, HeaderComponent, FooterComponent],
   templateUrl: './store-profile.html',
   styleUrl: './store-profile.css'
 })

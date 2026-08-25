@@ -13,7 +13,7 @@ interface FaqItem {
 @Component({
   selector: 'app-help',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './help.html',
   styleUrl: './help.css',
 })
