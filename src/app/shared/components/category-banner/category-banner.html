@@ -8,7 +8,7 @@
         </div>
         <ul class="category-list">
             <li *ngFor="let cat of visibleCategories" class="category-item">
-                <a [routerLink]="['/category', cat.id]" class="category-card">
+                <a [routerLink]="['/category', cat.routeId]" class="category-card">
                     <div class="category-icon-wrapper">
                         <!-- We use [innerHTML] to bind SVG paths into a wrapper SVG -->
                         <svg class="category-icon stroke-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
