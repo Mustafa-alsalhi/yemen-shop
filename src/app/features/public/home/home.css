@@ -957,10 +957,7 @@
 /* ═══════════════════════════════════════════════════════════════════
    HORIZONTAL SCROLLABLE ADS SECTION (Trending & Recently Viewed)
    ═══════════════════════════════════════════════════════════════════ */
-.horizontal-ads-section {
-    padding: 2rem 0;
-    background-color: var(--bg-page);
-}
+
 
 .horizontal-scroll-track {
     display: flex;
