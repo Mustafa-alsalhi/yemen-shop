@@ -479,6 +479,13 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1.5rem;
+    gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .section-header {
+        margin-bottom: 1rem;
+    }
 }
 
 .section-title {
@@ -495,6 +502,18 @@
     /* Gradient text effect! */
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 0.95rem; /* Ensure long titles on small phones don't overwhelm */
+    }
 }
 
 .section-title::before {
@@ -559,6 +578,15 @@
     border-radius: var(--radius-full);
     background: rgba(15, 66, 126, 0.08);
     transition: all 0.25s ease;
+    flex-shrink: 0; /* Prevents button from being squished by long title */
+    white-space: nowrap; /* Prevents text from breaking */
+}
+
+@media (max-width: 480px) {
+    .view-all-btn {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.6rem;
+    }
 }
 
 .view-all-btn:hover {
