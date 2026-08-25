@@ -7,6 +7,8 @@ import { TranslatePipe } from '../../../core/services/translation.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { LocationService } from '../../../core/services/location.service';
 import { MockDatabaseService } from '../../../core/services/mock-database.service';
+import { ThemeService } from '../../../core/services/theme.service';
+import { ToastService } from '../../../core/services/toast.service';
 import { Subscription } from 'rxjs';
 
 /* ──────────────────────────────────────────────────────────────────────
@@ -21,7 +23,6 @@ import { Store } from '../../../core/models/store.model';
    Component
    ────────────────────────────────────────────────────────────────────── */
 import { HeaderComponent } from '../../../shared/components/header/header';
-import { FooterComponent } from '../../../shared/components/footer/footer';
 import { CategoryBannerComponent } from '../../../shared/components/category-banner/category-banner';
 import { HeroSliderComponent } from '../../../shared/components/hero-slider/hero-slider';
 import { RecentAdsGridComponent } from '../../../shared/components/recent-ads-grid/recent-ads-grid';
@@ -35,7 +36,6 @@ import { SpecialOffersViewerComponent } from '../../../shared/components/special
     FormsModule,
     RouterModule,
     HeaderComponent,
-    FooterComponent,
     CategoryBannerComponent,
     HeroSliderComponent,
     RecentAdsGridComponent,
@@ -49,6 +49,8 @@ export class Home implements OnInit, OnDestroy, AfterViewInit {
   public langService = inject(LanguageService);
   public authService = inject(AuthService);
   public mockDb = inject(MockDatabaseService);
+  public themeService = inject(ThemeService);
+  public toastService = inject(ToastService);
 
   @ViewChild('trendingTrack') trendingTrack!: ElementRef;
   @ViewChild('mostViewedTrack') mostViewedTrack!: ElementRef;
@@ -56,7 +58,9 @@ export class Home implements OnInit, OnDestroy, AfterViewInit {
   private scrollStep = 1;
 
   /* ── Theme & Language ── */
-  isDarkMode = false;
+  get isDarkMode(): boolean {
+    return this.themeService.isDarkMode;
+  }
   isLocating = false;
 
   get currentLang(): string {
@@ -231,11 +235,11 @@ export class Home implements OnInit, OnDestroy, AfterViewInit {
         },
         (error) => {
           this.isLocating = false;
-          alert('تعذر تحديد موقعك. يرجى التأكد من تشغيل خدمة الموقع (GPS/Location) في جهازك.');
+          this.toastService.error('تعذر تحديد موقعك. يرجى التأكد من تشغيل خدمة الموقع (GPS/Location) في جهازك.');
         }
       );
     } else {
-      alert('المتصفح الخاص بك لا يدعم تحديد الموقع');
+      this.toastService.warning('المتصفح الخاص بك لا يدعم تحديد الموقع');
     }
   }
 

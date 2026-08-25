@@ -1,4 +1,4 @@
-<div class="home-page" [class.dark-theme]="isDarkMode" [dir]="langService.isRtl() ? 'rtl' : 'ltr'">
+<div class="home-page" [class.dark-theme]="isDarkMode" [dir]="langService.currentLang === 'ar' ? 'rtl' : 'ltr'">
 
     <!-- ═══════════════════════════════════════════════════════════════════
        HEADER COMPONENT
@@ -87,7 +87,7 @@
                             </svg>
                             {{ store.followers | number }} {{ 'home.followers' | translate }}
                         </div>
-                        <button class="visit-store-btn">{{ 'home.visit_store' | translate }}</button>
+                        <button class="visit-store-btn" [routerLink]="['/store', store.id]">{{ 'home.visit_store' | translate }}</button>
                     </div>
                 </div>
             </div>
@@ -513,17 +513,13 @@
 
 
 
-    <!-- ═══════════════════════════════════════════════════════════════════
-       FOOTER COMPONENT
-       ═══════════════════════════════════════════════════════════════════ -->
-    <app-footer></app-footer>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════════
    FLOATING ADD AD BUTTON (INLINE STYLED FOR GUARANTEED FIX)
    ═══════════════════════════════════════════════════════════════════ -->
 <button class="fab-add" (click)="navigateToAddAd()" [title]="'home.add_ad_fab' | translate"
-    [style.direction]="langService.isRtl() ? 'rtl' : 'ltr'"
+    [style.direction]="langService.currentLang === 'ar' ? 'rtl' : 'ltr'"
     style="position: fixed !important; bottom: 30px !important; right: 30px !important; left: auto !important; width: auto !important; min-width: 150px; z-index: 2147483647 !important; display: flex !important; align-items: center !important; gap: 8px !important; background: linear-gradient(135deg, #1E3A8A, #3B82F6) !important; color: white !important; padding: 12px 24px !important; border-radius: 99px !important; box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important; border: none !important; cursor: pointer !important;">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
         <path

@@ -53,7 +53,7 @@
 
       <div class="comments-list p-0">
         @for (comment of filteredComments; track comment.id) {
-          <div class="comment-item" [class.unread]="comment.status === 'new'">
+          <div class="comment-item" [class.unread]="comment.status === 'new'" [class.replied]="comment.status === 'replied'">
             <div class="comment-avatar">
               {{ comment.author.charAt(0) }}
             </div>
@@ -61,29 +61,31 @@
             <div class="comment-content">
               <div class="comment-header">
                 <div>
-                  <h4 class="comment-author">{{ comment.author }}</h4>
+                  <h4 class="comment-author">{{ comment.author }} <span *ngIf="comment.status === 'replied'" class="badge bg-success-light color-success mx-2" style="font-size: 0.7rem;">تم الرد ✔</span></h4>
                   <span class="comment-email">{{ comment.email }}</span>
                 </div>
                 <span class="comment-date">{{ comment.date }}</span>
               </div>
               
-              <div class="comment-body">
+              <div class="comment-body border-top mt-2 pt-2">
                 <p>{{ comment.content }}</p>
                 <div class="comment-meta mt-2">
-                  <span class="badge bg-secondary-light color-secondary">
-                    <span class="material-icons-round text-sm">tag</span>
-                    {{ comment.target }}
+                  <span class="badge bg-secondary-light color-secondary" style="border-radius: 4px; padding: 4px 8px; font-weight: normal; background-color: rgba(0,0,0,0.05); color: #666;">
+                    <span class="material-icons-round text-sm" style="font-size: 14px; vertical-align: middle;">tag</span>
+                    الوِجهة: {{ comment.target }}
                   </span>
                 </div>
               </div>
             </div>
 
             <div class="comment-actions">
-              <button class="btn-icon text-primary" aria-label="رد"><span class="material-icons-round">reply</span></button>
+              <button class="btn-icon text-primary" aria-label="رد" title="الرد على التعليق" (click)="openReplyDrawer(comment)"><span class="material-icons-round">reply</span></button>
+              
               @if (comment.status === 'new') {
-                <button class="btn-icon text-success" aria-label="تحديد كمقروء"><span class="material-icons-round">mark_email_read</span></button>
+                <button class="btn-icon text-success" aria-label="تحديد كمقروء" title="تأشير كمقروء" (click)="markAsRead(comment.id)"><span class="material-icons-round">mark_email_read</span></button>
               }
-              <button class="btn-icon text-danger" aria-label="حذف"><span class="material-icons-round">delete</span></button>
+              
+              <button class="btn-icon text-danger" aria-label="حذف" title="حذف التعليق" (click)="deleteComment(comment.id)"><span class="material-icons-round">delete</span></button>
             </div>
           </div>
         }
@@ -97,6 +99,42 @@
         }
       </div>
     </div>
-
   </div>
 </div>
+
+
+<!-- Reply Side Drawer -->
+@if (replyingComment) {
+  <div class="modal-backdrop" (click)="closeReplyDrawer()">
+    <div class="modal-content side-drawer card" (click)="$event.stopPropagation()">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="card-title m-0">الرد على: {{ replyingComment.author }}</h2>
+        <button class="btn-icon text-muted" (click)="closeReplyDrawer()"><span class="material-icons-round">close</span></button>
+      </div>
+      <div class="card-body">
+        
+        <!-- Original Comment Visual Box -->
+        <div class="p-3 mb-4 rounded" style="background-color: var(--color-surface-hover); border-right: 4px solid var(--color-primary); border-radius: var(--radius-md);">
+          <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px;">
+             <strong>{{ replyingComment.author }}</strong> قال حول ({{ replyingComment.target }}):
+          </div>
+          <p class="m-0" style="color: var(--color-text); font-size: 0.95rem; line-height: 1.6;">
+            "{{ replyingComment.content }}"
+          </p>
+        </div>
+
+        <div class="form-group mb-4 custom-input-group">
+          <label class="form-label" style="font-weight: 600; color: var(--color-text-muted); margin-bottom: 8px; display: block;">كتابة الرد الرسمي <span class="text-danger">*</span></label>
+          <textarea [(ngModel)]="replyText" class="form-control" rows="8" placeholder="اكتب ردك هنا... سيتم إرساله كإشعار للعميل بشكل تلقائي." style="resize: vertical;"></textarea>
+        </div>
+
+      </div>
+      <div class="side-drawer-footer">
+        <button type="button" class="btn btn-text" (click)="closeReplyDrawer()">إلغاء</button>
+        <button type="button" class="btn btn-primary" [disabled]="!replyText" (click)="sendReply()">
+           <span class="material-icons-round text-sm pb-1">send</span> إرسال الرد
+        </button>
+      </div>
+    </div>
+  </div>
+}

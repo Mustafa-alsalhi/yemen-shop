@@ -5,11 +5,7 @@
       <p class="page-subtitle">إدارة الكتالوج الخاص بالمنشأة وتعديل معروضات الموقع</p>
     </div>
     <div class="header-actions">
-      <button class="btn btn-outline-primary" aria-label="أنواع الفئات">
-        <span class="material-icons-round">category</span>
-        التصنيفات
-      </button>
-      <button class="btn btn-primary" aria-label="إضافة عنصر جديد">
+      <button class="btn btn-primary" aria-label="إضافة عنصر جديد" (click)="openAddModal()">
         <span class="material-icons-round">add</span>
         إضافة جديد
       </button>
@@ -40,8 +36,8 @@
               <th>النوع</th>
               <th>السعر الافتراضي</th>
               <th>المخزون المتوفر</th>
-              <th>الحالة (الموقع)</th>
-              <th class="text-left">تعديل</th>
+              <th>حالة العرض</th>
+              <th class="text-left">إجراءات</th>
             </tr>
           </thead>
           <tbody>
@@ -58,10 +54,10 @@
                     <span class="type-badge bg-primary-light color-primary"><span class="material-icons-round text-sm">design_services</span> خدمة</span>
                   }
                 </td>
-                <td>{{ item.price }} ر.س</td>
+                <td style="font-weight: 600;">{{ item.price }} <small>ر.س</small></td>
                 <td>
                   @if (item.type === 'product') {
-                    <span [class.text-danger]="item.stock != null && item.stock < 10">{{ item.stock }} قطعة</span>
+                    <span [class.text-danger]="item.stock != null && item.stock < 10" style="font-weight: 600;">{{ item.stock }} قطعة</span>
                   } @else {
                     <span class="text-muted">غير محدود</span>
                   }
@@ -73,8 +69,8 @@
                   </label>
                 </td>
                 <td class="text-left actions-cell">
-                  <button class="btn-icon text-primary" (click)="openEditModal(item)"><span class="material-icons-round">edit</span></button>
-                  <button class="btn-icon text-danger"><span class="material-icons-round">delete</span></button>
+                  <button class="btn-icon text-primary" (click)="openEditModal(item)" title="تعديل"><span class="material-icons-round">edit</span></button>
+                  <button class="btn-icon text-danger" title="حذف"><span class="material-icons-round">delete</span></button>
                 </td>
               </tr>
             }
@@ -85,18 +81,19 @@
   </div>
 </div>
 
-<!-- Edit Product Modal -->
+<!-- Edit Product Side Drawer -->
 @if (editingProduct()) {
-  <div class="modal-backdrop d-flex justify-content-center align-items-center" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 1000; padding: var(--spacing-lg);">
-    <div class="modal-content card" style="width: 100%; max-width: 500px; animation: modalIn 0.3s ease-out;">
+  <div class="modal-backdrop" (click)="closeModal()">
+    <!-- Stop propagation so clicking inside the drawer doesn't close it -->
+    <div class="modal-content side-drawer card" (click)="$event.stopPropagation()">
       
-      <div class="card-header border-bottom d-flex justify-content-between align-items-center" style="padding: var(--spacing-md) var(--spacing-lg);">
-        <h2 class="card-title m-0">تعديل: {{ editingProduct()?.name }}</h2>
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="card-title m-0">{{ editingProduct()?.id ? ('تعديل: ' + editingProduct()?.name) : 'إضافة عنصر جديد' }}</h2>
         <button class="btn-icon text-muted" (click)="closeModal()"><span class="material-icons-round">close</span></button>
       </div>
 
-      <div class="card-body" style="padding: var(--spacing-lg);">
-        <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+      <div class="card-body">
+        <form [formGroup]="editForm" (ngSubmit)="saveEdit()" id="editProductForm">
           
           <div class="form-group mb-4 custom-input-group">
             <label class="form-label">الاسم <span class="text-danger">*</span></label>
@@ -107,15 +104,77 @@
           </div>
           
           <div class="form-group mb-4 custom-input-group">
-            <label class="form-label">السعر (ر.س) <span class="text-danger">*</span></label>
+            <label class="form-label">التصنيف (القسم الخاص به)</label>
             <div class="input-with-icon">
-              <span class="material-icons-round prefix-icon text-primary">sell</span>
-              <input type="number" formControlName="price" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('price')?.invalid && editForm.get('price')?.touched">
+              <span class="material-icons-round prefix-icon">category</span>
+              <input type="text" formControlName="category" class="form-control" placeholder="طعام، إلكترونيات، صيانة..">
+            </div>
+          </div>
+
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">الوصف التفصيلي للمنتج</label>
+            <div class="input-with-icon">
+              <textarea formControlName="description" class="form-control" rows="3" placeholder="اشرح تفاصيل ومميزات هذا العنصر للعملاء بشكل جذّاب..." style="resize: vertical; padding-right: 16px !important;"></textarea>
             </div>
           </div>
           
-          @if (editingProduct()?.type === 'product') {
-            <div class="form-group custom-input-group mb-2">
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group mb-4 custom-input-group">
+                <label class="form-label">السعر (ر.س) <span class="text-danger">*</span></label>
+                <div class="input-with-icon">
+                  <span class="material-icons-round prefix-icon text-primary">sell</span>
+                  <input type="number" formControlName="price" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('price')?.invalid && editForm.get('price')?.touched">
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-6">
+              <div class="form-group mb-4 custom-input-group">
+                <label class="form-label">سعر التخفيض (اختياري)</label>
+                <div class="input-with-icon">
+                  <span class="material-icons-round prefix-icon text-danger">local_offer</span>
+                  <input type="number" formControlName="discountPrice" class="form-control ltr-input" dir="ltr" [class.is-invalid]="editForm.get('discountPrice')?.invalid && editForm.get('discountPrice')?.touched">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group mb-4 custom-input-group">
+            <label class="form-label">صورة المنتج / الأيقونة (اختياري)</label>
+            <div class="image-upload-container mt-2">
+              <div class="preview-box" (click)="fileInput.click()" title="تغيير الصورة">
+                @if (editForm.get('image')?.value) {
+                  <img [src]="editForm.get('image')?.value" class="uploaded-img-preview">
+                } @else {
+                  <div class="empty-upload-box">
+                    <span class="material-icons-round text-muted">add_photo_alternate</span>
+                  </div>
+                }
+              </div>
+              
+              <div class="upload-actions">
+                <button type="button" class="btn btn-outline-primary btn-sm mb-2" (click)="fileInput.click()">
+                  <span class="material-icons-round text-sm">folder_open</span> اختر من الجهاز
+                </button>
+                <div class="text-muted" style="font-size: 0.8rem;">الصيغ المدعومة: JPG, PNG, WEBP</div>
+              </div>
+
+              <!-- Hidden file input -->
+              <input type="file" #fileInput accept="image/png, image/jpeg, image/webp" style="display: none" (change)="onFileSelected($event)">
+            </div>
+          </div>
+
+          <div class="form-group mb-4">
+            <label class="form-label">نوع العنصر</label>
+            <select formControlName="type" class="form-control" style="appearance: auto;">
+               <option value="product">منتج ملموس (يتطلب إدخال كمية المخزون)</option>
+               <option value="service">خدمة / منتج رقمي (كمية غير محدودة)</option>
+            </select>
+          </div>
+          
+          @if (editForm.get('type')?.value === 'product') {
+            <div class="form-group custom-input-group mb-4">
               <label class="form-label">الكمية المتوفرة (المخزون) <span class="text-danger">*</span></label>
               <div class="input-with-icon">
                 <span class="material-icons-round prefix-icon text-info">inventory_2</span>
@@ -124,20 +183,28 @@
             </div>
           }
 
-          <div class="d-flex justify-content-end gap-2 mt-4 pt-4 border-top">
-            <button type="button" class="btn btn-text" (click)="closeModal()">إلغاء</button>
-            <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || isSaving()">
-              @if (isSaving()) {
-                <span class="spinner"></span> حفظ...
-              } @else {
-                حفظ التعديلات
-              }
-            </button>
+          <div class="form-group mb-4">
+            <label class="form-label">حالة العرض في متجرك</label>
+            <select formControlName="status" class="form-control" style="appearance: auto;">
+               <option value="active">مفعل (نشط ويظهر للعملاء)</option>
+               <option value="inactive">معطل (مخفي)</option>
+            </select>
           </div>
 
         </form>
       </div>
-    
+
+      <div class="side-drawer-footer">
+        <button type="button" class="btn btn-text" (click)="closeModal()">إلغاء</button>
+        <button type="submit" form="editProductForm" class="btn btn-primary" [disabled]="editForm.invalid || isSaving()">
+          @if (isSaving()) {
+            <span class="spinner"></span> حفظ...
+          } @else {
+            حفظ التعديلات
+          }
+        </button>
+      </div>
+
     </div>
   </div>
 }

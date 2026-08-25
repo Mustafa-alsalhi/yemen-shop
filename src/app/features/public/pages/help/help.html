@@ -1,0 +1,92 @@
+<div class="help-page">
+    <!-- HERO + SEARCH -->
+    <div class="page-hero">
+        <h1>مركز المساعدة</h1>
+        <div class="hero-search">
+            <input type="text" placeholder="ابحث عن سؤالك هنا..." [(ngModel)]="searchQuery">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <!-- HELP CATEGORIES -->
+    <div class="page-section">
+        <h2 class="section-title">كيف يمكننا مساعدتك؟</h2>
+        <div class="help-cats">
+            <a (click)="scrollToFaq()" class="help-cat">
+                <i class="fas fa-user-circle"></i>
+                <h3>الحساب والتسجيل</h3>
+                <p>إنشاء حساب، تسجيل الدخول، استعادة كلمة المرور</p>
+            </a>
+            <a (click)="scrollToFaq()" class="help-cat">
+                <i class="fas fa-bullhorn"></i>
+                <h3>نشر الإعلانات</h3>
+                <p>كيفية نشر إعلان، تعديله، أو حذفه</p>
+            </a>
+            <a (click)="scrollToFaq()" class="help-cat">
+                <i class="fas fa-shield-alt"></i>
+                <h3>الأمان والخصوصية</h3>
+                <p>نصائح للتعامل الآمن وحماية بياناتك</p>
+            </a>
+            <a (click)="scrollToFaq()" class="help-cat">
+                <i class="fas fa-comments"></i>
+                <h3>الدردشة والتواصل</h3>
+                <p>كيفية التواصل مع البائعين والمشترين</p>
+            </a>
+            <a (click)="scrollToFaq()" class="help-cat">
+                <i class="fas fa-star"></i>
+                <h3>الإعلانات المميزة</h3>
+                <p>ترقية إعلانك للظهور في أعلى النتائج</p>
+            </a>
+            <a (click)="scrollToFaq()" class="help-cat">
+                <i class="fas fa-flag"></i>
+                <h3>الإبلاغ عن مشكلة</h3>
+                <p>الإبلاغ عن إعلانات مخالفة أو مستخدمين</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="page-section" id="faq">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+
+        <div id="faqList">
+            <div class="faq-item" *ngFor="let item of filteredFaqs" [class.open]="item.isOpen">
+                <div class="faq-q" (click)="toggleFAQ(item)">
+                    {{ item.question }}
+                    <i class="fas fa-chevron-down arrow"></i>
+                </div>
+                <div class="faq-a" [innerHTML]="item.answer">
+                </div>
+            </div>
+            
+            <div *ngIf="filteredFaqs.length === 0" style="text-align: center; padding: 2rem; color: #64748B;">
+                لا توجد نتائج مطابقة لبحثك.
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="page-section">
+        <h2 class="section-title">تواصل مع فريق الدعم</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-comments"></i>
+                <h4>الدردشة المباشرة</h4>
+                <p>تحدث مع أحد ممثلي الدعم الآن</p>
+                <a routerLink="/chat">ابدأ الدردشة</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h4>البريد الإلكتروني</h4>
+                <p>support@unified-platform.sa</p>
+                <a href="mailto:support@unified-platform.sa">أرسل بريداً</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>الهاتف</h4>
+                <p>920-000-000 (أيام العمل 9ص–6م)</p>
+                <a href="tel:920000000">اتصل بنا</a>
+            </div>
+        </div>
+    </div>
+</div>

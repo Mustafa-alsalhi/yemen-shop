@@ -14,12 +14,31 @@
 
     <!-- Responsive Grid -->
     <div class="ads-grid">
-      <app-ad-card 
-        *ngFor="let ad of ads" 
-        [ad]="ad"
-        (cardClick)="handleCardClick($event)"
-        (favoriteToggle)="handleFavoriteToggle($event)">
-      </app-ad-card>
+      <!-- Skeleton Loaders -->
+      <ng-container *ngIf="isLoading">
+        <div class="ad-skeleton" *ngFor="let s of skeletonArray">
+          <div class="skeleton-img shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-title shimmer"></div>
+            <div class="skeleton-title short shimmer"></div>
+            <div class="skeleton-price shimmer"></div>
+            <div class="skeleton-footer">
+              <div class="skeleton-avatar shimmer"></div>
+              <div class="skeleton-text shimmer"></div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Real Ads -->
+      <ng-container *ngIf="!isLoading">
+        <app-ad-card 
+          *ngFor="let ad of ads" 
+          [ad]="ad"
+          (cardClick)="handleCardClick($event)"
+          (favoriteToggle)="handleFavoriteToggle($event)">
+        </app-ad-card>
+      </ng-container>
     </div>
 
   </div>

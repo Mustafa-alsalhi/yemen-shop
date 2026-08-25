@@ -8,6 +8,7 @@ import { LanguageService } from '../../../core/services/language.service';
 import { TranslatePipe } from '../../../core/services/translation.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { MockDatabaseService } from '../../../core/services/mock-database.service';
+import { ToastService } from '../../../core/services/toast.service';
 
 interface TopCategory {
   id: string;
@@ -34,7 +35,8 @@ export class HeaderComponent {
     private locationService: LocationService,
     private themeService: ThemeService,
     private languageService: LanguageService,
-    public authService: AuthService
+    public authService: AuthService,
+    private toastService: ToastService
   ) {}
 
   isScrolled = false;
@@ -136,6 +138,13 @@ export class HeaderComponent {
     }
   }
 
+  openDropdown(type: 'notifications' | 'favorites' | 'profile') {
+    this.activeDropdown = type;
+    if (type === 'notifications') {
+      this.notifications.forEach(n => n.isRead = true);
+    }
+  }
+
   closeDropdown() {
     this.activeDropdown = null;
   }
@@ -215,7 +224,7 @@ export class HeaderComponent {
 
   saveProfile(): void {
     this.isProfileEditOpen = false;
-    alert('✅ تم تحديث بيانات الملف الشخصي بنجاح!');
+    this.toastService.success('تم تحديث بيانات الملف الشخصي بنجاح!');
   }
 
   showNotice(type: string): void {

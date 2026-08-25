@@ -25,7 +25,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-card, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-lg);
@@ -197,7 +197,7 @@
   position: absolute;
   top: 100%;
   right: 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-card, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
@@ -669,7 +669,7 @@
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   width: 340px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-card, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-xl);
@@ -698,7 +698,7 @@
   transform: translateX(-50%) rotate(45deg);
   width: 12px;
   height: 12px;
-  background: #fff;
+  background: var(--bg-card, #fff);
   border-left: 1px solid var(--border-light);
   border-top: 1px solid var(--border-light);
 }
@@ -816,7 +816,7 @@
   cursor: pointer;
   align-items: center;
   border-bottom: 1px solid var(--border-light);
-  background: #fff;
+  background: transparent;
   transition: background 0.2s;
 }
 
@@ -881,7 +881,7 @@
   padding: 0;
   text-align: center;
   border-top: 1px solid var(--border-light);
-  background: #fff;
+  background: transparent;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   z-index: 2;
 }
@@ -933,12 +933,11 @@
 }
 
 /* Profile Menu Stylings */
-.profile-dropdown {
-  width: 290px;
-  padding: 0.5rem 0;
-  left: auto !important;
-  right: 0 !important;
-  transform: translateY(10px) !important;
+.profile-dropdown { 
+  width: 290px; padding: 0.5rem 0; 
+  inset-inline-start: auto !important;
+  inset-inline-end: 0 !important; 
+  transform: translateY(10px) !important; 
 }
 
 .profile-dropdown.show {
@@ -946,8 +945,8 @@
 }
 
 .profile-dropdown::before {
-  left: auto !important;
-  right: 40px !important;
+  inset-inline-start: auto !important;
+  inset-inline-end: 40px !important;
   transform: rotate(45deg) !important;
 }
 

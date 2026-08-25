@@ -7,6 +7,14 @@
     display: block;
 }
 
+.home-page {
+    background-color: var(--bg-page, #F0F4F8);
+    min-height: 100vh;
+    padding-top: 110px; /* Offset for fixed header */
+    color: var(--text-primary, #0F172A);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 *,
 *::before,
 *::after {
@@ -145,7 +153,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.5rem;
-    background: var(--brand-card-white, #ffffff);
+    background: var(--bg-card, #ffffff);
     border: 1px solid var(--border-light, #e2e8f0);
     border-radius: 20px;
     padding: 2rem;
@@ -253,7 +261,7 @@
     max-width: var(--container-max);
     margin: 1rem auto;
     padding: 1.25rem 1.5rem !important;
-    background: var(--color-surface, var(--brand-card-white));
+    background: var(--bg-card, #ffffff);
     border-radius: var(--radius-sm); /* A very tiny minimal radius or just 0, I'll use 0 for perfectly square */
     border-radius: 0;
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
@@ -302,7 +310,7 @@
     border-radius: var(--radius-xl); /* Match premium card rounding */
     overflow: hidden;
     cursor: pointer;
-    background: var(--color-surface, var(--brand-card-white));
+    background: var(--bg-card, #ffffff);
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); /* Premium shadow */
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s;
     border: 1px solid var(--color-border-light);
@@ -415,7 +423,7 @@
     max-width: var(--container-max);
     margin: 1rem auto;
     padding: 1.25rem 1.5rem !important;
-    background: var(--color-surface, var(--brand-card-white));
+    background: var(--bg-card, #ffffff);
     border-radius: 0;
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     border: 1px solid var(--color-border-light);
@@ -484,7 +492,7 @@
 .sub-pill {
     white-space: nowrap;
     padding: 0.4rem 1.1rem;
-    background-color: var(--brand-card-white, #FFFFFF);
+    background-color: var(--bg-card, #FFFFFF);
     border: 1px solid var(--border-light, #E2E8F0);
     border-radius: var(--radius-full, 9999px);
     font-size: 0.85rem;
@@ -540,49 +548,24 @@
     font-weight: 600;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   FEATURED GRID (EXACT COLUMNS AS REQUESTED)
-   ══════════════════════════════════════════════════════════════════════ */
+/* Featured Grid */
 .featured-grid {
     display: grid;
-    /* Default for very small mobile */
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
-}
-
-@media (min-width: 481px) {
-    .featured-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.8rem;
-    }
-}
-
-@media (min-width: 992px) {
-    .featured-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.2rem;
-    }
-}
-
-@media (min-width: 1200px) {
-    .featured-grid {
-        grid-template-columns: repeat(5, 1fr);
-    }
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
    AD CARD — SHARED STYLES
    ══════════════════════════════════════════════════════════════════════ */
 .ad-card {
-    background: var(--brand-card-white);
+    background: var(--bg-card, #ffffff);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-light);
     overflow: hidden;
     cursor: pointer;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
-    height: 100%;
-    min-width: 0;
 }
 
 .ad-card:hover {
@@ -689,7 +672,7 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--brand-card-white);
+    background: var(--bg-card, #ffffff);
     border: none;
     color: var(--text-muted);
     cursor: pointer;
@@ -706,7 +689,7 @@
 
 .fav-btn.is-fav {
     color: #EF4444;
-    background: var(--brand-card-white);
+    background: var(--bg-card, #ffffff);
 }
 
 /* Card Body */
@@ -809,12 +792,6 @@
     gap: 1.2rem;
 }
 
-@media (min-width: 1025px) {
-    .ads-grid {
-        grid-template-columns: repeat(5, 1fr);
-    }
-}
-
 
 /* ══════════════════════════════════════════════════════════════════════
    EMPTY STATE
@@ -822,7 +799,7 @@
 .empty-state {
     text-align: center;
     padding: 4rem 1rem;
-    background: var(--brand-card-white);
+    background: var(--bg-card, #ffffff);
     border-radius: var(--radius-xl);
     border: 2px dashed var(--border-light);
 }
@@ -892,6 +869,41 @@
 
 
 
+/* ══════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+    .featured-grid,
+    .ads-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    .fab-add span {
+        display: none;
+    }
+
+    .fab-add {
+        padding: 1rem;
+        border-radius: 50%;
+        width: 56px;
+        height: 56px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .featured-grid,
+    .ads-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-img-wrap {
+        height: 180px;
+    }
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    HORIZONTAL SCROLLABLE ADS SECTION (Trending & Recently Viewed)
    ═══════════════════════════════════════════════════════════════════ */
@@ -907,20 +919,34 @@
     padding-bottom: 1rem;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
 }
 
 .horizontal-scroll-track::-webkit-scrollbar {
     display: none;
 }
 
+.horizontal-scroll-track {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.horizontal-scroll-track::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+.horizontal-scroll-track::-webkit-scrollbar-thumb {
+    background: var(--brand-water-green);
+    border-radius: 10px;
+}
+
 .horizontal-scroll-track .mini-card {
-    /* (100% container - 4 gaps of 1.5rem) / 5 = exactly 5 cards fitting perfectly */
-    flex: 0 0 calc((100% - 6rem) / 5);
+    flex: 0 0 calc(90% - 1rem);
     scroll-snap-align: start;
-    min-width: calc((100% - 6rem) / 5);
-    max-width: calc((100% - 6rem) / 5);
+    min-width: 285px;
+    max-width: 285px;
 }
 
 .mini-card .card-img-wrap {
@@ -949,10 +975,10 @@
 }
 
 .store-card {
-    flex: 0 0 calc((100% - 6rem) / 5);
+    flex: 0 0 calc(90% - 1rem);
     scroll-snap-align: start;
-    min-width: calc((100% - 6rem) / 5);
-    max-width: calc((100% - 6rem) / 5);
+    min-width: 280px;
+    max-width: 280px;
     background: var(--brand-card-white);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-light);
@@ -1067,14 +1093,11 @@
     color: #fff;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   COMMERCIAL HOMEPAGE BANNER
-   ═══════════════════════════════════════════════════════════════════ */
+/* Commercial Homepage Banner Section */
 .commercial-banner-section {
     padding: 2.5rem 0;
     background-color: var(--bg-page);
 }
-
 .commercial-banner-wrap {
     position: relative;
     background: linear-gradient(135deg, rgba(15, 66, 126, 0.05) 0%, rgba(3, 44, 79, 0.08) 100%);
@@ -1084,7 +1107,6 @@
     overflow: hidden;
     box-shadow: var(--shadow-card-hover);
 }
-
 .commercial-banner-wrap .banner-badge {
     position: absolute;
     top: 12px;
@@ -1098,14 +1120,12 @@
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     z-index: 2;
 }
-
 .commercial-banner-wrap .banner-content {
     display: flex;
     align-items: center;
     gap: 1.5rem;
     direction: rtl;
 }
-
 .commercial-banner-wrap .banner-logo {
     width: 60px;
     height: 60px;
@@ -1115,31 +1135,26 @@
     border: 2px solid #fff;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
-
 .commercial-banner-wrap .banner-logo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
 .commercial-banner-wrap .banner-text {
     flex-grow: 1;
 }
-
 .commercial-banner-wrap .banner-text h4 {
     margin: 0 0 0.4rem 0;
     font-size: 1.15rem;
     font-weight: 800;
     color: var(--brand-dark-teal);
 }
-
 .commercial-banner-wrap .banner-text p {
     margin: 0;
     font-size: 0.9rem;
     color: var(--text-muted);
     line-height: 1.6;
 }
-
 .commercial-banner-wrap .banner-cta-btn {
     padding: 0.8rem 1.6rem;
     background: linear-gradient(135deg, var(--brand-water-green) 0%, var(--brand-dark-teal) 100%);
@@ -1152,484 +1167,24 @@
     transition: all 0.3s ease;
     white-space: nowrap;
 }
-
 .commercial-banner-wrap .banner-cta-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(15, 66, 126, 0.35);
 }
 
-
-/* ══════════════════════════════════════════════════════════════════════
-   RESPONSIVE — COMPREHENSIVE MOBILE-FIRST DESIGN
-   Breakpoints: 320px → 480px → 768px → 991px → 1200px+
-   ══════════════════════════════════════════════════════════════════════ */
-
-/* === GLOBAL OVERFLOW FIX === */
-:host {
-    overflow-x: hidden !important; /* Prevent ANY horizontal scroll on the entire page */
-}
-
-/* ─────────────────────────────────────────────────────────────────
-   TABLET (≤ 991px)
-   ───────────────────────────────────────────────────────────────── */
-@media (max-width: 991.98px) {
-    .categories-section,
-    .featured-section,
-    .horizontal-ads-section {
-        margin-left: 0;
-        margin-right: 0;
-        border-radius: 0;
-        padding: 1rem 1rem !important;
-    }
-
-    .categories-grid {
-        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-        gap: 1rem;
-    }
-
-    .ads-grid {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 1rem;
-    }
-
-    .section-header {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    .section-title {
-        font-size: 1.2rem;
-    }
-
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 1.5rem;
-        gap: 1.2rem;
-    }
-
-    .stat-icon-wrap {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-    }
-
-    .stat-info h4 {
-        font-size: 1.1rem;
-    }
-
-    .horizontal-scroll-track .mini-card {
-        flex: 0 0 240px;
-        min-width: 240px;
-        max-width: 240px;
-    }
-
-    .store-card {
-        flex: 0 0 240px;
-        min-width: 240px;
-        max-width: 240px;
-    }
-}
-
-/* ─────────────────────────────────────────────────────────────────
-   MOBILE LANDSCAPE / SMALL TABLETS (≤ 768px)
-   ───────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-    /* Banner */
-    .banner-slide img {
-        height: 220px;
-    }
-
-    .banner-slider {
-        max-height: 220px;
-    }
-
-    .banner-overlay {
-        padding: 1.2rem 1rem;
-    }
-
-    .banner-title {
-        font-size: 1.1rem;
-    }
-
-    .banner-subtitle {
-        font-size: 0.8rem;
-    }
-
-    .slider-arrow {
-        width: 34px;
-        height: 34px;
-    }
-
-    /* Sections */
-    .categories-section,
-    .featured-section,
-    .horizontal-ads-section {
-        padding: 1rem 0.8rem !important;
-    }
-
-    /* Categories */
-    .categories-grid {
-        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-        gap: 0.8rem;
-    }
-
-    .category-card-name {
-        font-size: 0.78rem;
-        bottom: 8px;
-    }
-
-    /* Ads Grid */
-    .ads-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.8rem;
-    }
-
-    /* Card Image */
-    .card-img-wrap {
-        height: 180px;
-    }
-
-    /* Stats */
-    .stats-bar-section {
-        padding: 0 0.8rem;
-        margin: 1rem auto 1.5rem auto;
-    }
-
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 1.2rem;
-        gap: 1rem;
-        border-radius: 14px;
-    }
-
-    .stat-icon-wrap {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        font-size: 1.4rem;
-    }
-
-    .stat-info h4 {
-        font-size: 1rem;
-    }
-
-    .stat-info p {
-        font-size: 0.75rem;
-    }
-
-    /* FAB button */
-    .fab-add span {
-        display: none;
-    }
-
-    .fab-add {
-        padding: 1rem;
-        border-radius: 50%;
-        width: 56px;
-        height: 56px;
-        justify-content: center;
-        bottom: 20px;
-        inset-inline-start: 20px;
-    }
-
-    /* Commercial Banner */
-    .commercial-banner-section {
-        padding: 1.5rem 0;
-    }
-
-    .commercial-banner-wrap {
-        border-radius: 14px;
-        padding: 1.5rem;
-    }
-
     .commercial-banner-wrap .banner-content {
         flex-direction: column;
         text-align: center;
         gap: 1rem;
     }
-
     .commercial-banner-wrap .banner-cta-btn {
         width: 100%;
         text-align: center;
     }
-
     .commercial-banner-wrap .banner-badge {
         position: static;
         display: inline-block;
         margin-bottom: 0.5rem;
     }
-
-    /* Nearby Button */
-    .nearby-btn {
-        min-width: 200px;
-        font-size: 0.85rem;
-        padding: 0.6rem 1.2rem;
-    }
-
-    /* Horizontal scroll cards */
-    .horizontal-scroll-track .mini-card {
-        flex: 0 0 220px;
-        min-width: 220px;
-        max-width: 220px;
-    }
-
-    .store-card {
-        flex: 0 0 220px;
-        min-width: 220px;
-        max-width: 220px;
-    }
-
-    /* Section header */
-    .section-title {
-        font-size: 1.05rem;
-        padding-inline-start: 10px;
-    }
-
-    .section-title::before {
-        width: 4px;
-    }
-
-    .view-all-btn {
-        font-size: 0.78rem;
-        padding: 0.25rem 0.6rem;
-    }
 }
-
-/* ─────────────────────────────────────────────────────────────────
-   MOBILE PORTRAIT (≤ 480px)
-   ───────────────────────────────────────────────────────────────── */
-@media (max-width: 480px) {
-    /* Banner */
-    .banner-slide img {
-        height: 180px;
-    }
-
-    .banner-slider {
-        max-height: 180px;
-    }
-
-    .banner-overlay {
-        padding: 1rem 0.8rem;
-    }
-
-    .banner-title {
-        font-size: 1rem;
-    }
-
-    .slider-arrow {
-        width: 30px;
-        height: 30px;
-    }
-
-    .slider-prev {
-        inset-inline-end: 10px;
-    }
-
-    .slider-next {
-        inset-inline-start: 10px;
-    }
-
-    /* Sections */
-    .categories-section,
-    .featured-section,
-    .horizontal-ads-section {
-        padding: 0.8rem 0.6rem !important;
-        margin: 0.5rem auto;
-    }
-
-    /* Categories — 3 columns on mobile */
-    .categories-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.6rem;
-    }
-
-    .category-card-name {
-        font-size: 0.7rem;
-        bottom: 6px;
-        left: 4px;
-        right: 4px;
-    }
-
-    /* Ads grid — two columns on narrow screens */
-    .ads-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.6rem;
-    }
-
-    .card-img-wrap {
-        height: 140px; 
-    }
-
-    /* Stats — stack 2 columns still but smaller */
-    .stats-bar-section {
-        padding: 0 0.5rem;
-        margin: 0.8rem auto 1rem auto;
-    }
-
-    .stats-container {
-        padding: 1rem;
-        gap: 0.8rem;
-        border-radius: 12px;
-    }
-
-    .stat-icon-wrap {
-        width: 38px;
-        height: 38px;
-        font-size: 1.2rem;
-    }
-
-    .stat-info h4 {
-        font-size: 0.9rem;
-    }
-
-    .stat-info p {
-        font-size: 0.7rem;
-    }
-
-    .stat-item {
-        gap: 0.6rem;
-    }
-
-    /* FAB */
-    .fab-add {
-        width: 50px;
-        height: 50px;
-        bottom: 16px;
-        inset-inline-start: 16px;
-    }
-
-    /* Mini cards more compact */
-    .horizontal-scroll-track {
-        gap: 0.8rem;
-    }
-
-    .horizontal-scroll-track .mini-card {
-        flex: 0 0 200px;
-        min-width: 200px;
-        max-width: 200px;
-    }
-
-    .mini-card .card-img-wrap {
-        height: 130px;
-    }
-
-    .store-card {
-        flex: 0 0 200px;
-        min-width: 200px;
-        max-width: 200px;
-    }
-
-    /* Card body */
-    .card-body {
-        padding: 0.8rem 0.9rem 1rem;
-    }
-
-    .ad-title {
-        font-size: 0.88rem;
-        min-height: 2.5em;
-    }
-
-    .ad-price {
-        font-size: 1rem;
-    }
-
-    /* Commercial Banner */
-    .commercial-banner-wrap {
-        padding: 1rem;
-        border-radius: 12px;
-    }
-
-    .commercial-banner-wrap .banner-text h4 {
-        font-size: 1rem;
-    }
-
-    .commercial-banner-wrap .banner-text p {
-        font-size: 0.82rem;
-    }
-
-    .commercial-banner-wrap .banner-cta-btn {
-        padding: 0.6rem 1rem;
-        font-size: 0.85rem;
-    }
-
-    /* Section Header */
-    .section-header {
-        margin-bottom: 1rem;
-    }
-
-    .section-title {
-        font-size: 0.95rem;
-    }
-
-    /* Subcategory pills */
-    .section-subcategories {
-        padding-bottom: 0.8rem;
-    }
-
-    .sub-pill {
-        font-size: 0.78rem;
-        padding: 0.3rem 0.9rem;
-    }
-
-    /* Nearby */
-    .nearby-container {
-        padding: 0 0.5rem;
-    }
-
-    .nearby-btn {
-        min-width: unset;
-        width: 100%;
-        font-size: 0.85rem;
-    }
-}
-
-/* ─────────────────────────────────────────────────────────────────
-   VERY SMALL PHONES (≤ 360px) — iPhone SE, Galaxy S Mini, etc.
-   ───────────────────────────────────────────────────────────────── */
-@media (max-width: 360px) {
-    .categories-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.4rem;
-    }
-
-    .category-card-name {
-        font-size: 0.62rem;
-    }
-
-    .stats-container {
-        grid-template-columns: 1fr 1fr;
-        padding: 0.8rem;
-        gap: 0.6rem;
-    }
-
-    .stat-icon-wrap {
-        width: 32px;
-        height: 32px;
-        font-size: 1rem;
-        border-radius: 8px;
-    }
-
-    .stat-info h4 {
-        font-size: 0.8rem;
-    }
-
-    .stat-info p {
-        font-size: 0.65rem;
-    }
-
-    .section-title {
-        font-size: 0.88rem;
-    }
-
-    .horizontal-scroll-track .mini-card {
-        flex: 0 0 180px;
-        min-width: 180px;
-        max-width: 180px;
-    }
-
-    .store-card {
-        flex: 0 0 180px;
-        min-width: 180px;
-        max-width: 180px;
-    }
-}

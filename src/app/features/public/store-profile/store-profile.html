@@ -1,0 +1,224 @@
+<app-header></app-header>
+
+<div class="store-profile-wrapper">
+  <!-- Store Cover & Header -->
+  <div class="store-cover" [style.background-image]="'url(' + storeDetails.coverImage + ')'">
+    <div class="cover-overlay"></div>
+  </div>
+
+  <div class="store-header-content">
+    <div class="container">
+      <div class="store-identity">
+        <div class="store-logo-wrapper">
+          <img [src]="storeDetails.logo" [alt]="storeDetails.name" class="store-logo" />
+          <span class="verified-badge-large" *ngIf="storeDetails.isVerified">
+            <span class="material-icons-round">verified</span>
+          </span>
+        </div>
+        <div class="store-details">
+          <h1 class="store-name">{{ storeDetails.name }}</h1>
+          <p class="store-category">{{ storeDetails.category }}</p>
+          <div class="store-meta">
+            <span class="followers-count">
+              <span class="material-icons-round">group</span>
+              {{ storeDetails.followers }} متابع
+            </span>
+            <span class="store-location" *ngIf="storeDetails.location">
+              <span class="material-icons-round">location_on</span>
+              {{ storeDetails.location }}
+            </span>
+          </div>
+        </div>
+        <div class="store-actions">
+          <button class="btn-primary follow-btn">متابعة المتجر</button>
+          <button class="btn-icon">
+            <span class="material-icons-round">share</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs Navigation -->
+  <div class="store-nav-wrapper">
+    <div class="container">
+      <nav class="store-tabs">
+        <button [class.active]="activeTab === 'products'" (click)="setTab('products')">المنتجات</button>
+        <button [class.active]="activeTab === 'offers'" (click)="setTab('offers')">العروض</button>
+        <button [class.active]="activeTab === 'news'" (click)="setTab('news')">الأخبار</button>
+        <button [class.active]="activeTab === 'about'" (click)="setTab('about')">من نحن</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="store-main-content">
+    <div class="container">
+      
+      <!-- Products Tab -->
+      <div *ngIf="activeTab === 'products'" class="tab-pane">
+        
+        <div class="products-header">
+          <div class="header-main">
+            <h2>جميع المنتجات</h2>
+            <span class="results-count">{{ filteredProducts.length }} منتج</span>
+          </div>
+          <div class="header-actions">
+             <button class="mobile-filter-btn" (click)="toggleMobileFilter()">
+               <span class="material-icons-round">filter_list</span>
+               تصفية
+             </button>
+             
+             <div class="sort-box">
+                <span class="material-icons-round sort-icon">sort</span>
+                <select [(ngModel)]="sortBy" class="custom-select">
+                  <option value="newest">الأحدث</option>
+                  <option value="oldest">الأقدم</option>
+                  <option value="priceAsc">السعر: الأقل للأعلى</option>
+                  <option value="priceDesc">السعر: الأعلى للأقل</option>
+                </select>
+             </div>
+
+             <div class="search-box">
+               <span class="material-icons-round search-icon">search</span>
+               <input type="text" [(ngModel)]="searchQuery" placeholder="ابحث عن منتج..." />
+             </div>
+          </div>
+        </div>
+
+        <div class="products-layout">
+          <!-- Sidebar Filter -->
+          <aside class="products-sidebar" [class.open]="isMobileFilterOpen">
+            <div class="sidebar-header">
+               <h3>فلاتر البحث</h3>
+               <button class="close-filter-btn" (click)="toggleMobileFilter()">
+                  <span class="material-icons-round">close</span>
+               </button>
+            </div>
+            <div class="sidebar-content">
+              <!-- Categories Filter -->
+              <div class="filter-section">
+                <h4>التصنيفات</h4>
+                <div class="checkbox-group">
+                  <label class="custom-checkbox" *ngFor="let cat of availableCategories">
+                    <input type="checkbox" [checked]="selectedCategories.includes(cat)" (change)="toggleCategory(cat)">
+                    <span class="checkmark">
+                      <span class="material-icons-round check-icon">check</span>
+                    </span>
+                    <span class="label-text">{{ cat }}</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Price Filter -->
+              <div class="filter-section">
+                <h4>السعر (ر.ي)</h4>
+                <div class="price-inputs">
+                  <div class="input-group">
+                    <input type="number" [(ngModel)]="minPrice" placeholder="من" />
+                  </div>
+                  <span class="price-separator">-</span>
+                  <div class="input-group">
+                    <input type="number" [(ngModel)]="maxPrice" placeholder="إلى" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="sidebar-footer">
+              <button class="btn-primary apply-filters-btn" (click)="toggleMobileFilter()">عرض النتائج ({{ filteredProducts.length }})</button>
+            </div>
+          </aside>
+          
+          <!-- Mobile Filter Overlay -->
+          <div class="filter-overlay" *ngIf="isMobileFilterOpen" (click)="toggleMobileFilter()"></div>
+
+          <!-- Products Grid Area -->
+          <div class="products-grid-wrapper">
+            <div class="products-grid" *ngIf="filteredProducts.length > 0">
+              <div *ngFor="let product of filteredProducts" class="product-card">
+                <div class="product-img">
+                  <img [src]="product.img" [alt]="product.title" loading="lazy" />
+                  <div class="product-category-badge">{{ product.category }}</div>
+                </div>
+                <div class="product-info">
+                  <h3 class="product-title">{{ product.title }}</h3>
+                  <div class="product-price">{{ product.price | number }} <small>ر.ي</small></div>
+                  <button class="add-to-cart-btn">
+                     <span class="material-icons-round">shopping_cart</span>
+                     أضف للسلة
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" *ngIf="filteredProducts.length === 0">
+              <span class="material-icons-round empty-icon">search_off</span>
+              <h3>لم يتم العثور على منتجات</h3>
+              <p>نعتذر، لا توجد منتجات تطابق معايير البحث الخاصة بك.</p>
+              <button class="btn-outline clear-filter-btn" (click)="searchQuery=''; selectedCategories=[]; minPrice=null; maxPrice=null;">مسح الفلاتر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offers Tab -->
+      <div *ngIf="activeTab === 'offers'" class="tab-pane">
+        <div class="empty-state">
+          <span class="material-icons-round empty-icon">local_offer</span>
+          <h3>لا توجد عروض حالية</h3>
+          <p>ترقبوا عروضنا المميزة قريباً!</p>
+        </div>
+      </div>
+
+      <!-- News Tab -->
+      <div *ngIf="activeTab === 'news'" class="tab-pane">
+        <div class="news-list">
+          <div *ngFor="let post of news" class="news-card">
+            <div class="news-img" *ngIf="post.image">
+              <img [src]="post.image" alt="Store News" loading="lazy" />
+            </div>
+            <div class="news-content">
+              <div class="news-store-meta">
+                <img [src]="storeDetails.logo" class="news-store-logo"/>
+                <div class="news-store-info">
+                  <span class="news-store-name">{{ storeDetails.name }}</span>
+                  <span class="news-date">{{ post.date }}</span>
+                </div>
+              </div>
+              <p class="news-text">{{ post.text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Tab -->
+      <div *ngIf="activeTab === 'about'" class="tab-pane about-pane">
+        <div class="about-card">
+          <h2>نبذة عن المنشأة</h2>
+          <p>{{ storeDetails.description }}</p>
+          
+          <h3 class="contact-title">تواصل معنا</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="material-icons-round">phone</span>
+              <a [href]="'tel:' + storeDetails.phone" dir="ltr">{{ storeDetails.phone }}</a>
+            </li>
+            <li>
+              <span class="material-icons-round">email</span>
+              <a [href]="'mailto:' + storeDetails.email">{{ storeDetails.email }}</a>
+            </li>
+            <li>
+              <span class="material-icons-round">location_on</span>
+              {{ storeDetails.location }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<app-footer></app-footer>

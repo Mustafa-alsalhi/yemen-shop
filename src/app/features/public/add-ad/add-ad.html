@@ -15,36 +15,19 @@
                         </svg>
                     </div>
                     <div>
-                        <h2>إضافة إعلان جديد</h2>
-                        <p class="subtitle">أكمل الخطوات التالية لنشر إعلانك بسرعة وسهولة</p>
+                        <h2>أضف إعلاناً جديداً</h2>
+                        <p class="subtitle">قم بتعبئة التفاصيل أدناه لنشر إعلانك بسرعة وسهولة</p>
                     </div>
                 </div>
                 <button type="button" class="close-btn" (click)="closeModal()">✕</button>
             </div>
 
-            <!-- Stepper Progress Bar -->
-            <div class="stepper-progress">
-                <div class="step-item" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1" (click)="setStep(1)">
-                    <div class="step-circle">1</div>
-                    <span class="step-label">القسم</span>
-                </div>
-                <div class="step-line" [class.active]="currentStep >= 2"></div>
-                <div class="step-item" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2" (click)="setStep(2)">
-                    <div class="step-circle">2</div>
-                    <span class="step-label">التفاصيل</span>
-                </div>
-                <div class="step-line" [class.active]="currentStep >= 3"></div>
-                <div class="step-item" [class.active]="currentStep >= 3" [class.completed]="currentStep > 3" (click)="setStep(3)">
-                    <div class="step-circle">3</div>
-                    <span class="step-label">الصور والمراجعة</span>
-                </div>
-            </div>
-
             <!-- Modal Form Content -->
-            <form [formGroup]="adForm" (ngSubmit)="onSubmit()" class="modal-form">
+            <form [formGroup]="adForm" (ngSubmit)="onSubmit()" class="modal-form single-page-form">
 
-                <!-- ================== STEP 1: CATEGORY ================== -->
-                <div class="step-content" *ngIf="currentStep === 1">
+                <!-- ================== SECTION 1: CATEGORY ================== -->
+                <div class="form-section">
+                    <h3 class="section-title">1. القسم والفئة</h3>
                     <div class="form-group">
                         <label class="group-label">اختر القسم المناسب لإعلانك <span class="required">*</span></label>
                         <div class="category-grid">
@@ -60,59 +43,11 @@
                     </div>
                 </div>
 
-                <!-- ================== STEP 2: DETAILS ================== -->
-                <div class="step-content animate-fade-in-up" *ngIf="currentStep === 2">
-                    <div class="form-inputs-grid">
-                        <!-- Ad Title -->
-                        <div class="input-group full-width">
-                            <label for="title">عنوان الإعلان <span class="required">*</span></label>
-                            <input type="text" id="title" formControlName="title"
-                                placeholder="مثال: تويوتا كامري 2022 نظيف جداً مجمرك" />
-                            <div class="error-text" *ngIf="isFieldInvalid('title')">
-                                عنوان الإعلان مطلوب (على الأقل 5 أحرف)
-                            </div>
-                        </div>
-
-                        <!-- Price -->
-                        <div class="input-group">
-                            <label for="price">السعر <span class="required">*</span></label>
-                            <div class="input-with-currency">
-                                <input type="number" id="price" formControlName="price" placeholder="أدخل السعر" />
-                                <span class="currency-tag">ر.ي</span>
-                            </div>
-                            <div class="error-text" *ngIf="isFieldInvalid('price')">
-                                يرجى إدخال سعر صحيح
-                            </div>
-                        </div>
-
-                        <!-- City Selection -->
-                        <div class="input-group">
-                            <label for="city">المدينة <span class="required">*</span></label>
-                            <select id="city" formControlName="city">
-                                <option value="" disabled selected>اختر المدينة</option>
-                                <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
-                            </select>
-                            <div class="error-text" *ngIf="isFieldInvalid('city')">
-                                يرجى تحديد المدينة
-                            </div>
-                        </div>
-
-                        <!-- Detailed Description -->
-                        <div class="input-group full-width">
-                            <label for="description">وصف وتفاصيل الإعلان <span class="required">*</span></label>
-                            <textarea id="description" formControlName="description" rows="4"
-                                placeholder="اكتب المواصفات والتفاصيل الدقيقة للإعلان وخيارات التواصل..."></textarea>
-                            <div class="error-text" *ngIf="isFieldInvalid('description')">
-                                يرجى كتابة وصف وتفاصيل الإعلان (على الأقل 10 أحرف)
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ================== STEP 3: IMAGES & AI ================== -->
-                <div class="step-content animate-fade-in-up" *ngIf="currentStep === 3">
+                <!-- ================== SECTION 2: IMAGES & AI ================== -->
+                <div class="form-section">
+                    <h3 class="section-title">2. صور الإعلان</h3>
                     <div class="form-group">
-                        <label class="group-label">صور الإعلان <span class="required">*</span> <small>(يمكنك إضافة حتى 5 صور)</small></label>
+                        <label class="group-label">الصور <span class="required">*</span> <small>(أضف حتى 5 صور واضحة لزيادة مبيعاتك)</small></label>
 
                         <!-- Model Status Bar -->
                         <div class="model-status-bar" *ngIf="isModelLoading">
@@ -162,19 +97,152 @@
                     </div>
                 </div>
 
+                <!-- ================== SECTION 3: DETAILS ================== -->
+                <div class="form-section">
+                    <h3 class="section-title">3. تفاصيل الإعلان</h3>
+                    <div class="form-inputs-grid">
+                        <!-- Ad Title -->
+                        <div class="input-group full-width">
+                            <label for="title">عنوان الإعلان <span class="required">*</span></label>
+                            <input type="text" id="title" formControlName="title"
+                                placeholder="مثال: تويوتا كامري 2022 نظيف جداً مجمرك" />
+                            <div class="error-text" *ngIf="isFieldInvalid('title')">
+                                عنوان الإعلان مطلوب (على الأقل 5 أحرف)
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="input-group">
+                            <label for="price">السعر <span class="required">*</span></label>
+                            <div class="input-with-currency">
+                                <input type="number" id="price" formControlName="price" placeholder="أدخل السعر" />
+                                <span class="currency-tag">ر.ي</span>
+                            </div>
+                            <div class="error-text" *ngIf="isFieldInvalid('price')">
+                                يرجى إدخال سعر صحيح
+                            </div>
+                        </div>
+
+                        <!-- Item Condition -->
+                        <div class="input-group">
+                            <label>حالة المنتج <span class="required">*</span></label>
+                            <div class="condition-toggle">
+                                <label class="radio-card">
+                                    <input type="radio" formControlName="condition" value="new">
+                                    <span class="card-content">✨ جديد</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" formControlName="condition" value="used">
+                                    <span class="card-content">🔄 مستعمل</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- City Selection -->
+                        <div class="input-group">
+                            <label for="city">المدينة <span class="required">*</span></label>
+                            <select id="city" formControlName="city">
+                                <option value="" disabled selected>اختر المدينة</option>
+                                <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+                            </select>
+                            <div class="error-text" *ngIf="isFieldInvalid('city')">
+                                يرجى تحديد المدينة
+                            </div>
+                        </div>
+
+                        <!-- Detailed Description -->
+                        <div class="input-group full-width">
+                            <label for="description">وصف الإعلان <span class="required">*</span></label>
+                            <textarea id="description" formControlName="description" rows="4"
+                                placeholder="اكتب المواصفات والتفاصيل الدقيقة للإعلان وخيارات التواصل..."></textarea>
+                            <div class="error-text" *ngIf="isFieldInvalid('description')">
+                                يرجى كتابة وصف وتفاصيل الإعلان (على الأقل 10 أحرف)
+                            </div>
+                        </div>
+
+                        <!-- Contact Preferences -->
+                        <div class="input-group full-width" formGroupName="contactMethods">
+                            <label>خيارات التواصل المفضلة</label>
+                            <div class="checkbox-group">
+                                <label class="check-item">
+                                    <input type="checkbox" formControlName="phone">
+                                    <span class="check-box"></span>
+                                    📞 اتصال هاتفي
+                                </label>
+                                <label class="check-item">
+                                    <input type="checkbox" formControlName="whatsapp">
+                                    <span class="check-box"></span>
+                                    💬 واتساب
+                                </label>
+                                <label class="check-item">
+                                    <input type="checkbox" formControlName="chat">
+                                    <span class="check-box"></span>
+                                    ✉️ دردشة المنصة
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================== SECTION 4: AD PLANS (MONETIZATION) ================== -->
+                <div class="form-section">
+                    <h3 class="section-title">4. باقات الترويج (اختياري)</h3>
+                    <p class="section-subtitle">ضاعف مشاهدات إعلانك وسرّع عملية البيع باختيار إحدى باقات التميز.</p>
+                    
+                    <div class="plans-grid">
+                        <!-- Free Plan -->
+                        <label class="plan-card" [class.selected]="adForm.get('plan')?.value === 'free'">
+                            <input type="radio" formControlName="plan" value="free" class="plan-radio">
+                            <div class="plan-header">
+                                <h4>إعلان مجاني</h4>
+                                <div class="plan-price">0 <span>ر.ي</span></div>
+                            </div>
+                            <ul class="plan-features">
+                                <li>✓ ظهور في النتائج العادية</li>
+                                <li>✓ مدة الإعلان 30 يوماً</li>
+                            </ul>
+                        </label>
+
+                        <!-- Turbo Plan -->
+                        <label class="plan-card turbo" [class.selected]="adForm.get('plan')?.value === 'turbo'">
+                            <div class="popular-badge">الأكثر طلباً</div>
+                            <input type="radio" formControlName="plan" value="turbo" class="plan-radio">
+                            <div class="plan-header">
+                                <h4>إعلان تيربو 🚀</h4>
+                                <div class="plan-price">2,500 <span>ر.ي</span></div>
+                            </div>
+                            <ul class="plan-features">
+                                <li>✓ 10x مشاهدات أكثر</li>
+                                <li>✓ تثبيت في أعلى القسم لـ 3 أيام</li>
+                                <li>✓ إشارة "عاجل"</li>
+                            </ul>
+                        </label>
+
+                        <!-- VIP Plan -->
+                        <label class="plan-card vip" [class.selected]="adForm.get('plan')?.value === 'vip'">
+                            <input type="radio" formControlName="plan" value="vip" class="plan-radio">
+                            <div class="plan-header">
+                                <h4>VIP تميز 👑</h4>
+                                <div class="plan-price">5,000 <span>ر.ي</span></div>
+                            </div>
+                            <ul class="plan-features">
+                                <li>✓ مشاهدات مضاعفة طوال الشهر</li>
+                                <li>✓ ظهور في الصفحة الرئيسية</li>
+                                <li>✓ إرسال إشعار للمهتمين بالقسم</li>
+                            </ul>
+                        </label>
+                    </div>
+                </div>
+
                 <!-- Actions Footer -->
                 <div class="modal-actions">
                     <div class="left-actions">
-                        <button *ngIf="currentStep > 1" type="button" class="btn-cancel" (click)="prevStep()">السابق</button>
+                        <button type="button" class="btn-cancel" (click)="closeModal()">إلغاء</button>
                     </div>
                     
                     <div class="right-actions">
-                        <button *ngIf="currentStep < totalSteps" type="button" class="btn-primary" (click)="nextStep()">
-                            التالي <span>⬅️</span>
-                        </button>
-
-                        <button *ngIf="currentStep === totalSteps" type="submit" class="btn-submit" [disabled]="adForm.invalid || !!imageMismatchError || isAnalyzing">
-                            🚀 نشر الإعلان الآن
+                        <button type="submit" class="btn-submit" [disabled]="adForm.invalid || !!imageMismatchError || isAnalyzing">
+                            🚀 انشر الإعلان الآن
                         </button>
                     </div>
                 </div>
