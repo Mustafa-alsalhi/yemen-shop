@@ -10,6 +10,15 @@
   },
   "private": true,
   "packageManager": "npm@11.6.2",
+  "browser": {
+    "buffer": false,
+    "crypto": false,
+    "stream": false,
+    "fs": false,
+    "path": false,
+    "os": false,
+    "util": false
+  },
   "dependencies": {
     "@angular/animations": "^21.2.0",
     "@angular/common": "^21.2.0",
