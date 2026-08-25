@@ -25,7 +25,24 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"]
+            "styles": ["src/styles.css"],
+            "allowedCommonJsDependencies": [
+              "buffer",
+              "safe-buffer",
+              "@tensorflow-models/coco-ssd",
+              "seedrandom",
+              "long",
+              "string_decoder",
+              "node-fetch"
+            ],
+            "externalDependencies": [
+              "buffer",
+              "crypto",
+              "stream",
+              "fs",
+              "os",
+              "path"
+            ]
           },
           "configurations": {
             "production": {
