@@ -425,7 +425,7 @@
 .featured-section,
 .horizontal-ads-section {
     max-width: var(--container-max);
-    margin: 1.5rem auto;
+    margin: 0.75rem auto;
     padding: 1.5rem !important;
     background: var(--color-surface, var(--brand-card-white, #ffffff));
     border-radius: 0;
@@ -615,7 +615,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 .ad-card {
     background: var(--bg-card, #ffffff);
-    border-radius: var(--radius-lg);
+    border-radius: 0;
     border: 1px solid var(--border-light);
     overflow: hidden;
     cursor: pointer;
@@ -990,10 +990,22 @@
 }
 
 .horizontal-scroll-track .mini-card {
-    flex: 0 0 calc(90% - 1rem);
+    flex: 0 0 calc((100% - (4 * 1.5rem)) / 5); /* 5 items per row on desktop */
     scroll-snap-align: start;
-    min-width: 285px;
-    max-width: 285px;
+    min-width: auto;
+    max-width: none;
+}
+
+@media (max-width: 1100px) {
+    .horizontal-scroll-track .mini-card {
+        flex: 0 0 calc((100% - (3 * 1.5rem)) / 4); /* 4 items for tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .horizontal-scroll-track .mini-card {
+        flex: 0 0 calc((100% - 1.5rem) / 2); /* 2 items for small and large mobiles */
+    }
 }
 
 .mini-card .card-img-wrap {
@@ -1022,12 +1034,12 @@
 }
 
 .store-card {
-    flex: 0 0 calc(90% - 1rem);
+    flex: 0 0 calc((100% - (4 * 1.5rem)) / 5); /* 5 items per row on desktop */
     scroll-snap-align: start;
-    min-width: 280px;
-    max-width: 280px;
+    min-width: auto;
+    max-width: none;
     background: var(--brand-card-white);
-    border-radius: var(--radius-lg);
+    border-radius: 0; /* Align perfectly with other square cards */
     border: 1px solid var(--border-light);
     overflow: hidden;
     position: relative;
@@ -1035,6 +1047,18 @@
     cursor: pointer;
     text-align: center;
     padding-bottom: 1.2rem;
+}
+
+@media (max-width: 1100px) {
+    .store-card {
+        flex: 0 0 calc((100% - (3 * 1.5rem)) / 4); /* 4 items for tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .store-card {
+        flex: 0 0 calc((100% - 1.5rem) / 2); /* 2 items for mobiles */
+    }
 }
 
 .store-card:hover {

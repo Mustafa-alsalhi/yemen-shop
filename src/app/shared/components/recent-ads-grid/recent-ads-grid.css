@@ -1,6 +1,6 @@
 .recent-ads-section {
   max-width: var(--container-max, 1320px);
-  margin: 1.5rem auto;
+  margin: 0.75rem auto;
   padding: 1.5rem !important;
   background: var(--color-surface, var(--brand-card-white, #ffffff));
   border-radius: 0;
