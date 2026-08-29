@@ -1,0 +1,106 @@
+.page-container {
+  padding: 1.5rem;
+}
+.header-titles h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+}
+.header-titles p {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.table-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.custom-table th {
+  background: #f8fafc;
+  padding: 1rem;
+  font-weight: 600;
+  color: #475569;
+  text-align: right;
+  border-bottom: 1px solid #e2e8f0;
+}
+.custom-table td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.cat-name-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.cat-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+}
+.cat-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.stats-count {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.count-lost { background: #fee2e2; color: #b91c1c; }
+.count-found { background: #dcfce7; color: #15803d; }
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.status-active { background: #dcfce7; color: #166534; }
+.status-inactive { background: #f1f5f9; color: #475569; }
+
+.actions-cell {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.btn-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-edit { color: #f59e0b; background: #fef3c7; }
+.btn-edit:hover { background: #f59e0b; color: #fff; }
+
+.btn-toggle { color: #64748b; background: #e2e8f0; }
+.btn-toggle:hover { background: #64748b; color: #fff; }
+
+.btn-delete { color: #ef4444; background: #fee2e2; }
+.btn-delete:hover { background: #ef4444; color: #fff; }

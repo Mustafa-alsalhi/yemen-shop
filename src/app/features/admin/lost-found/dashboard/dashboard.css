@@ -1,0 +1,147 @@
+.page-container {
+  padding: 1.5rem;
+}
+.header-titles h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+}
+.header-titles p {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.stat-card-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card-wrapper:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stat-icon span {
+  font-size: 1.5rem;
+  color: #fff;
+}
+.stat-details {
+  display: flex;
+  flex-direction: column;
+}
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.quick-actions-card, .activity-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  height: 100%;
+}
+.section-heading {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.8rem;
+}
+
+.quick-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+  color: #334155;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.quick-action-btn:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+.quick-action-btn .material-icons-round {
+  font-size: 1.3rem;
+  color: #0ea5e9;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.activity-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.activity-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.activity-icon-wrap span {
+  font-size: 1.1rem;
+  color: #64748b;
+}
+.activity-content {
+  display: flex;
+  flex-direction: column;
+}
+.act-text {
+  font-size: 0.95rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+.act-time {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+/* Colors for stats icons */
+.bg-blue { background: #3b82f6; }
+.bg-green { background: #10b981; }
+.bg-amber { background: #f59e0b; }
+.bg-indigo { background: #6366f1; }
+.bg-teal { background: #14b8a6; }
+.bg-cyan { background: #06b6d4; }
+.bg-slate { background: #64748b; }
+.bg-red { background: #ef4444; }

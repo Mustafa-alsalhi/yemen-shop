@@ -121,6 +121,24 @@ export class AdminLayout {
       ]
     },
     {
+      title: 'المفقودات والمعثورات',
+      items: [
+        {
+          label: 'إدارة المفقودات',
+          icon: 'travel_explore',
+          children: [
+            { label: 'الملخص', route: '/admin/lost-found' },
+            { label: 'المفقودات', route: '/admin/lost-found/lost' },
+            { label: 'المعثورات', route: '/admin/lost-found/found' },
+            { label: 'المطابقات', route: '/admin/lost-found/matches' },
+            { label: 'طلبات الاستعادة', route: '/admin/lost-found/claims' },
+            { label: 'التصنيفات', route: '/admin/lost-found/categories' },
+            { label: 'الإحصائيات', route: '/admin/lost-found/statistics' }
+          ]
+        }
+      ]
+    },
+    {
       title: 'السجلات المتقدمة',
       items: [
         { label: 'إدارة الإشعارات', icon: 'notifications_active', route: '/admin/broadcast' },

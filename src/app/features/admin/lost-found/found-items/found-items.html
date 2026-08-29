@@ -1,0 +1,149 @@
+<div class="page-container animation-fade-in">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3 mb-4">
+    <div class="header-titles">
+      <h2>إدارة المعثورات</h2>
+      <p>عرض وإدارة العناصر التي تم العثور عليها وتنتظر من يتعرف عليها.</p>
+    </div>
+    <div class="header-actions">
+      <span class="badge bg-success text-white p-2" style="font-size:0.9rem;">إجمالي: {{ filteredItems.length }} معثور عليه</span>
+    </div>
+  </div>
+
+  <div class="filters-card">
+    <div class="filters-header">
+      <div class="search-box">
+        <span class="material-icons-round search-icon">search</span>
+        <input type="text" placeholder="ابحث بالاسم، المدينة، المُبلغ..." [(ngModel)]="searchQuery" (input)="filterData()">
+      </div>
+      
+      <div class="dropdown-filters">
+        <select class="filter-select" [(ngModel)]="selectedCategory" (change)="filterData()">
+          <option value="الكل">كل التصنيفات</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="selectedCity" (change)="filterData()">
+          <option value="الكل">كل المدن</option>
+          <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="selectedStatus" (change)="filterData()">
+          <option value="الكل">كل الحالات</option>
+          <option value="نشط (معثور عليه)">نشط (معثور عليه)</option>
+          <option value="قيد المطابقة">قيد المطابقة</option>
+          <option value="تم التسليم للقسم">تم التسليم للقسم</option>
+          <option value="تم التسليم للمالك">تم التسليم للمالك</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>صورة ووصف العنصر</th>
+            <th>المُبلغ / رقم الهاتف</th>
+            <th>المدينة والمنطقة</th>
+            <th>تاريخ العثور</th>
+            <th>الحالة</th>
+            <th class="text-center">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredItems">
+            <td>
+              <div class="item-cell">
+                <img [src]="item.image" [alt]="item.title" class="item-img">
+                <div>
+                  <div class="item-title">{{ item.title }}</div>
+                  <div class="cat-badge">{{ item.category }}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 500;">{{ item.user }}</div>
+              <div style="font-size:0.85rem; color:#64748b;" dir="ltr">{{ item.phone }}</div>
+            </td>
+            <td>
+              <div>{{ item.city }}</div>
+              <div style="font-size:0.85rem; color:#64748b;">{{ item.area }}</div>
+            </td>
+            <td dir="ltr" style="text-align: right;">{{ item.foundDate }}</td>
+            <td>
+              <span class="status-badge" 
+                    [ngClass]="{
+                      'status-active': item.status === 'نشط (معثور عليه)',
+                      'status-pending': item.status === 'قيد المطابقة',
+                      'status-resolved': item.status === 'تم التسليم للمالك' || item.status === 'تم التسليم للقسم'
+                    }">
+                {{ item.status }}
+              </span>
+            </td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn-action btn-view" (click)="openModal(item, 'view')" title="عرض التفاصيل"><span class="material-icons-round">visibility</span></button>
+                <button class="btn-action btn-edit" (click)="openModal(item, 'edit')" title="تغيير الحالة/إدارة"><span class="material-icons-round">edit_note</span></button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="filteredItems.length === 0">
+            <td colspan="6" class="empty-state">
+              <span class="material-icons-round" style="font-size: 3rem;">search_off</span>
+              <p class="mt-2">لا توجد معثورات مطابقة لخيارات الفلترة.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="custom-modal-overlay" *ngIf="showModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15,23,42,0.6); z-index: 1050; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+  <div class="custom-modal-content" style="background: white; border-radius: 12px; width: 90%; max-width: 650px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    
+    <div class="c-modal-header" style="padding: 1.5rem; background: #f8fafc; border-bottom: 2px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: #1e293b;">
+        {{ selectedAction === 'view' ? 'تفاصيل المعثور عليه' : 'تعديل حالة المعثور عليه' }}
+      </h3>
+      <button class="btn btn-sm" (click)="closeModal()" style="border-radius: 50%; border:none; background: #e2e8f0; color:#0f172a; width:34px; height:34px; display:flex; align-items:center; justify-content:center;">
+         <span class="material-icons-round">close</span>
+      </button>
+    </div>
+
+    <div class="c-modal-body" style="padding: 1.5rem; max-height: 70vh; overflow-y: auto;">
+      <div *ngIf="selectedItem" class="row g-3">
+         <div class="col-12 text-center mb-3">
+             <img [src]="selectedItem.image" style="width: 100%; max-height: 250px; border-radius: 12px; object-fit: contain; background:#f8fafc; border: 2px solid #cbd5e1;">
+         </div>
+         <div class="col-md-6 mb-2"><strong>عنوان البلاغ:</strong> <span class="text-success">{{ selectedItem.title }}</span></div>
+         <div class="col-md-6 mb-2"><strong>التصنيف:</strong> {{ selectedItem.category }}</div>
+         <div class="col-md-6 mb-2"><strong>المُبلغ:</strong> {{ selectedItem.user }}</div>
+         <div class="col-md-6 mb-2"><strong>الهاتف:</strong> <span dir="ltr">{{ selectedItem.phone }}</span></div>
+         <div class="col-md-6 mb-2"><strong>المدينة والمنطقة:</strong> {{ selectedItem.city }} - {{ selectedItem.area }}</div>
+         <div class="col-md-6 mb-2"><strong>التاريخ:</strong> {{ selectedItem.foundDate || selectedItem.lostDate }}</div>
+         <div class="col-12 mb-2">
+             <strong>التفاصيل الوصفية:</strong>
+             <p style="background: #f1f5f9; padding: 1rem; border-radius: 8px; margin-top: 5px;">{{ selectedItem.description || 'لا توجد تفاصيل إضافية مضافة لهذا العنصر.' }}</p>
+         </div>
+         
+         <div class="col-12 mt-3 p-3" style="background: #f1f5f9; border-radius: 8px; border: 1px dashed #cbd5e1;" *ngIf="selectedAction === 'edit'">
+             <label style="font-weight: 600; margin-bottom: 0.5rem; display: block;">تحديث حالة العنصر (الإدارة):</label>
+             <select class="form-select" [(ngModel)]="selectedItem.status" style="width:100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+                <option value="نشط (معثور عليه)">نشط (معثور عليه)</option>
+                <option value="قيد المطابقة">قيد المطابقة</option>
+                <option value="تم التسليم للمالك">تم التسليم للمالك</option>
+                <option value="مغلق">مغلق</option>
+             </select>
+         </div>
+      </div>
+    </div>
+
+    <div class="c-modal-footer" style="padding: 1rem 1.5rem; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 0.5rem;">
+       <button class="btn btn-secondary" (click)="closeModal()" style="border-radius: 8px; font-weight: 600;">إغلاق</button>
+       <button *ngIf="selectedAction === 'edit'" class="btn btn-success" (click)="saveChanges()" style="border-radius: 8px; font-weight: 600;">حفظ تغيير الحالة</button>
+    </div>
+
+  </div>
+</div>

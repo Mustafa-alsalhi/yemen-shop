@@ -1,5 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 export interface HeroSlide {
   id: number;
@@ -11,7 +13,7 @@ export interface HeroSlide {
 @Component({
   selector: 'app-hero-slider',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './hero-slider.html',
   styleUrl: './hero-slider.css'
 })
@@ -41,6 +43,47 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
   currentIndex: number = 0;
   slideIntervalSeconds: number = 5;
   private intervalId: any;
+  
+  // Search state
+  searchQuery = '';
+  selectedCity = 'كل المدن';
+  selectedCategory = 'كل الأقسام';
+  activeDropdown: string | null = null;
+  
+  cities = ['صنعاء', 'عَدَن', 'تَعِز', 'الحديدة', 'إب', 'المكلا'];
+  categories = [
+    { 
+      name: 'مركبات', 
+      icon: 'directions_car',
+      subs: ['سيارات للبيع', 'سيارات للإيجار', 'دراجات نارية', 'قطع غيار واكسسوارات']
+    },
+    { 
+      name: 'عقارات', 
+      icon: 'home',
+      subs: ['شقق للإيجار', 'شقق للبيع', 'أراضي ومزارع', 'محلات ومكاتب']
+    },
+    { 
+      name: 'هواتف', 
+      icon: 'smartphone',
+      subs: ['آبل - آيفون', 'سامسونج', 'شاومي/هواوي', 'ساعات ذكية']
+    },
+    { 
+      name: 'إلكترونيات', 
+      icon: 'computer',
+      subs: ['لابتوب وكمبيوتر', 'شاشات وبروجكتور', 'أجهزة منزلية', 'أجهزة ألعاب']
+    },
+    { 
+      name: 'وظائف', 
+      icon: 'work',
+      subs: ['وظائف شاغرة', 'باحثين عن عمل', 'خدمات أعمال']
+    }
+  ];
+
+  activeCategorySubs: string[] = [];
+  selectedSubCategory = '';
+
+
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.startAutoPlay();
@@ -86,11 +129,55 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
   }
 
   onSlideClick(url: string): void {
-    // Open in same tab natively or route. Given prompt just says link to redirect URL:
     if (url.startsWith('http')) {
       window.open(url, '_blank');
     } else {
       window.location.href = url;
     }
+  }
+
+  // --- Search Bar Behavior ---
+  toggleDropdown(type: string): void {
+    if (this.activeDropdown === type) {
+      this.activeDropdown = null;
+      this.activeCategorySubs = [];
+    } else {
+      this.activeDropdown = type;
+      this.activeCategorySubs = [];
+    }
+  }
+
+  selectCity(c: string) {
+    this.selectedCity = c;
+    this.activeDropdown = null;
+  }
+
+  selectCategory(cat: any) {
+    this.selectedCategory = cat.name;
+    this.selectedSubCategory = '';
+    
+    // If it has subs, show them and keep dropdown open
+    if (cat.subs && cat.subs.length > 0) {
+      this.activeCategorySubs = cat.subs;
+    } else {
+      this.activeDropdown = null;
+    }
+  }
+
+  selectSubCategory(event: Event, sub: string) {
+    event.stopPropagation();
+    this.selectedSubCategory = sub;
+    this.activeDropdown = null; // Close after selecting a specific subcategory
+  }
+
+  executeSearch() {
+    // Navigate with query params
+    const queryParams: any = {};
+    if (this.searchQuery) queryParams.q = this.searchQuery;
+    if (this.selectedCity !== 'كل المدن') queryParams.city = this.selectedCity;
+    if (this.selectedCategory !== 'كل الأقسام') queryParams.category = this.selectedCategory;
+    if (this.selectedSubCategory) queryParams.sub = this.selectedSubCategory;
+    
+    this.router.navigate(['/search'], { queryParams });
   }
 }

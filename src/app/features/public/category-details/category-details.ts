@@ -107,9 +107,9 @@ export class CategoryDetails implements OnInit, OnDestroy {
     this.subCategoryName = null;
 
     // --- 1. Vehicles & Cars ---
-    if (this.categoryId.startsWith('1')) {
+    if (this.categoryId.startsWith('1') || this.categoryId === 'vehicles') {
       this.categoryName = 'السيارات والمركبات';
-      const names: any = { '1': null, '11': 'سيارات للبيع', '12': 'سيارات للإيجار', '13': 'دراجات نارية', '14': 'قطع غيار واكسسوارات' };
+      const names: any = { '1': null, 'vehicles': null, '11': 'سيارات للبيع', '12': 'سيارات للإيجار', '13': 'دراجات نارية', '14': 'قطع غيار واكسسوارات' };
       this.subCategoryName = names[this.categoryId];
 
       this.dynamicFilterFields = [
@@ -120,9 +120,9 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.allAds = this.generateVehiclesMock();
     }
     // --- 2. Real Estate ---
-    else if (this.categoryId.startsWith('2')) {
+    else if (this.categoryId.startsWith('2') || this.categoryId === 'real-estate') {
       this.categoryName = 'العقارات';
-      const names: any = { '2': null, '21': 'شقق للإيجار', '22': 'شقق للبيع', '23': 'أراضي ومزارع', '24': 'محلات ومكاتب' };
+      const names: any = { '2': null, 'real-estate': null, '21': 'شقق للإيجار', '22': 'شقق للبيع', '23': 'أراضي ومزارع', '24': 'محلات ومكاتب' };
       this.subCategoryName = names[this.categoryId];
 
       this.dynamicFilterFields = [
@@ -132,9 +132,9 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.allAds = this.generateRealEstateMock();
     }
     // --- 3. Mobiles & Tablets ---
-    else if (this.categoryId.startsWith('3')) {
+    else if (this.categoryId.startsWith('3') || this.categoryId === 'mobiles') {
       this.categoryName = 'موبايلات وتابلت';
-      const names: any = { '3': null, '31': 'آبل - آيفون', '32': 'سامسونج', '33': 'شاومي/هواوي', '34': 'ساعات ذكية' };
+      const names: any = { '3': null, 'mobiles': null, '31': 'آبل - آيفون', '32': 'سامسونج', '33': 'شاومي/هواوي', '34': 'ساعات ذكية' };
       this.subCategoryName = names[this.categoryId];
 
       this.dynamicFilterFields = [
@@ -145,9 +145,9 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.allAds = this.generateMobilesMock();
     }
     // --- 4. Electronics ---
-    else if (this.categoryId.startsWith('4')) {
+    else if (this.categoryId.startsWith('4') || this.categoryId === 'electronics') {
       this.categoryName = 'الالكترونيات والأجهزة';
-      const names: any = { '4': null, '41': 'لابتوب وكمبيوتر', '42': 'شاشات وبروجكتور', '43': 'أجهزة منزلية', '44': 'أجهزة ألعاب' };
+      const names: any = { '4': null, 'electronics': null, '41': 'لابتوب وكمبيوتر', '42': 'شاشات وبروجكتور', '43': 'أجهزة منزلية', '44': 'أجهزة ألعاب' };
       this.subCategoryName = names[this.categoryId];
 
       this.dynamicFilterFields = [
@@ -157,9 +157,9 @@ export class CategoryDetails implements OnInit, OnDestroy {
       this.allAds = this.generateElectronicsMock();
     }
     // --- 5. Jobs & Business ---
-    else if (this.categoryId.startsWith('5')) {
+    else if (this.categoryId.startsWith('5') || this.categoryId === 'jobs') {
       this.categoryName = 'وظائف وأعمال';
-      const names: any = { '5': null, '51': 'وظائف شاغرة', '52': 'باحثين عن عمل', '53': 'معدات مهنية', '54': 'خدمات أعمال' };
+      const names: any = { '5': null, 'jobs': null, '51': 'وظائف شاغرة', '52': 'باحثين عن عمل', '53': 'معدات مهنية', '54': 'خدمات أعمال' };
       this.subCategoryName = names[this.categoryId];
 
       this.dynamicFilterFields = [

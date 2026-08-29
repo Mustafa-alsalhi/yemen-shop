@@ -6,7 +6,13 @@
       
       <!-- Each Slide -->
       <div class="slide" *ngFor="let slide of slides" (click)="onSlideClick(slide.linkUrl)">
+        <div class="slide-gradient-overlay"></div>
         <img [src]="slide.imageUrl" [alt]="slide.altText" class="slide-image">
+        <div class="slide-content text-center text-white">
+          <h2 class="slide-title">{{ slide.altText }}</h2>
+          <p class="slide-subtitle" *ngIf="slide.id === 1">ابحث عن أي شيء أو اعرض ما لديك</p>
+          <p class="slide-subtitle" *ngIf="slide.id !== 1">منصة إعلانات ومبيعات عربية موثوقة</p>
+        </div>
       </div>
       
     </div>
@@ -23,5 +29,76 @@
             (click)="goToSlide(i)">
       </span>
     </div>
+
+    <!-- 🌟 OpenSooq Style Hero Search Overlay 🌟 -->
   </div>
+
+  <div class="hero-search-overlay">
+       <div class="global-search-box" dir="rtl">
+          <div class="global-search-inner">
+             
+             <!-- Search Input -->
+             <div class="search-input-group">
+                <span class="material-icons-round text-muted">search</span>
+                <input type="text" placeholder="ابحث عن سيارات، عقارات، هواتف..." [(ngModel)]="searchQuery" (keyup.enter)="executeSearch()">
+             </div>
+             
+             <!-- City Filter -->
+             <div class="search-divider"></div>
+             <div class="search-dropdown-group" (click)="toggleDropdown('city')">
+                <span class="material-icons-round text-muted">location_on</span>
+                <span class="selected-val">{{ selectedCity }}</span>
+                <span class="material-icons-round text-muted">expand_more</span>
+                
+                <div class="hero-dropdown-menu" *ngIf="activeDropdown === 'city'" (click)="$event.stopPropagation()">
+                   <ul>
+                      <li (click)="selectCity('كل المدن')">كل المدن</li>
+                      <li *ngFor="let c of cities" (click)="selectCity(c)">{{ c }}</li>
+                   </ul>
+                </div>
+             </div>
+             
+             <!-- Category Filter -->
+             <div class="search-divider"></div>
+             <div class="search-dropdown-group" (click)="toggleDropdown('cat')">
+                <span class="material-icons-round text-muted">category</span>
+                <!-- Shows Subcategory if selected, else Category -->
+                <span class="selected-val">{{ selectedSubCategory ? selectedSubCategory : selectedCategory }}</span>
+                <span class="material-icons-round text-muted">expand_more</span>
+                
+                <div class="hero-dropdown-menu" *ngIf="activeDropdown === 'cat'" (click)="$event.stopPropagation()">
+                   
+                   <!-- MAIN CATEGORIES VIEW -->
+                   <ul *ngIf="activeCategorySubs.length === 0">
+                      <li (click)="selectCategory({name: 'كل الأقسام'})">كل الأقسام</li>
+                      <li *ngFor="let cat of categories" (click)="selectCategory(cat)" style="display: flex; justify-content: space-between; align-items: center;">
+                         <span>
+                             <span class="material-icons-round" style="font-size: 1.1rem; vertical-align: text-bottom; margin-left: 6px;">{{ cat.icon }}</span>
+                             {{ cat.name }}
+                         </span>
+                         <span class="material-icons-round text-muted" style="font-size: 1.1rem; opacity: 0.5;">chevron_left</span>
+                      </li>
+                   </ul>
+
+                   <!-- SUBCATEGORIES VIEW -->
+                   <ul *ngIf="activeCategorySubs.length > 0">
+                      <li style="background: #f8fafc; color: #64748b; font-size: 0.9rem; font-weight: 700; border-bottom: 2px solid #e2e8f0;" (click)="activeCategorySubs = []">
+                        <span class="material-icons-round" style="font-size: 1rem; vertical-align: text-bottom; margin-left: 6px;">arrow_forward</span> العودة للأقسام
+                      </li>
+                      <li *ngFor="let sub of activeCategorySubs" (click)="selectSubCategory($event, sub)">
+                        {{ sub }}
+                      </li>
+                   </ul>
+
+                </div>
+             </div>
+
+             <!-- Search Button -->
+             <button class="btn btn-primary search-action-btn" (click)="executeSearch()">
+                بحث
+             </button>
+
+          </div>
+       </div>
+    </div>
 </section>

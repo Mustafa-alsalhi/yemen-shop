@@ -1,0 +1,75 @@
+<div class="page-container animation-fade-in">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>إدارة طلبات الاستعادة</h2>
+      <p>مراجعة طلبات المستخدمين لاسترجاع عناصرهم المفقودة، والموافقة عليها بعد التحقق.</p>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>رقم الطلب</th>
+            <th>العنصر المطلوب</th>
+            <th>صاحب البلاغ (العاثر)</th>
+            <th>مقدم الطلب (المدعي)</th>
+            <th>تاريخ الطلب</th>
+            <th>الحالة</th>
+            <th class="text-center">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let claim of claims">
+            <td>
+              <span class="id-text" dir="ltr">{{ claim.id }}</span>
+            </td>
+            <td>
+              <div class="item-cell">
+                <img [src]="claim.itemImage" [alt]="claim.itemName" class="item-img">
+                <span class="item-title">{{ claim.itemName }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="user-block">
+                <span class="user-name">{{ claim.ownerName }}</span>
+                <span class="user-role">العاثر على العنصر</span>
+              </div>
+            </td>
+            <td>
+              <div class="user-block">
+                <span class="user-name text-primary">{{ claim.requesterName }}</span>
+                <span class="user-role">يطالب بالملكية</span>
+              </div>
+            </td>
+            <td dir="ltr" style="text-align: right;">{{ claim.requestDate }}</td>
+            <td>
+              <span class="status-badge" 
+                    [ngClass]="{
+                      'status-pending': claim.status === 'قيد المراجعة',
+                      'status-approved': claim.status === 'مقبول',
+                      'status-rejected': claim.status === 'مرفوض',
+                      'status-cancelled': claim.status === 'ملغى'
+                    }">
+                {{ claim.status }}
+              </span>
+            </td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn-action btn-view" title="عرض التفاصيل والأدلة"><span class="material-icons-round">visibility</span></button>
+                <ng-container *ngIf="claim.status === 'قيد المراجعة'">
+                  <button class="btn-action btn-approve" title="قبول الطلب" (click)="updateStatus(claim, 'مقبول')"><span class="material-icons-round">check_circle</span></button>
+                  <button class="btn-action btn-reject" title="رفض الطلب" (click)="updateStatus(claim, 'مرفوض')"><span class="material-icons-round">cancel</span></button>
+                </ng-container>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="claims.length === 0">
+            <td colspan="7" class="text-center p-4 text-muted">لا توجد طلبات استعادة في الوقت الحالي.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

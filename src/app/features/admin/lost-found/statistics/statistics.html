@@ -1,0 +1,68 @@
+<div class="page-container animation-fade-in">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3 mb-4">
+    <div class="header-titles">
+      <h2>الإحصائيات الشاملة</h2>
+      <p>تقارير وتحليلات رسومية لنسب المفقودات والمعثورات ومعدلات النجاح.</p>
+    </div>
+  </div>
+
+  <div class="summary-cards-grid">
+    <div class="summary-card">
+      <h4>2,121</h4>
+      <p>إجمالي الحالات (مفقود ومعثور)</p>
+    </div>
+    <div class="summary-card">
+      <h4 style="color: #10b981;">64%</h4>
+      <p>معدل نجاح الاسترداد</p>
+    </div>
+    <div class="summary-card">
+      <h4 style="color: #f59e0b;">5.2 أيام</h4>
+      <p>متوسط زمن الاسترداد</p>
+    </div>
+    <div class="summary-card">
+      <h4 style="color: #ef4444;">12%</h4>
+      <p>طلبات استعادة مرفوضة</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Bar Chart -->
+    <div class="col-lg-6">
+      <div class="chart-card h-100">
+        <h3 class="chart-title">أكثر التصنيفات إبلاغاً</h3>
+        
+        <div class="stat-bar-group" *ngFor="let stat of categoryStats">
+          <div class="stat-bar-label">
+            <span>{{ stat.name }}</span>
+            <span>{{ stat.value }} حالة</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" [ngClass]="stat.color" [style.width]="stat.percentage + '%'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Trend Chart -->
+    <div class="col-lg-6">
+      <div class="chart-card h-100">
+        <h3 class="chart-title">معدل الاسترداد خلال الأشهر الأخيرة</h3>
+        
+        <div class="stat-bar-group" *ngFor="let m of monthlyStats">
+          <div class="stat-bar-label">
+            <span>{{ m.month }}</span>
+            <span>{{ m.successRate }}%</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill bg-green" [style.width]="m.successRate + '%'"></div>
+          </div>
+        </div>
+
+        <div class="alert alert-info mt-4" style="background:#eff6ff; border:none; color:#1e40af;">
+          <span class="material-icons-round align-middle me-2">insights</span>
+          لوحظ زيادة في معدلات المطابقة بنسبة 15% بعد إطلاق ميزة الذكاء الاصطناعي.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -7,6 +7,7 @@ import { FooterComponent } from '../../../shared/components/footer/footer';
 import { ToastService } from '../../../core/services/toast.service';
 import * as tf from '@tensorflow/tfjs';
 import * as cocoSsd from '@tensorflow-models/coco-ssd';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-add-ad',
@@ -43,7 +44,8 @@ export class AddAd implements OnInit {
   constructor(
     private fb: FormBuilder, 
     private router: Router,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
@@ -69,6 +71,13 @@ export class AddAd implements OnInit {
     // Listen to category changes to re-validate against uploaded images
     this.adForm.get('category')?.valueChanges.subscribe(() => {
       this.validateCategoryWithImages();
+    });
+
+    // Check query params for initial category
+    this.route.queryParams.subscribe(params => {
+      if (params['category']) {
+        this.adForm.get('category')?.setValue(params['category']);
+      }
     });
   }
 

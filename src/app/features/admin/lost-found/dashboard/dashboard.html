@@ -1,0 +1,79 @@
+<div class="page-container animation-fade-in">
+  
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3 mb-4">
+    <div class="header-titles">
+      <h2>المفقودات والمعثورات</h2>
+      <p>إدارة ومتابعة المفقودات والمعثورات والمطابقات وطلبات الاستعادة.</p>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let stat of statCards">
+      <div class="stat-card-wrapper">
+        <div class="stat-icon" [ngClass]="stat.colorClass">
+          <span class="material-icons-round">{{ stat.icon }}</span>
+        </div>
+        <div class="stat-details">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Quick Actions -->
+    <div class="col-lg-4">
+      <div class="quick-actions-card">
+        <h3 class="section-heading">إجراءات سريعة</h3>
+        
+        <a routerLink="/admin/lost-found/lost" class="quick-action-btn">
+          <span class="material-icons-round">travel_explore</span>
+          إدارة المفقودات
+        </a>
+        
+        <a routerLink="/admin/lost-found/found" class="quick-action-btn">
+          <span class="material-icons-round">volunteer_activism</span>
+          إدارة المعثورات
+        </a>
+
+        <a routerLink="/admin/lost-found/matches" class="quick-action-btn">
+          <span class="material-icons-round">join_inner</span>
+          المطابقات المحتملة
+        </a>
+
+        <a routerLink="/admin/lost-found/claims" class="quick-action-btn">
+          <span class="material-icons-round">assignment_return</span>
+          طلبات الاستعادة
+        </a>
+
+        <a routerLink="/admin/lost-found/categories" class="quick-action-btn">
+          <span class="material-icons-round">category</span>
+          إدارة التصنيفات
+        </a>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="col-lg-8">
+      <div class="activity-card">
+        <h3 class="section-heading">أحدث النشاطات</h3>
+        
+        <div class="activity-list">
+          <div class="activity-item" *ngFor="let act of recentActivities">
+            <div class="activity-icon-wrap" [ngStyle]="{'background': act.colorLight}">
+              <span class="material-icons-round" [ngStyle]="{'color': act.color}">{{ act.icon }}</span>
+            </div>
+            <div class="activity-content">
+              <span class="act-text">{{ act.text }}</span>
+              <span class="act-time">{{ act.time }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

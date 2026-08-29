@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LocationService } from '../../../core/services/location.service';
 import { ThemeService } from '../../../core/services/theme.service';
@@ -20,7 +20,7 @@ interface TopCategory {
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: './header.html',
   styleUrl: './header.css',
   host: {
@@ -38,6 +38,10 @@ export class HeaderComponent {
     public authService: AuthService,
     private toastService: ToastService
   ) {}
+
+  get isHome(): boolean {
+    return this.router.url === '/home' || this.router.url === '/';
+  }
 
   isScrolled = false;
 
@@ -193,13 +197,22 @@ export class HeaderComponent {
   isAdsMenuOpen = false;
   isAccountMenuOpen = false;
   isMobileMenuOpen = false;
+  mobileActiveCategoryId: string | null = null;
 
   toggleMobileMenu() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
+    if (!this.isMobileMenuOpen) {
+      this.mobileActiveCategoryId = null;
+    }
   }
 
   closeMobileMenu() {
     this.isMobileMenuOpen = false;
+    this.mobileActiveCategoryId = null;
+  }
+
+  toggleMobileCategory(catId: string) {
+    this.mobileActiveCategoryId = this.mobileActiveCategoryId === catId ? null : catId;
   }
 
   toggleProfileSubmenu(menu: 'ads' | 'account', event: Event) {

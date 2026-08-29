@@ -1,0 +1,230 @@
+<app-header></app-header>
+
+<div class="lost-found-home">
+  
+  <!-- Hero Section -->
+  <section class="lf-hero">
+    <div class="container custom-wrapper">
+      <div class="hero-content">
+        <h1 class="hero-title">المفقودات والمعثورات</h1>
+        <p class="hero-desc">هل فقدت شيئاً ثميناً؟ أو عثرت على أمانة تود إرجاعها لصاحبها؟ أنت في المكان الصحيح.</p>
+        
+        <div class="hero-search border-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+          </svg>
+          <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="ابحث عن هاتف، محفظة، بطاقة..." class="hero-search-input" />
+          <button class="hero-search-btn" (click)="onSearch()">بحث سريع</button>
+        </div>
+
+        <div class="hero-actions">
+          <button (click)="openReportModal('lost')" class="btn-action lose-btn">
+            <span class="material-icons-round">report_problem</span> أبلغ عن مفقود
+          </button>
+          <button (click)="openReportModal('found')" class="btn-action find-btn">
+            <span class="material-icons-round">volunteer_activism</span> أبلغ عن معثور عليه
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="lf-categories">
+    <div class="container custom-wrapper">
+      <div class="card mb-4" style="border-radius: 16px; overflow: hidden;">
+        <div class="card-body" style="padding: 1.5rem;">
+          <h3 class="section-title">تصفح حسب القسم</h3>
+          <div class="categories-flex" #categoryList
+               (mousedown)="onMouseDown($event)"
+               (mouseleave)="onMouseLeave()"
+               (mouseup)="onMouseUp()"
+               (mousemove)="onMouseMove($event)">
+            <a *ngFor="let cat of categories" (click)="selectCategory(cat.name)" [class.active-cat]="activeCategory === cat.name || (activeCategory === null && cat.name === 'الكل')" class="lf-cat-card">
+              <div class="cat-icon"><span class="material-icons-round">{{ cat.icon }}</span></div>
+              <span class="cat-name">{{ cat.name }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Lost Items -->
+  <section class="lf-recent-section">
+    <div class="container custom-wrapper">
+      <div class="card mb-4" style="border-radius: 16px; overflow: hidden;">
+        <div class="card-body" style="padding: 2rem;">
+          <div class="section-header">
+            <h3 class="section-title">أحدث المفقودات <span class="badge lost-badge">مفقود</span></h3>
+            <a routerLink="/lost-found/lost" class="view-all">عرض الكل <span class="material-icons-round">arrow_back</span></a>
+          </div>
+          
+          <div class="items-grid" *ngIf="recentLost.length > 0; else noLostData">
+            <a [routerLink]="['/lost-found/lost', item.id]" class="lf-ad-card" *ngFor="let item of recentLost">
+              <div class="img-wrapper">
+                <img [src]="item.images && item.images.length ? item.images[0] : 'https://placehold.co/400x300?text=No+Image'" [alt]="item.title" loading="lazy" />
+                <span class="status-tag tag-lost">مفقود</span>
+                <span class="city-tag">{{ item.city }} - {{ item.area }}</span>
+              </div>
+              <div class="card-body" style="padding: 1.2rem;">
+                <h4 class="ad-title">{{ item.title }}</h4>
+                <div class="ad-meta">
+                  <span><span class="material-icons-round" style="font-size:0.9rem;">calendar_today</span> {{ item.date }}</span>
+                  <span class="tag-cat">{{ item.category }}</span>
+                </div>
+                <p class="ad-desc">{{ item.description }}</p>
+              </div>
+            </a>
+          </div>
+          
+          <ng-template #noLostData>
+            <div class="empty-state-box">
+              <span class="material-icons-round text-muted" style="font-size: 3rem;">search_off</span>
+              <p>لا توجد مفقودات مسجلة ضمن هذا القسم.</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Found Items -->
+  <section class="lf-recent-section">
+    <div class="container custom-wrapper">
+      <div class="card mb-5" style="border-radius: 16px; border-top: 4px solid var(--found-color); overflow: hidden;">
+        <div class="card-body" style="padding: 2rem;">
+          <div class="section-header">
+            <h3 class="section-title">أحدث المعثورات <span class="badge found-badge">معثور عليه</span></h3>
+            <a routerLink="/lost-found/found" class="view-all">عرض الكل <span class="material-icons-round">arrow_back</span></a>
+          </div>
+          
+          <div class="items-grid" *ngIf="recentFound.length > 0; else noFoundData">
+            <a [routerLink]="['/lost-found/found', item.id]" class="lf-ad-card" *ngFor="let item of recentFound">
+              <div class="img-wrapper">
+                <img [src]="item.images && item.images.length ? item.images[0] : 'https://placehold.co/400x300?text=No+Image'" [alt]="item.title" loading="lazy" />
+                <span class="status-tag tag-found">معثور عليه</span>
+                <span class="city-tag">{{ item.city }} - {{ item.area }}</span>
+              </div>
+              <div class="card-body" style="padding: 1.2rem;">
+                <h4 class="ad-title">{{ item.title }}</h4>
+                <div class="ad-meta">
+                  <span><span class="material-icons-round" style="font-size:0.9rem;">calendar_today</span> {{ item.date }}</span>
+                  <span class="tag-cat">{{ item.category }}</span>
+                </div>
+                <p class="ad-desc">{{ item.description }}</p>
+              </div>
+            </a>
+          </div>
+          
+          <ng-template #noFoundData>
+            <div class="empty-state-box">
+              <span class="material-icons-round text-muted" style="font-size: 3rem;">search_off</span>
+              <p>لا توجد معثورات مسجلة ضمن هذا القسم.</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Custom Premium Report Modal -->
+<div class="custom-modal-overlay" *ngIf="isReportModalOpen" (click)="closeReportModal()">
+  <div class="custom-modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="c-modal-header" [ngClass]="reportType === 'lost' ? 'header-lost' : 'header-found'">
+      <h3 class="c-modal-title">
+        <span class="material-icons-round">{{ reportType === 'lost' ? 'search_off' : 'volunteer_activism' }}</span>
+        {{ reportType === 'lost' ? 'إضافة بلاغ مفقود' : 'إضافة بلاغ معثور عليه' }}
+      </h3>
+      <button class="c-close-btn" (click)="closeReportModal()">
+        <span class="material-icons-round">close</span>
+      </button>
+    </div>
+
+    <div class="c-modal-body">
+      
+      <input type="file" #fileInput hidden accept="image/*" multiple (change)="onFileSelected($event)">
+      
+      <div class="upload-box mb-4" (click)="fileInput.click()" *ngIf="uploadedImages.length === 0">
+        <span class="material-icons-round text-muted" style="font-size: 3rem;">add_photo_alternate</span>
+        <h5 class="mt-2 mb-1" style="color: #0f172a; font-weight: 700;">إرفاق صور العنصر</h5>
+        <p class="text-muted mb-0" style="font-size: 0.9rem;">يمكنك المرفق أو تحديد أكثر من صورة للعنصر لتسهيل عملية المطابقة باستخدام الذكاء الاصطناعي.</p>
+      </div>
+
+      <div *ngIf="uploadedImages.length > 0" class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h6 style="font-weight: 700; color: #1e293b; margin: 0;">الصور المرفقة ({{ uploadedImages.length }})</h6>
+          <button type="button" class="btn btn-sm d-flex align-items-center gap-1" style="background: #eff6ff; color: #3b82f6; font-weight: 600; border-radius: 8px;" (click)="fileInput.click()">
+            <span class="material-icons-round" style="font-size: 1rem;">add</span> إضافة المزيد
+          </button>
+        </div>
+        
+        <div class="image-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px;">
+          <div *ngFor="let img of uploadedImages; let i = index" 
+               style="position: relative; border-radius: 12px; overflow: hidden; border: 3px solid; transition: border-color 0.2s;"
+               [ngStyle]="{'border-color': img.isMain ? '#3b82f6' : 'transparent', 'box-shadow': img.isMain ? '0 0 0 2px rgba(59,130,246,0.3)' : '0 2px 8px rgba(0,0,0,0.1)'}">
+            
+            <img [src]="img.result" style="width: 100%; height: 130px; object-fit: cover;">
+            
+            <!-- Main Badge -->
+            <span *ngIf="img.isMain" style="position: absolute; bottom: 8px; right: 8px; background: #3b82f6; color: white; font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+              صورة رئيسية
+            </span>
+            
+            <!-- Actions -->
+            <div style="position: absolute; top: 8px; left: 8px; display: flex; flex-direction: column; gap: 5px;">
+              <button type="button" class="btn btn-sm p-1 lh-1" (click)="removeImage(i)" style="border-radius: 8px; background: rgba(239,68,68,0.85); color: white; border: none; backdrop-filter: blur(4px);" title="حذف الصورة">
+                 <span class="material-icons-round" style="font-size: 1.1rem;">close</span>
+              </button>
+              <button *ngIf="!img.isMain" type="button" class="btn btn-sm p-1 lh-1" (click)="setMainImage(i)" style="border-radius: 8px; background: rgba(15,23,42,0.7); color: white; border: none; backdrop-filter: blur(4px);" title="تعيين كصورة رئيسية">
+                 <span class="material-icons-round" style="font-size: 1.1rem;">star</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label" style="font-weight: 600; color: #1e293b; font-size: 0.9rem; margin-bottom: 0.3rem;">اسم العنصر (عنوان البلاغ) *</label>
+          <input type="text" class="c-input" name="title" [(ngModel)]="newReport.title" placeholder="مثال: حقيبة سفر سوداء ماركة...">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" style="font-weight: 600; color: #1e293b; font-size: 0.9rem; margin-bottom: 0.3rem;">التصنيف الرئيسي *</label>
+          <select class="c-select" name="category" [(ngModel)]="newReport.category">
+            <option value="">اختر التصنيف</option>
+            <option value="مركبات">مركبات</option>
+            <option value="وثائق ومحافظ">وثائق ومحافظ</option>
+            <option value="جوالات وإلكترونيات">جوالات وإلكترونيات</option>
+            <option value="حقائب وأخرى">حقائب وأخرى</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" style="font-weight: 600; color: #1e293b; font-size: 0.9rem; margin-bottom: 0.3rem;">المدينة *</label>
+          <select class="c-select" name="city" [(ngModel)]="newReport.city">
+            <option value="صنعاء">صنعاء</option>
+            <option value="عدن">عدن</option>
+            <option value="تعز">تعز</option>
+            <option value="الحديدة">الحديدة</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label" style="font-weight: 600; color: #1e293b; font-size: 0.9rem; margin-bottom: 0.3rem;">تفاصيل وصفية إضافية</label>
+          <textarea class="c-textarea" name="description" [(ngModel)]="newReport.description" rows="3" placeholder="أذكر أي ميزات أو خدوش أو علامات تساعد في التعرف على العنصر بدقة..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-modal-footer">
+      <button type="button" class="btn-modern btn-modern-cancel" (click)="closeReportModal()">إلغاء الأمر</button>
+      <button type="button" class="btn-modern" [ngClass]="reportType === 'lost' ? 'btn-modern-lost' : 'btn-modern-found'" (click)="submitReport()">
+        <span class="material-icons-round" style="font-size: 1.2rem;">send</span>
+        {{ reportType === 'lost' ? 'نشر بلاغ الفقدان' : 'نشر المعثور عليه' }}
+      </button>
+    </div>
+
+  </div>
+</div>

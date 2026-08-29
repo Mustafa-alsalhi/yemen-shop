@@ -220,7 +220,7 @@
         <!-- Populated Ads Grid 3x3 -->
         <div class="border-card main-results-container" style="padding: 1.5rem;" *ngIf="paginatedAds.length > 0; else emptyState">
           <div class="ads-grid">
-          <div class="ad-card" *ngFor="let ad of paginatedAds">
+          <a style="text-decoration: none;" [routerLink]="['/ad-details', ad.id]" class="ad-card" *ngFor="let ad of paginatedAds">
             <div class="img-wrapper">
               <img [src]="ad.image" [alt]="ad.title" loading="lazy" />
               <span class="city-tag">{{ ad.city }}</span>
@@ -245,8 +245,8 @@
                 {{ ad.price | number }} <small>ر.س</small>
                 <span class="negotiable-tag" *ngIf="ad.negotiable">قابل للتفاوض</span>
               </div>
-              <div class="ad-meta">
-                <span class="meta-publisher">
+              <div class="ad-meta" style="flex-wrap: nowrap; overflow: hidden;">
+                <span class="meta-publisher" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline-end: 5px;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
                     viewBox="0 0 16 16">
                     <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
@@ -254,13 +254,13 @@
                   </svg>
                   {{ ad.publisherName }}
                 </span>
-                <span class="pub-type" [class.is-establishment]="ad.publisherType === 'establishment'">
+                <span class="pub-type" style="white-space: nowrap; flex-shrink: 0;" [class.is-establishment]="ad.publisherType === 'establishment'">
                   {{ ad.publisherType === 'establishment' ? 'مؤسسة' : 'فرد' }}
                 </span>
               </div>
               <span class="ad-time">{{ ad.timeAgo }}</span>
             </div>
-          </div>
+          </a>
           </div> <!-- End Ads Grid -->
 
           <!-- Minimal Pagination Blocks -->

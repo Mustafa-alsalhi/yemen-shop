@@ -4,84 +4,22 @@
   <div class="top-nav-container">
     <div class="tn-right">
       
-      <!-- Categories Mega Menu Dropdown -->
-      <div class="tn-dropdown dropdown-hover" (mouseleave)="resetHover()">
-        <span class="tn-label">
-          <span>كل الأقسام</span>
-          <span class="material-icons-round tn-arrow">expand_more</span>
-        </span>
-        <div class="tn-menu category-mega-menu">
-           <div class="mega-menu-grid">
-              
-              <!-- Main Categories List -->
-              <div class="main-cats">
-                 <ul class="tn-list categories-list">
-                   <li *ngFor="let cat of mainCategories" (mouseenter)="hoverCategory(cat)" [class.active]="activeCategory?.id === cat.id">
-                     <span class="cat-icon-text">
-                       <span class="material-icons-round text-muted">{{ cat.icon }}</span> 
-                       {{ cat.name }}
-                     </span>
-                     <span class="material-icons-round arrow-ltr">chevron_left</span>
-                   </li>
-                 </ul>
-              </div>
+      <!-- Language Button (Now on the right side) -->
+      <button class="action-icon-small lang-icon" (click)="toggleLanguage()" title="تغيير اللغة" style="margin-right: 0; margin-left: 1rem;">
+        <span class="material-icons-round" style="font-size: 1rem;">language</span>
+        <span>{{ currentLang === 'ar' ? 'English' : 'عربي' }}</span>
+      </button>
 
-              <!-- Sub Categories View -->
-              <div class="sub-cats" *ngIf="activeCategory">
-                 <div class="sub-cat-header">
-                   <span class="material-icons-round color-primary">{{ activeCategory.icon }}</span>
-                   <h4 class="sub-cat-title">{{ activeCategory.name }}</h4>
-                 </div>
-                 <ul class="sub-cat-grid">
-                    <li *ngFor="let sub of activeCategory.subcategories">
-                       <a routerLink="/category/{{ sub.id }}" class="sub-cat-link">{{ sub.name }}</a>
-                    </li>
-                 </ul>
-                 <a routerLink="/category/{{ activeCategory.id }}" class="view-all-link">عرض كل إعلانات {{ activeCategory.name }}</a>
-              </div>
 
-           </div>
-        </div>
-      </div>
-
-      <!-- Location/City Dropdown -->
-      <div class="tn-dropdown dropdown-hover">
-        <span class="tn-label">
-          <span class="material-icons-round text-danger">location_on</span> 
-          <span style="min-width: 60px;">{{ selectedCity === 'all' ? 'كل المدن' : selectedCity }}</span>
-          <span class="material-icons-round tn-arrow">expand_more</span>
-        </span>
-        <div class="tn-menu city-menu">
-           <div class="city-search-box">
-             <span class="material-icons-round">search</span>
-             <input type="text" [(ngModel)]="citySearchQuery" placeholder="ابحث عن مدينة..." class="tn-search-input">
-           </div>
-           
-           <div class="city-list-wrapper">
-             <ul class="tn-list list-selectable">
-               <li [class.selected]="selectedCity === 'all'" (click)="selectCity('all')">
-                 كل المدن (اليمن)
-               </li>
-               <li *ngFor="let city of filteredCities" [class.selected]="selectedCity === city" (click)="selectCity(city)">
-                 {{ city }}
-               </li>
-             </ul>
-           </div>
-        </div>
-      </div>
-      
     </div>
 
     <!-- Quick Links (Left side) -->
     <div class="tn-left">
+       <!-- Lost and Found moved to main header -->
        <a routerLink="/support" class="tn-link">المساعدة</a>
        <a routerLink="/seller" class="tn-link">دخول المتاجر</a>
        
-       <!-- Language (Moved to Top Nav) -->
-       <button class="action-icon-small lang-icon" (click)="toggleLanguage()" title="تغيير اللغة">
-         <span class="material-icons-round" style="font-size: 1rem;">language</span>
-         <span>{{ currentLang === 'ar' ? 'English' : 'عربي' }}</span>
-       </button>
+
     </div>
   </div>
 </div>
@@ -103,32 +41,27 @@
         </div>
       </div>
 
-      <!-- Search Bar -->
-      <div class="header-search-wrapper">
-        <div class="header-search">
-          <div class="h-search-city" title="تصفح المدينة">
-            <span class="material-icons-round text-muted" style="font-size: 1.1rem;">place</span>
-            <span class="city-name-inline">{{ selectedCity === 'all' ? 'اليمن' : selectedCity }}</span>
-          </div>
-          <div class="h-search-divider"></div>
-          <div class="h-search-input">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
-            <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" [placeholder]="'header.search_placeholder' | translate" />
-          </div>
-          <button class="h-search-btn" (click)="onSearch()">{{ 'header.search_btn' | translate }}</button>
-        </div>
-
-        <!-- Live Instant Search Dropdown -->
-        <div class="live-search-dropdown" *ngIf="liveSearchResults.length > 0">
-          <a *ngFor="let ad of liveSearchResults" [routerLink]="['/ad-details', ad.id]" (click)="searchQuery = ''" class="live-search-item">
-            <img [src]="ad.image" [alt]="ad.title" class="live-search-img" />
-            <div class="live-search-info">
-              <h5>{{ ad.title }}</h5>
-              <span class="live-search-price">{{ ad.price | number }} ر.ي • {{ ad.city }}</span>
-            </div>
-          </a>
-        </div>
+      <!-- Main Header Quick Links (beside brand) -->
+      <div class="header-brand-links" style="display: flex; align-items: center; margin-right: 1.5rem; gap: 1.5rem;">
+         <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="header-link" style="font-weight: 700; text-decoration: none; font-size: 1.05rem;">
+           الرئيسية
+         </a>
+         <a routerLink="/companies" routerLinkActive="active" class="header-link" style="font-weight: 700; text-decoration: none; font-size: 1.05rem;">
+           المنشئات
+         </a>
+         <a routerLink="/lost-found" routerLinkActive="active" class="header-link" style="font-weight: 700; text-decoration: none; font-size: 1.05rem; display: flex; align-items: center; gap: 0.3rem;">
+           المفقودات والمعثورات
+         </a>
+         <!-- Real Estate removed as requested -->
+         <a routerLink="/category/jobs" routerLinkActive="active" class="header-link" style="font-weight: 700; text-decoration: none; font-size: 1.05rem;">
+           الوظائف
+         </a>
+         <!-- Services removed as requested -->
+         <a routerLink="/categories" routerLinkActive="active" class="header-link" style="font-weight: 700; text-decoration: none; font-size: 1.05rem; display: flex; align-items: center; gap: 0.2rem;">
+           المزيد <span class="material-icons-round" style="font-size: 1.1rem;">expand_more</span>
+         </a>
       </div>
+
 
       <!-- Action Icons -->
       <div class="header-actions">
@@ -165,33 +98,6 @@
             </div>
             <div class="h-dropdown-footer">
               <a routerLink="/seller/content-news" class="view-all">عرض كل الإشعارات</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Favorites Dropdown -->
-        <div class="h-dropdown-wrapper" (mouseenter)="openDropdown('favorites')" (mouseleave)="closeDropdown()">
-          <button class="action-icon has-badge" title="المفضلة" (click)="toggleDropdown('favorites')">
-            <span class="material-icons-round">favorite_border</span>
-            <span class="badge-dot" *ngIf="favorites.length > 0">{{ favorites.length }}</span>
-          </button>
-          
-          <div class="h-dropdown-menu favorites-dropdown" [class.show]="activeDropdown === 'favorites'">
-            <div class="h-dropdown-header">
-              <h3>المفضلة</h3>
-            </div>
-            <div class="h-dropdown-body scrollbar-custom">
-              <div class="fav-item" *ngFor="let fav of favorites">
-                <img [src]="fav.img" [alt]="fav.title" class="fav-img">
-                <div class="fav-info">
-                  <h4>{{ fav.title }}</h4>
-                  <span class="fav-price">{{ fav.price }}</span>
-                </div>
-                <button class="fav-remove" title="إزالة" (click)="toggleFavorite(fav.id, $event)">✕</button>
-              </div>
-            </div>
-            <div class="h-dropdown-footer">
-              <a routerLink="/favorites" class="view-all" (click)="closeDropdown()">الذهاب إلى سلّتي / المفضلة</a>
             </div>
           </div>
         </div>
@@ -301,13 +207,15 @@
         <button class="mobile-add-ad-btn" (click)="navigateToAddAd()">
           <span class="material-icons-round">add</span>
         </button>
+        
+        <!-- Mobile Hamburger Menu Button -->
+        <button class="mobile-menu-btn" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+          <span class="material-icons-round">{{ isMobileMenuOpen ? 'close' : 'menu' }}</span>
+        </button>
 
       </div> <!-- END header-actions -->
 
-      <!-- Mobile Hamburger Menu Button (OUTSIDE header-actions, direct child of header-container for Grid placement) -->
-      <button class="mobile-menu-btn" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
-        <span class="material-icons-round">{{ isMobileMenuOpen ? 'close' : 'menu' }}</span>
-      </button>
+
 
     </div> <!-- END header-container -->
   </header>
@@ -319,18 +227,25 @@
 <nav class="mobile-sidebar" [class.open]="isMobileMenuOpen">
 
   <!-- Sidebar Header -->
-  <div class="msb-header">
-    <div class="msb-user" *ngIf="isAuthenticated">
-      <img [src]="userProfile.avatar" alt="avatar" class="msb-avatar" />
-      <div class="msb-user-info">
-        <span class="msb-name">{{ userProfile.name }}</span>
-        <span class="msb-phone">{{ userProfile.phone }}</span>
+  <div class="msb-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+    <div>
+      <div class="msb-user" *ngIf="isAuthenticated">
+        <img [src]="userProfile.avatar" alt="avatar" class="msb-avatar" />
+        <div class="msb-user-info">
+          <span class="msb-name">{{ userProfile.name }}</span>
+          <span class="msb-phone">{{ userProfile.phone }}</span>
+        </div>
+      </div>
+      <div class="msb-user" *ngIf="!isAuthenticated">
+        <span class="material-icons-round msb-guest-icon">account_circle</span>
+        <a routerLink="/login" class="msb-login-link" (click)="closeMobileMenu()">تسجيل الدخول / حساب جديد</a>
       </div>
     </div>
-    <div class="msb-user" *ngIf="!isAuthenticated">
-      <span class="material-icons-round msb-guest-icon">account_circle</span>
-      <a routerLink="/login" class="msb-login-link" (click)="closeMobileMenu()">تسجيل الدخول / حساب جديد</a>
-    </div>
+    
+    <!-- Explicit Close Button Inside Sidebar -->
+    <button class="msb-close-btn" (click)="closeMobileMenu()" style="background: transparent; border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px;">
+      <span class="material-icons-round" style="font-size: 1.8rem;">close</span>
+    </button>
   </div>
 
   <!-- Sidebar Body -->
@@ -353,9 +268,22 @@
 
     <div class="msb-divider"></div>
 
-    <a *ngFor="let cat of mainCategories" [routerLink]="'/category/' + cat.id" class="msb-item" (click)="closeMobileMenu()">
-      <span class="material-icons-round">{{ cat.icon }}</span> {{ cat.name }}
-    </a>
+    <div *ngFor="let cat of mainCategories" class="msb-category-group">
+      <div class="msb-item" (click)="toggleMobileCategory(cat.id)">
+        <span class="material-icons-round">{{ cat.icon }}</span> 
+        <span class="msb-cat-name">{{ cat.name }}</span>
+        <span class="material-icons-round submenu-arrow" [class.open]="mobileActiveCategoryId === cat.id">keyboard_arrow_down</span>
+      </div>
+      
+      <div class="msb-submenu" [class.open]="mobileActiveCategoryId === cat.id">
+        <a [routerLink]="'/category/' + cat.id" class="msb-sub-item msb-view-all" (click)="closeMobileMenu()">
+          عرض كل {{ cat.name }}
+        </a>
+        <a *ngFor="let sub of cat.subcategories" [routerLink]="'/category/' + sub.id" class="msb-sub-item" (click)="closeMobileMenu()">
+          {{ sub.name }}
+        </a>
+      </div>
+    </div>
 
     <div class="msb-divider"></div>
 

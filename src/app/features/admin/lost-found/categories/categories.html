@@ -1,0 +1,66 @@
+<div class="page-container animation-fade-in">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3">
+    <div class="header-titles">
+      <h2>إدارة التصنيفات</h2>
+      <p>تنظيم ومتابعة الأقسام الرئيسية التي يندرج تحتها المفقودات والمعثورات.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary d-flex align-items-center gap-2" (click)="addCategory()">
+        <span class="material-icons-round">add</span> إضافة تصنيف
+      </button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>التصنيف والأيقونة</th>
+            <th>مفقودات مسجلة</th>
+            <th>معثورات مسجلة</th>
+            <th>تاريخ الإنشاء</th>
+            <th>الحالة</th>
+            <th class="text-center">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cat of categories">
+            <td>
+              <div class="cat-name-box">
+                <div class="cat-icon-wrap">
+                  <span class="material-icons-round">{{ cat.icon }}</span>
+                </div>
+                <span class="cat-name">{{ cat.name }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="stats-count count-lost">{{ cat.lostCount }}</span>
+            </td>
+            <td>
+              <span class="stats-count count-found">{{ cat.foundCount }}</span>
+            </td>
+            <td dir="ltr" style="text-align: right; color: #64748b; font-size: 0.9rem;">
+              {{ cat.createdAt }}
+            </td>
+            <td>
+              <span class="status-badge" 
+                    [ngClass]="cat.status === 'نشط' ? 'status-active' : 'status-inactive'">
+                {{ cat.status }}
+              </span>
+            </td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn-action btn-edit" title="تعديل التصنيف"><span class="material-icons-round">edit</span></button>
+                <button class="btn-action btn-toggle" [title]="cat.status === 'نشط' ? 'تعطيل' : 'تفعيل'" (click)="toggleStatus(cat)">
+                  <span class="material-icons-round">{{ cat.status === 'نشط' ? 'power_off' : 'power' }}</span>
+                </button>
+                <button class="btn-action btn-delete" title="حذف بالكامل" (click)="deleteCategory(cat)"><span class="material-icons-round">delete_outline</span></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

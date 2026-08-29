@@ -40,6 +40,7 @@ export const routes: Routes = [
       { path: 'lookups', loadComponent: () => import('./features/admin/lookups/lookups.component').then(c => c.LookupsComponent) },
       { path: 'logs', loadComponent: () => import('./features/admin/logs/logs.component').then(c => c.LogsComponent) },
       { path: 'settings', loadComponent: () => import('./features/admin/settings/settings.component').then(c => c.SettingsComponent) },
+      { path: 'lost-found', loadChildren: () => import('./features/admin/lost-found/lost-found.routes').then(m => m.lostFoundAdminRoutes) },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
@@ -116,6 +117,10 @@ export const routes: Routes = [
       { path: '', redirectTo: 'my-ads', pathMatch: 'full' }
     ]
   },
+  
+  // Lost & Found Routes
+  { path: 'lost-found', loadComponent: () => import('./features/public/lost-found/home/lost-found-home').then(c => c.LostFoundHome) },
+
   // Default Route
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home', pathMatch: 'full' }

@@ -1,0 +1,99 @@
+<div class="page-container animation-fade-in">
+  <div class="page-header d-flex justify-between items-center flex-wrap gap-3 mb-4">
+    <div class="header-titles">
+      <h2>إدارة المطابقات المحتملة (AI & Manual)</h2>
+      <p>مراجعة الحالات التي يوجد فيها تشابه بين بلاغ مفقود وبلاغ معثور عليه لإجراء الربط بينهما.</p>
+    </div>
+  </div>
+
+  <div class="match-grid">
+    <div class="match-card" *ngFor="let match of matches">
+      
+      <!-- Card Header -->
+      <div class="match-header">
+        <div class="match-score">
+          <div class="score-circle" 
+               [ngClass]="{
+                 'score-high': match.similarity >= 80,
+                 'score-medium': match.similarity >= 50 && match.similarity < 80,
+                 'score-low': match.similarity < 50
+               }">
+            {{ match.similarity }}%
+          </div>
+          <div>
+            <div style="font-weight: 600; color: #1e293b;">نسبة التطابق الكلية</div>
+            <div style="font-size: 0.8rem; color: #64748b;">(بناءً على الصنف واللون والمكان)</div>
+          </div>
+        </div>
+        <div>
+          <span class="status-badge" 
+                [ngClass]="{
+                  'bg-pending': match.status === 'قيد الانتظار',
+                  'bg-confirmed': match.status === 'مؤكد',
+                  'bg-rejected': match.status === 'مرفوض'
+                }">
+            {{ match.status }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="match-body">
+        
+        <!-- Lost Item -->
+        <div class="item-box">
+          <img [src]="match.lostItem.image" alt="Lost Item">
+          <div class="item-info">
+            <span class="item-type type-lost">بلاغ مفقود</span>
+            <span class="item-title">{{ match.lostItem.title }}</span>
+            <span class="item-meta"><span class="material-icons-round" style="font-size:0.9rem;">category</span> {{ match.lostItem.category }}</span>
+            <span class="item-meta"><span class="material-icons-round" style="font-size:0.9rem;">place</span> {{ match.lostItem.city }}</span>
+            <span class="item-meta"><span class="material-icons-round" style="font-size:0.9rem;">event</span> {{ match.lostItem.date }}</span>
+          </div>
+        </div>
+
+        <!-- Connection Icon -->
+        <div class="match-link-icon">
+          <span class="material-icons-round">sync_alt</span>
+          <div class="match-factors">
+            <span><span class="material-icons-round" style="font-size:12px;color:#10b981;">check_circle</span> تقارب الموقع: {{ match.locationProximity }}</span>
+            <span><span class="material-icons-round" style="font-size:12px;color:#10b981;">check_circle</span> تقارب التاريخ: {{ match.dateProximity }}</span>
+          </div>
+        </div>
+
+        <!-- Found Item -->
+        <div class="item-box">
+          <img [src]="match.foundItem.image" alt="Found Item">
+          <div class="item-info">
+            <span class="item-type type-found">بلاغ معثور عليه</span>
+            <span class="item-title">{{ match.foundItem.title }}</span>
+            <span class="item-meta"><span class="material-icons-round" style="font-size:0.9rem;">category</span> {{ match.foundItem.category }}</span>
+            <span class="item-meta"><span class="material-icons-round" style="font-size:0.9rem;">place</span> {{ match.foundItem.city }}</span>
+            <span class="item-meta"><span class="material-icons-round" style="font-size:0.9rem;">event</span> {{ match.foundItem.date }}</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Card Footer Actions -->
+      <div class="match-footer" *ngIf="match.status === 'قيد الانتظار'">
+        <button class="btn-action btn-view" (click)="viewDetails(match)">
+          <span class="material-icons-round">open_in_new</span> عرض التفاصيل
+        </button>
+        <button class="btn-action btn-reject" (click)="confirmAction(match, 'مرفوض')">
+          <span class="material-icons-round">close</span> رفض المطابقة
+        </button>
+        <button class="btn-action btn-confirm" (click)="confirmAction(match, 'مؤكد')">
+          <span class="material-icons-round">check</span> تأكيد وربط الطرفين
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="matches.length === 0" class="text-center p-5 text-muted">
+      <h2>لا توجد مطابقات محتملة حالياً</h2>
+    </div>
+
+  </div>
+</div>

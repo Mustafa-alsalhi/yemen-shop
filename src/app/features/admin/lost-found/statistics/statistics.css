@@ -1,0 +1,86 @@
+.page-container {
+  padding: 1.5rem;
+}
+.header-titles h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+}
+.header-titles p {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+.chart-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.8rem;
+}
+
+/* Custom Progress Bar Chart */
+.stat-bar-group {
+  margin-bottom: 1.2rem;
+}
+.stat-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+.stat-bar-track {
+  width: 100%;
+  height: 12px;
+  background: #f1f5f9;
+  border-radius: 50px;
+  overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 50px;
+  transition: width 1s ease-in-out;
+}
+
+.bg-blue { background: #3b82f6; }
+.bg-amber { background: #f59e0b; }
+.bg-green { background: #10b981; }
+.bg-red { background: #ef4444; }
+.bg-indigo { background: #6366f1; }
+
+.summary-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.summary-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 1.2rem;
+  border-radius: 8px;
+  text-align: center;
+}
+.summary-card h4 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+}
+.summary-card p {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+}
